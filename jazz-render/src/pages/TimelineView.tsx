@@ -34,7 +34,10 @@ export default function TimelinePage({ timelineData }: TimelinePageProps) {
       const rect = searchBarRef.current.getBoundingClientRect();
       // If the user has scrolled past the search bar
       if (rect.top < 100) {
-        searchBarRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        searchBarRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       }
     }
   };
@@ -192,7 +195,8 @@ export default function TimelinePage({ timelineData }: TimelinePageProps) {
           {searchQuery.trim() && (
             <p className="text-xs text-muted-foreground px-1 flex items-center gap-2">
               <span>
-                Showing results for &ldquo;{searchQuery}&rdquo; ({matchingMusicianCount} musicians found)
+                Showing results for &ldquo;{searchQuery}&rdquo; (
+                {matchingMusicianCount} musicians found)
               </span>
               {isStale && (
                 <span className="inline-block w-2 h-2 rounded-full bg-primary/60 animate-ping" />
@@ -203,7 +207,7 @@ export default function TimelinePage({ timelineData }: TimelinePageProps) {
 
         {/* Vertical Timeline Container with Streamlined Animations */}
         <div
-          className={`relative border-l-2 border-muted ml-2 sm:ml-4 space-y-8 sm:space-y-12 transition-opacity duration-150 min-h-[400px] ${
+          className={`relative border-l-2 border-muted ml-2 sm:ml-4 space-y-8 sm:space-y-12 transition-opacity duration-150 min-h-100 ${
             isStale ? "opacity-70" : "opacity-100"
           }`}>
           <AnimatePresence>
@@ -328,7 +332,7 @@ export default function TimelinePage({ timelineData }: TimelinePageProps) {
                       className="flex items-start gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-muted/30 border text-xs sm:text-sm list-none">
                       <Disc3 className="w-4 h-4 mt-0.5 text-primary shrink-0" />
                       <div className="min-w-0">
-                        <p className="font-semibold leading-snug text-foreground break-words">
+                        <p className="font-semibold leading-snug text-foreground wrap-break-words">
                           {album.title}
                         </p>
                         <p className="text-muted-foreground font-medium text-[11px] sm:text-xs mt-0.5">

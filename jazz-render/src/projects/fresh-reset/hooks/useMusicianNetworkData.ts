@@ -5,12 +5,17 @@ import type {
   MusicianNode,
   MusicianRole,
   RawNetworkData,
+  RecordClump,
 } from "../types/network";
 
 function mapInstrumentToRole(instrument: string): MusicianRole {
   const lower = instrument.toLowerCase();
   if (lower.includes("sax")) return "Saxophone";
-  if (lower.includes("trumpet") || lower.includes("cornet") || lower.includes("flugelhorn")) {
+  if (
+    lower.includes("trumpet") ||
+    lower.includes("cornet") ||
+    lower.includes("flugelhorn")
+  ) {
     return "Trumpet";
   }
   if (lower.includes("piano") || lower.includes("organ") || lower.includes("key")) {
@@ -26,7 +31,7 @@ export function transformNetworkJsonToGraph(
   raw: RawNetworkData | null,
 ): MusicianGraphData {
   if (!raw) {
-    return { nodes: [], links: [] };
+    return { nodes: [], links: [], records: [] };
   }
 
   const nodeMap = new Map<string, MusicianNode>();
@@ -45,7 +50,15 @@ export function transformNetworkJsonToGraph(
     musicianSessionsMap.set(id, new Set());
   }
 
-  const sessionsMap = new Map<number, string[]>();
+  const sessionsMap = new Map<
+    number,
+    { musicianIds: string[]; albumTitle: string | null; releaseYear: number | null }
+  >();
+  const recordMap = new Map<
+    string,
+    { title: string; releaseYear: number | null; musicianIds: Set<string> }
+  >();
+
   for (const rel of raw.relationships) {
     const musicianId = String(rel.musician_id);
     const node = nodeMap.get(musicianId);
@@ -64,18 +77,39 @@ export function transformNetworkJsonToGraph(
       node.albums.push(rel.album_title);
     }
 
-    const list = sessionsMap.get(rel.session_id);
-    if (list) {
-      if (!list.includes(musicianId)) {
-        list.push(musicianId);
+    const sessionEntry = sessionsMap.get(rel.session_id);
+    if (sessionEntry) {
+      if (!sessionEntry.musicianIds.includes(musicianId)) {
+        sessionEntry.musicianIds.push(musicianId);
       }
     } else {
-      sessionsMap.set(rel.session_id, [musicianId]);
+      sessionsMap.set(rel.session_id, {
+        musicianIds: [musicianId],
+        albumTitle: rel.album_title ?? null,
+        releaseYear: rel.release_year ?? null,
+      });
+    }
+
+    if (rel.album_title) {
+      const rec = recordMap.get(rel.album_title);
+      if (rec) {
+        rec.musicianIds.add(musicianId);
+        if (!rec.releaseYear && rel.release_year) {
+          rec.releaseYear = rel.release_year;
+        }
+      } else {
+        recordMap.set(rel.album_title, {
+          title: rel.album_title,
+          releaseYear: rel.release_year ?? null,
+          musicianIds: new Set([musicianId]),
+        });
+      }
     }
   }
 
   const linkMap = new Map<string, MusicianLink>();
-  for (const musicianIds of sessionsMap.values()) {
+  for (const session of sessionsMap.values()) {
+    const { musicianIds, albumTitle } = session;
     for (let i = 0; i < musicianIds.length; i++) {
       for (let j = i + 1; j < musicianIds.length; j++) {
         const a = musicianIds[i];
@@ -86,11 +120,15 @@ export function transformNetworkJsonToGraph(
         const existing = linkMap.get(key);
         if (existing) {
           existing.weight += 1;
+          if (albumTitle && !existing.albums.includes(albumTitle)) {
+            existing.albums.push(albumTitle);
+          }
         } else {
           linkMap.set(key, {
             source,
             target,
             weight: 1,
+            albums: albumTitle ? [albumTitle] : [],
           });
         }
       }
@@ -101,9 +139,25 @@ export function transformNetworkJsonToGraph(
     (n) => n.sessionCount > 0,
   );
 
+  const records: RecordClump[] = Array.from(recordMap.values())
+    .filter((r) => r.musicianIds.size >= 2)
+    .map((r) => ({
+      id: r.title,
+      title: r.title,
+      releaseYear: r.releaseYear,
+      musicianIds: Array.from(r.musicianIds),
+    }))
+    .sort((a, b) => {
+      const ya = a.releaseYear ?? 9999;
+      const yb = b.releaseYear ?? 9999;
+      if (ya !== yb) return ya - yb;
+      return a.title.localeCompare(b.title);
+    });
+
   return {
     nodes: connectedNodes,
     links: Array.from(linkMap.values()),
+    records,
   };
 }
 

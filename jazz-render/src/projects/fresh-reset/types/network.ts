@@ -49,9 +49,18 @@ export interface MusicianLink {
   source: string | MusicianNode;
   target: string | MusicianNode;
   weight: number;
+  albums: string[];
+}
+
+export interface RecordClump {
+  id: string;
+  title: string;
+  releaseYear: number | null;
+  musicianIds: string[];
 }
 
 export interface MusicianGraphData {
   nodes: MusicianNode[];
   links: MusicianLink[];
+  records: RecordClump[];
 }
