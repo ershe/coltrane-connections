@@ -134,6 +134,25 @@ export default function FreshProject() {
                     {selectedNode.sessionCount === 1 ? "session" : "sessions"}
                   </span>
                 </div>
+                {selectedNode.albums.length > 0 && (
+                  <div className="flex flex-col gap-1 pt-2 border-t border-border">
+                    <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      Notable Albums ({selectedNode.albums.length})
+                    </span>
+                    <ul className="text-xs text-muted-foreground space-y-1 max-h-48 overflow-y-auto pr-1">
+                      {selectedNode.albums.slice(0, 12).map((album) => (
+                        <li key={album} className="truncate" title={album}>
+                          &bull; {album}
+                        </li>
+                      ))}
+                      {selectedNode.albums.length > 12 && (
+                        <li className="text-[11px] italic">
+                          +{selectedNode.albums.length - 12} more
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                )}
               </div>
             ) : (
               <p className="text-xs text-muted-foreground leading-relaxed">

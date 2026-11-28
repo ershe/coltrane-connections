@@ -1,125 +1,5 @@
 [
   {
-    "id": 158,
-    "discogs_release_id": 32331063,
-    "discogs_master_id": null,
-    "title": "Standard Jazz Collection",
-    "release_year": null,
-    "label": "Nihon Audio Co., Ltd.",
-    "catalog_number": "MZC-1007",
-    "is_leader": 1
-  },
-  {
-    "id": 159,
-    "discogs_release_id": 37268811,
-    "discogs_master_id": null,
-    "title": "Ballads And More",
-    "release_year": null,
-    "label": "Prestige",
-    "catalog_number": "VICJ-60524",
-    "is_leader": 1
-  },
-  {
-    "id": 294,
-    "discogs_release_id": 3550499,
-    "discogs_master_id": null,
-    "title": "Rare",
-    "release_year": null,
-    "label": "Duke Records (4)",
-    "catalog_number": "D-1016",
-    "is_leader": 0
-  },
-  {
-    "id": 295,
-    "discogs_release_id": 4988425,
-    "discogs_master_id": null,
-    "title": "Jazz Track",
-    "release_year": null,
-    "label": "Fontana",
-    "catalog_number": "662 042 TR",
-    "is_leader": 0
-  },
-  {
-    "id": 296,
-    "discogs_release_id": 8449874,
-    "discogs_master_id": null,
-    "title": "Caravan",
-    "release_year": null,
-    "label": "Not On Label",
-    "catalog_number": "SAXCD01",
-    "is_leader": 0
-  },
-  {
-    "id": 297,
-    "discogs_release_id": 16900440,
-    "discogs_master_id": null,
-    "title": "Clarinettologia",
-    "release_year": null,
-    "label": "Real Sound",
-    "catalog_number": "CBR 1110",
-    "is_leader": 0
-  },
-  {
-    "id": 298,
-    "discogs_release_id": 37321383,
-    "discogs_master_id": null,
-    "title": "Workin' With The Miles Davis Quintet",
-    "release_year": null,
-    "label": "Original Jazz Classics",
-    "catalog_number": "OJCCD-296-2",
-    "is_leader": 0
-  },
-  {
-    "id": 299,
-    "discogs_release_id": 38955932,
-    "discogs_master_id": null,
-    "title": "The John Coltrane Quartet Plays",
-    "release_year": null,
-    "label": "MCA Records",
-    "catalog_number": "MCAC-29018",
-    "is_leader": 0
-  },
-  {
-    "id": 300,
-    "discogs_release_id": 9448164,
-    "discogs_master_id": 905022,
-    "title": "Velvet Sunset / Linger Awhile",
-    "release_year": null,
-    "label": "Vogue Records",
-    "catalog_number": "V2169",
-    "is_leader": 0
-  },
-  {
-    "id": 301,
-    "discogs_release_id": 9748448,
-    "discogs_master_id": 1134703,
-    "title": "Earl Bostic And His Alto Sax",
-    "release_year": null,
-    "label": "Parlophone",
-    "catalog_number": "PMD1016",
-    "is_leader": 0
-  },
-  {
-    "id": 302,
-    "discogs_release_id": 22672511,
-    "discogs_master_id": 2569826,
-    "title": "Coast To Coast / Oo-la-la",
-    "release_year": null,
-    "label": "Telefunken Capitol",
-    "catalog_number": "450",
-    "is_leader": 0
-  },
-  {
-    "id": 303,
-    "discogs_release_id": 9031997,
-    "discogs_master_id": 1105540,
-    "title": "Smoke Gets In Your Eyes / For You",
-    "release_year": null,
-    "label": "Omega (2)",
-    "catalog_number": "78.632",
-    "is_leader": 0
-  },
-  {
     "id": 160,
     "discogs_release_id": 19624969,
     "discogs_master_id": 1161958,
@@ -150,6 +30,16 @@
     "is_leader": 0
   },
   {
+    "id": 167,
+    "discogs_release_id": 4579722,
+    "discogs_master_id": 1432590,
+    "title": "Dizzy Gillespie",
+    "release_year": 1952,
+    "label": "Dee Gee",
+    "catalog_number": "LP-1000",
+    "is_leader": 0
+  },
+  {
     "id": 163,
     "discogs_release_id": 7762808,
     "discogs_master_id": null,
@@ -170,16 +60,6 @@
     "is_leader": 0
   },
   {
-    "id": 165,
-    "discogs_release_id": 9247629,
-    "discogs_master_id": 710539,
-    "title": "You Go To My Head / The Hour Of Parting",
-    "release_year": 1952,
-    "label": "Omega (2)",
-    "catalog_number": "78.629",
-    "is_leader": 0
-  },
-  {
     "id": 166,
     "discogs_release_id": 9166464,
     "discogs_master_id": 1104603,
@@ -190,23 +70,13 @@
     "is_leader": 0
   },
   {
-    "id": 167,
-    "discogs_release_id": 4579722,
-    "discogs_master_id": 1432590,
-    "title": "Dizzy Gillespie",
+    "id": 165,
+    "discogs_release_id": 9247629,
+    "discogs_master_id": 710539,
+    "title": "You Go To My Head / The Hour Of Parting",
     "release_year": 1952,
-    "label": "Dee Gee",
-    "catalog_number": "LP-1000",
-    "is_leader": 0
-  },
-  {
-    "id": 168,
-    "discogs_release_id": 9200699,
-    "discogs_master_id": null,
-    "title": "Ham Hocks And Hominy / Strange Things All The Rage",
-    "release_year": 1953,
-    "label": "Nestor Records (3)",
-    "catalog_number": "JG-06",
+    "label": "Omega (2)",
+    "catalog_number": "78.629",
     "is_leader": 0
   },
   {
@@ -220,6 +90,16 @@
     "is_leader": 0
   },
   {
+    "id": 168,
+    "discogs_release_id": 9200699,
+    "discogs_master_id": null,
+    "title": "Ham Hocks And Hominy / Strange Things All The Rage",
+    "release_year": 1953,
+    "label": "Nestor Records (3)",
+    "catalog_number": "JG-06",
+    "is_leader": 0
+  },
+  {
     "id": 170,
     "discogs_release_id": 10419596,
     "discogs_master_id": 1193536,
@@ -228,6 +108,36 @@
     "label": "Norgran Records",
     "catalog_number": "124",
     "is_leader": 0
+  },
+  {
+    "id": 171,
+    "discogs_release_id": 1157990,
+    "discogs_master_id": 9130,
+    "title": "'Round About Midnight",
+    "release_year": 1957,
+    "label": "Columbia",
+    "catalog_number": "CL 949",
+    "is_leader": 0
+  },
+  {
+    "id": 173,
+    "discogs_release_id": 3382315,
+    "discogs_master_id": 248009,
+    "title": "A Blowing Session",
+    "release_year": 1957,
+    "label": "Blue Note",
+    "catalog_number": "BLP 1559",
+    "is_leader": 0
+  },
+  {
+    "id": 3,
+    "discogs_release_id": 3016396,
+    "discogs_master_id": 75907,
+    "title": "Coltrane",
+    "release_year": 1957,
+    "label": "Prestige",
+    "catalog_number": "PRLP 7105",
+    "is_leader": 1
   },
   {
     "id": 1,
@@ -250,16 +160,6 @@
     "is_leader": 1
   },
   {
-    "id": 3,
-    "discogs_release_id": 3016396,
-    "discogs_master_id": 75907,
-    "title": "Coltrane",
-    "release_year": 1957,
-    "label": "Prestige",
-    "catalog_number": "PRLP 7105",
-    "is_leader": 1
-  },
-  {
     "id": 4,
     "discogs_release_id": 2922014,
     "discogs_master_id": 313937,
@@ -270,23 +170,13 @@
     "is_leader": 1
   },
   {
-    "id": 5,
-    "discogs_release_id": 843266,
-    "discogs_master_id": 62778,
-    "title": "Tenor Conclave",
+    "id": 174,
+    "discogs_release_id": 4234199,
+    "discogs_master_id": 403686,
+    "title": "School Days",
     "release_year": 1957,
-    "label": "Prestige",
-    "catalog_number": "LP 7074",
-    "is_leader": 1
-  },
-  {
-    "id": 171,
-    "discogs_release_id": 1157990,
-    "discogs_master_id": 9130,
-    "title": "'Round About Midnight",
-    "release_year": 1957,
-    "label": "Columbia",
-    "catalog_number": "CL 949",
+    "label": "Regent",
+    "catalog_number": "MG 6043",
     "is_leader": 0
   },
   {
@@ -300,24 +190,14 @@
     "is_leader": 0
   },
   {
-    "id": 173,
-    "discogs_release_id": 3382315,
-    "discogs_master_id": 248009,
-    "title": "A Blowing Session",
+    "id": 5,
+    "discogs_release_id": 843266,
+    "discogs_master_id": 62778,
+    "title": "Tenor Conclave",
     "release_year": 1957,
-    "label": "Blue Note",
-    "catalog_number": "BLP 1559",
-    "is_leader": 0
-  },
-  {
-    "id": 174,
-    "discogs_release_id": 4234199,
-    "discogs_master_id": 403686,
-    "title": "School Days",
-    "release_year": 1957,
-    "label": "Regent",
-    "catalog_number": "MG 6043",
-    "is_leader": 0
+    "label": "Prestige",
+    "catalog_number": "LP 7074",
+    "is_leader": 1
   },
   {
     "id": 175,
@@ -340,46 +220,6 @@
     "is_leader": 0
   },
   {
-    "id": 6,
-    "discogs_release_id": 25699345,
-    "discogs_master_id": 344702,
-    "title": "The Ray Draper Quintet Featuring John Coltrane",
-    "release_year": 1958,
-    "label": "New Jazz",
-    "catalog_number": "8228",
-    "is_leader": 1
-  },
-  {
-    "id": 7,
-    "discogs_release_id": 11542125,
-    "discogs_master_id": 313950,
-    "title": "Mainstream 1958",
-    "release_year": 1958,
-    "label": "Savoy Records",
-    "catalog_number": "MG 12127",
-    "is_leader": 1
-  },
-  {
-    "id": 8,
-    "discogs_release_id": 5755608,
-    "discogs_master_id": 470042,
-    "title": "Wheelin' & Dealin'",
-    "release_year": 1958,
-    "label": "Prestige",
-    "catalog_number": "7131",
-    "is_leader": 1
-  },
-  {
-    "id": 10,
-    "discogs_release_id": 24840110,
-    "discogs_master_id": 37307,
-    "title": "Soultrane",
-    "release_year": 1958,
-    "label": "Prestige",
-    "catalog_number": "7142",
-    "is_leader": 1
-  },
-  {
     "id": 12,
     "discogs_release_id": 11786823,
     "discogs_master_id": 32208,
@@ -398,6 +238,36 @@
     "label": "Prestige",
     "catalog_number": "7123",
     "is_leader": 1
+  },
+  {
+    "id": 180,
+    "discogs_release_id": 2830960,
+    "discogs_master_id": 334768,
+    "title": "Legrand Jazz",
+    "release_year": 1958,
+    "label": "Columbia",
+    "catalog_number": "CS 8079",
+    "is_leader": 0
+  },
+  {
+    "id": 7,
+    "discogs_release_id": 11542125,
+    "discogs_master_id": 313950,
+    "title": "Mainstream 1958",
+    "release_year": 1958,
+    "label": "Savoy Records",
+    "catalog_number": "MG 12127",
+    "is_leader": 1
+  },
+  {
+    "id": 181,
+    "discogs_release_id": 2562403,
+    "discogs_master_id": 65089,
+    "title": "Milestones",
+    "release_year": 1958,
+    "label": "Columbia",
+    "catalog_number": "CL 1193",
+    "is_leader": 0
   },
   {
     "id": 177,
@@ -430,24 +300,34 @@
     "is_leader": 0
   },
   {
-    "id": 180,
-    "discogs_release_id": 2830960,
-    "discogs_master_id": 334768,
-    "title": "Legrand Jazz",
+    "id": 10,
+    "discogs_release_id": 24840110,
+    "discogs_master_id": 37307,
+    "title": "Soultrane",
     "release_year": 1958,
-    "label": "Columbia",
-    "catalog_number": "CS 8079",
-    "is_leader": 0
+    "label": "Prestige",
+    "catalog_number": "7142",
+    "is_leader": 1
   },
   {
-    "id": 181,
-    "discogs_release_id": 2562403,
-    "discogs_master_id": 65089,
-    "title": "Milestones",
+    "id": 6,
+    "discogs_release_id": 25699345,
+    "discogs_master_id": 344702,
+    "title": "The Ray Draper Quintet Featuring John Coltrane",
     "release_year": 1958,
-    "label": "Columbia",
-    "catalog_number": "CL 1193",
-    "is_leader": 0
+    "label": "New Jazz",
+    "catalog_number": "8228",
+    "is_leader": 1
+  },
+  {
+    "id": 8,
+    "discogs_release_id": 5755608,
+    "discogs_master_id": 470042,
+    "title": "Wheelin' & Dealin'",
+    "release_year": 1958,
+    "label": "Prestige",
+    "catalog_number": "7131",
+    "is_leader": 1
   },
   {
     "id": 14,
@@ -460,14 +340,14 @@
     "is_leader": 1
   },
   {
-    "id": 15,
-    "discogs_release_id": 4134165,
-    "discogs_master_id": 442058,
-    "title": "The Cats",
+    "id": 184,
+    "discogs_release_id": 511939,
+    "discogs_master_id": 64705,
+    "title": "Jazz Track",
     "release_year": 1959,
-    "label": "New Jazz",
-    "catalog_number": "NJLP 8217",
-    "is_leader": 1
+    "label": "Columbia",
+    "catalog_number": "CL 1268",
+    "is_leader": 0
   },
   {
     "id": 182,
@@ -490,14 +370,14 @@
     "is_leader": 0
   },
   {
-    "id": 184,
-    "discogs_release_id": 511939,
-    "discogs_master_id": 64705,
-    "title": "Jazz Track",
+    "id": 15,
+    "discogs_release_id": 4134165,
+    "discogs_master_id": 442058,
+    "title": "The Cats",
     "release_year": 1959,
-    "label": "Columbia",
-    "catalog_number": "CL 1268",
-    "is_leader": 0
+    "label": "New Jazz",
+    "catalog_number": "NJLP 8217",
+    "is_leader": 1
   },
   {
     "id": 16,
@@ -530,43 +410,13 @@
     "is_leader": 1
   },
   {
-    "id": 20,
-    "discogs_release_id": 4966856,
-    "discogs_master_id": 344704,
-    "title": "John Coltrane In The Winner's Circle",
+    "id": 27,
+    "discogs_release_id": 3051133,
+    "discogs_master_id": 32248,
+    "title": "Bags & Trane",
     "release_year": 1961,
-    "label": "Bethlehem Records",
-    "catalog_number": "BCP-6066",
-    "is_leader": 1
-  },
-  {
-    "id": 22,
-    "discogs_release_id": 2062892,
-    "discogs_master_id": 75869,
-    "title": "Thelonious Monk With John Coltrane",
-    "release_year": 1961,
-    "label": "Jazzland",
-    "catalog_number": "JLP-46",
-    "is_leader": 1
-  },
-  {
-    "id": 23,
-    "discogs_release_id": 4941040,
-    "discogs_master_id": 75879,
-    "title": "Lush Life",
-    "release_year": 1961,
-    "label": "Prestige",
-    "catalog_number": "7188",
-    "is_leader": 1
-  },
-  {
-    "id": 24,
-    "discogs_release_id": 5221321,
-    "discogs_master_id": 166314,
-    "title": "Settin' The Pace",
-    "release_year": 1961,
-    "label": "Prestige",
-    "catalog_number": "PR 7213",
+    "label": "Atlantic",
+    "catalog_number": "1368",
     "is_leader": 1
   },
   {
@@ -580,6 +430,16 @@
     "is_leader": 1
   },
   {
+    "id": 186,
+    "discogs_release_id": 7009944,
+    "discogs_master_id": 531412,
+    "title": "Groove Blues",
+    "release_year": 1961,
+    "label": "Prestige",
+    "catalog_number": "PR 7201",
+    "is_leader": 0
+  },
+  {
     "id": 26,
     "discogs_release_id": 3767934,
     "discogs_master_id": 481619,
@@ -590,13 +450,23 @@
     "is_leader": 1
   },
   {
-    "id": 27,
-    "discogs_release_id": 3051133,
-    "discogs_master_id": 32248,
-    "title": "Bags & Trane",
+    "id": 20,
+    "discogs_release_id": 4966856,
+    "discogs_master_id": 344704,
+    "title": "John Coltrane In The Winner's Circle",
     "release_year": 1961,
-    "label": "Atlantic",
-    "catalog_number": "1368",
+    "label": "Bethlehem Records",
+    "catalog_number": "BCP-6066",
+    "is_leader": 1
+  },
+  {
+    "id": 23,
+    "discogs_release_id": 4941040,
+    "discogs_master_id": 75879,
+    "title": "Lush Life",
+    "release_year": 1961,
+    "label": "Prestige",
+    "catalog_number": "7188",
     "is_leader": 1
   },
   {
@@ -613,31 +483,21 @@
     "id": 29,
     "discogs_release_id": 4666576,
     "discogs_master_id": 32318,
-    "title": "Ol\u00e9 Coltrane",
+    "title": "Olé Coltrane",
     "release_year": 1961,
     "label": "Atlantic",
     "catalog_number": "SD 1373",
     "is_leader": 1
   },
   {
-    "id": 185,
-    "discogs_release_id": 1488139,
-    "discogs_master_id": 65597,
-    "title": "Steamin' With The Miles Davis Quintet",
+    "id": 24,
+    "discogs_release_id": 5221321,
+    "discogs_master_id": 166314,
+    "title": "Settin' The Pace",
     "release_year": 1961,
     "label": "Prestige",
-    "catalog_number": "7200",
-    "is_leader": 0
-  },
-  {
-    "id": 186,
-    "discogs_release_id": 7009944,
-    "discogs_master_id": 531412,
-    "title": "Groove Blues",
-    "release_year": 1961,
-    "label": "Prestige",
-    "catalog_number": "PR 7201",
-    "is_leader": 0
+    "catalog_number": "PR 7213",
+    "is_leader": 1
   },
   {
     "id": 187,
@@ -650,23 +510,23 @@
     "is_leader": 0
   },
   {
-    "id": 30,
-    "discogs_release_id": 420091,
-    "discogs_master_id": 75660,
-    "title": "Coltrane Plays The Blues",
-    "release_year": 1962,
-    "label": "Atlantic",
-    "catalog_number": "1382",
-    "is_leader": 1
+    "id": 185,
+    "discogs_release_id": 1488139,
+    "discogs_master_id": 65597,
+    "title": "Steamin' With The Miles Davis Quintet",
+    "release_year": 1961,
+    "label": "Prestige",
+    "catalog_number": "7200",
+    "is_leader": 0
   },
   {
-    "id": 31,
-    "discogs_release_id": 3051234,
-    "discogs_master_id": 75686,
-    "title": "Standard Coltrane",
-    "release_year": 1962,
-    "label": "Prestige",
-    "catalog_number": "PR 7243",
+    "id": 22,
+    "discogs_release_id": 2062892,
+    "discogs_master_id": 75869,
+    "title": "Thelonious Monk With John Coltrane",
+    "release_year": 1961,
+    "label": "Jazzland",
+    "catalog_number": "JLP-46",
     "is_leader": 1
   },
   {
@@ -680,6 +540,16 @@
     "is_leader": 1
   },
   {
+    "id": 30,
+    "discogs_release_id": 420091,
+    "discogs_master_id": 75660,
+    "title": "Coltrane Plays The Blues",
+    "release_year": 1962,
+    "label": "Atlantic",
+    "catalog_number": "1382",
+    "is_leader": 1
+  },
+  {
     "id": 33,
     "discogs_release_id": 2945850,
     "discogs_master_id": 356194,
@@ -690,6 +560,26 @@
     "is_leader": 1
   },
   {
+    "id": 31,
+    "discogs_release_id": 3051234,
+    "discogs_master_id": 75686,
+    "title": "Standard Coltrane",
+    "release_year": 1962,
+    "label": "Prestige",
+    "catalog_number": "PR 7243",
+    "is_leader": 1
+  },
+  {
+    "id": 188,
+    "discogs_release_id": 14386998,
+    "discogs_master_id": 37346,
+    "title": "Ballads",
+    "release_year": 1963,
+    "label": "Impulse!",
+    "catalog_number": "A-32",
+    "is_leader": 0
+  },
+  {
     "id": 36,
     "discogs_release_id": 5487178,
     "discogs_master_id": 75948,
@@ -697,26 +587,6 @@
     "release_year": 1963,
     "label": "Prestige",
     "catalog_number": "PRLP 7280",
-    "is_leader": 1
-  },
-  {
-    "id": 37,
-    "discogs_release_id": 4709678,
-    "discogs_master_id": 166321,
-    "title": "Stardust",
-    "release_year": 1963,
-    "label": "Prestige",
-    "catalog_number": "PR 7268",
-    "is_leader": 1
-  },
-  {
-    "id": 39,
-    "discogs_release_id": 3070310,
-    "discogs_master_id": 178716,
-    "title": "Kenny Burrell & John Coltrane",
-    "release_year": 1963,
-    "label": "New Jazz",
-    "catalog_number": "NJ 8276",
     "is_leader": 1
   },
   {
@@ -750,14 +620,24 @@
     "is_leader": 1
   },
   {
-    "id": 188,
-    "discogs_release_id": 14386998,
-    "discogs_master_id": 37346,
-    "title": "Ballads",
+    "id": 39,
+    "discogs_release_id": 3070310,
+    "discogs_master_id": 178716,
+    "title": "Kenny Burrell & John Coltrane",
     "release_year": 1963,
-    "label": "Impulse!",
-    "catalog_number": "A-32",
-    "is_leader": 0
+    "label": "New Jazz",
+    "catalog_number": "NJ 8276",
+    "is_leader": 1
+  },
+  {
+    "id": 37,
+    "discogs_release_id": 4709678,
+    "discogs_master_id": 166321,
+    "title": "Stardust",
+    "release_year": 1963,
+    "label": "Prestige",
+    "catalog_number": "PR 7268",
+    "is_leader": 1
   },
   {
     "id": 9,
@@ -767,46 +647,6 @@
     "release_year": 1964,
     "label": "Status Records (2)",
     "catalog_number": "ST 7130",
-    "is_leader": 1
-  },
-  {
-    "id": 11,
-    "discogs_release_id": 880069,
-    "discogs_master_id": 62785,
-    "title": "Two Tenors",
-    "release_year": 1964,
-    "label": "Prestige",
-    "catalog_number": "PR 7043",
-    "is_leader": 1
-  },
-  {
-    "id": 44,
-    "discogs_release_id": 4037208,
-    "discogs_master_id": 75645,
-    "title": "Coltrane's Sound",
-    "release_year": 1964,
-    "label": "Atlantic",
-    "catalog_number": "SD 1419",
-    "is_leader": 1
-  },
-  {
-    "id": 45,
-    "discogs_release_id": 6516507,
-    "discogs_master_id": 199261,
-    "title": "The Believer",
-    "release_year": 1964,
-    "label": "Prestige",
-    "catalog_number": "PR 7292",
-    "is_leader": 1
-  },
-  {
-    "id": 47,
-    "discogs_release_id": 2007845,
-    "discogs_master_id": 32382,
-    "title": "Live At Birdland",
-    "release_year": 1964,
-    "label": "Impulse!",
-    "catalog_number": "AS-50",
     "is_leader": 1
   },
   {
@@ -820,6 +660,46 @@
     "is_leader": 1
   },
   {
+    "id": 44,
+    "discogs_release_id": 4037208,
+    "discogs_master_id": 75645,
+    "title": "Coltrane's Sound",
+    "release_year": 1964,
+    "label": "Atlantic",
+    "catalog_number": "SD 1419",
+    "is_leader": 1
+  },
+  {
+    "id": 47,
+    "discogs_release_id": 2007845,
+    "discogs_master_id": 32382,
+    "title": "Live At Birdland",
+    "release_year": 1964,
+    "label": "Impulse!",
+    "catalog_number": "AS-50",
+    "is_leader": 1
+  },
+  {
+    "id": 45,
+    "discogs_release_id": 6516507,
+    "discogs_master_id": 199261,
+    "title": "The Believer",
+    "release_year": 1964,
+    "label": "Prestige",
+    "catalog_number": "PR 7292",
+    "is_leader": 1
+  },
+  {
+    "id": 11,
+    "discogs_release_id": 880069,
+    "discogs_master_id": 62785,
+    "title": "Two Tenors",
+    "release_year": 1964,
+    "label": "Prestige",
+    "catalog_number": "PR 7043",
+    "is_leader": 1
+  },
+  {
     "id": 46,
     "discogs_release_id": 6890747,
     "discogs_master_id": 32287,
@@ -830,13 +710,13 @@
     "is_leader": 1
   },
   {
-    "id": 49,
-    "discogs_release_id": 26690453,
-    "discogs_master_id": 166323,
-    "title": "The Last Trane",
+    "id": 52,
+    "discogs_release_id": 3844785,
+    "discogs_master_id": 32353,
+    "title": "Bahia",
     "release_year": 1965,
     "label": "Prestige",
-    "catalog_number": "PR 7378",
+    "catalog_number": "PR 7353",
     "is_leader": 1
   },
   {
@@ -860,16 +740,6 @@
     "is_leader": 1
   },
   {
-    "id": 52,
-    "discogs_release_id": 3844785,
-    "discogs_master_id": 32353,
-    "title": "Bahia",
-    "release_year": 1965,
-    "label": "Prestige",
-    "catalog_number": "PR 7353",
-    "is_leader": 1
-  },
-  {
     "id": 189,
     "discogs_release_id": 2007863,
     "discogs_master_id": 197994,
@@ -878,6 +748,26 @@
     "label": "Impulse!",
     "catalog_number": "AS-85",
     "is_leader": 0
+  },
+  {
+    "id": 49,
+    "discogs_release_id": 26690453,
+    "discogs_master_id": 166323,
+    "title": "The Last Trane",
+    "release_year": 1965,
+    "label": "Prestige",
+    "catalog_number": "PR 7378",
+    "is_leader": 1
+  },
+  {
+    "id": 59,
+    "discogs_release_id": 532432,
+    "discogs_master_id": 32364,
+    "title": "Ascension (Edition I)",
+    "release_year": 1966,
+    "label": "Impulse!",
+    "catalog_number": "AS-95",
+    "is_leader": 1
   },
   {
     "id": 53,
@@ -890,13 +780,13 @@
     "is_leader": 1
   },
   {
-    "id": 54,
-    "discogs_release_id": 873311,
-    "discogs_master_id": 272048,
-    "title": "New Thing At Newport",
+    "id": 56,
+    "discogs_release_id": 466171,
+    "discogs_master_id": 75692,
+    "title": "Live At The Village Vanguard Again!",
     "release_year": 1966,
     "label": "Impulse!",
-    "catalog_number": "A-94",
+    "catalog_number": "AS-9124",
     "is_leader": 1
   },
   {
@@ -910,13 +800,13 @@
     "is_leader": 1
   },
   {
-    "id": 56,
-    "discogs_release_id": 466171,
-    "discogs_master_id": 75692,
-    "title": "Live At The Village Vanguard Again!",
+    "id": 54,
+    "discogs_release_id": 873311,
+    "discogs_master_id": 272048,
+    "title": "New Thing At Newport",
     "release_year": 1966,
     "label": "Impulse!",
-    "catalog_number": "AS-9124",
+    "catalog_number": "A-94",
     "is_leader": 1
   },
   {
@@ -940,26 +830,6 @@
     "is_leader": 1
   },
   {
-    "id": 59,
-    "discogs_release_id": 532432,
-    "discogs_master_id": 32364,
-    "title": "Ascension (Edition I)",
-    "release_year": 1966,
-    "label": "Impulse!",
-    "catalog_number": "AS-95",
-    "is_leader": 1
-  },
-  {
-    "id": 60,
-    "discogs_release_id": 4050175,
-    "discogs_master_id": 32372,
-    "title": "Kulu S\u00e9 Mama",
-    "release_year": 1967,
-    "label": "Impulse!",
-    "catalog_number": "A-9106",
-    "is_leader": 1
-  },
-  {
     "id": 61,
     "discogs_release_id": 1045223,
     "discogs_master_id": 37222,
@@ -970,13 +840,13 @@
     "is_leader": 1
   },
   {
-    "id": 62,
-    "discogs_release_id": 8514755,
-    "discogs_master_id": 37246,
-    "title": "Om",
+    "id": 60,
+    "discogs_release_id": 4050175,
+    "discogs_master_id": 32372,
+    "title": "Kulu Sé Mama",
     "release_year": 1967,
     "label": "Impulse!",
-    "catalog_number": "AS-9140",
+    "catalog_number": "A-9106",
     "is_leader": 1
   },
   {
@@ -990,6 +860,26 @@
     "is_leader": 1
   },
   {
+    "id": 62,
+    "discogs_release_id": 8514755,
+    "discogs_master_id": 37246,
+    "title": "Om",
+    "release_year": 1967,
+    "label": "Impulse!",
+    "catalog_number": "AS-9140",
+    "is_leader": 1
+  },
+  {
+    "id": 190,
+    "discogs_release_id": 1885283,
+    "discogs_master_id": 59543,
+    "title": "A Monastic Trio",
+    "release_year": 1968,
+    "label": "Impulse!",
+    "catalog_number": "A-9156",
+    "is_leader": 0
+  },
+  {
     "id": 64,
     "discogs_release_id": 4293129,
     "discogs_master_id": 65583,
@@ -997,6 +887,16 @@
     "release_year": 1968,
     "label": "Prestige",
     "catalog_number": "CPRX 240530",
+    "is_leader": 1
+  },
+  {
+    "id": 67,
+    "discogs_release_id": 2173436,
+    "discogs_master_id": 182523,
+    "title": "Cosmic Music",
+    "release_year": 1968,
+    "label": "Coltrane Recording Corporation",
+    "catalog_number": "AU-4950",
     "is_leader": 1
   },
   {
@@ -1020,13 +920,13 @@
     "is_leader": 1
   },
   {
-    "id": 67,
-    "discogs_release_id": 2173436,
-    "discogs_master_id": 182523,
-    "title": "Cosmic Music",
+    "id": 69,
+    "discogs_release_id": 13369117,
+    "discogs_master_id": 160345,
+    "title": "Soulin'",
     "release_year": 1968,
-    "label": "Coltrane Recording Corporation",
-    "catalog_number": "AU-4950",
+    "label": "Prestige",
+    "catalog_number": "CPRX 240 757",
     "is_leader": 1
   },
   {
@@ -1038,26 +938,6 @@
     "label": "Prestige",
     "catalog_number": "CPRX 240 383 D",
     "is_leader": 1
-  },
-  {
-    "id": 69,
-    "discogs_release_id": 13369117,
-    "discogs_master_id": 160345,
-    "title": "Soulin'",
-    "release_year": 1968,
-    "label": "Prestige",
-    "catalog_number": "CPRX 240 757",
-    "is_leader": 1
-  },
-  {
-    "id": 190,
-    "discogs_release_id": 1885283,
-    "discogs_master_id": 59543,
-    "title": "A Monastic Trio",
-    "release_year": 1968,
-    "label": "Impulse!",
-    "catalog_number": "A-9156",
-    "is_leader": 0
   },
   {
     "id": 191,
@@ -1080,16 +960,6 @@
     "is_leader": 1
   },
   {
-    "id": 71,
-    "discogs_release_id": 380678,
-    "discogs_master_id": 75708,
-    "title": "Sun Ship",
-    "release_year": 1971,
-    "label": "Impulse!",
-    "catalog_number": "AS-9211",
-    "is_leader": 1
-  },
-  {
     "id": 72,
     "discogs_release_id": 30381764,
     "discogs_master_id": 200017,
@@ -1097,6 +967,16 @@
     "release_year": 1971,
     "label": "Impulse!",
     "catalog_number": "AS-9202-2",
+    "is_leader": 1
+  },
+  {
+    "id": 71,
+    "discogs_release_id": 380678,
+    "discogs_master_id": 75708,
+    "title": "Sun Ship",
+    "release_year": 1971,
+    "label": "Impulse!",
+    "catalog_number": "AS-9211",
     "is_leader": 1
   },
   {
@@ -1110,16 +990,6 @@
     "is_leader": 1
   },
   {
-    "id": 74,
-    "discogs_release_id": 1354692,
-    "discogs_master_id": 618853,
-    "title": "Live In Paris Part 2",
-    "release_year": 1972,
-    "label": "BYG Records",
-    "catalog_number": "YX-2027",
-    "is_leader": 1
-  },
-  {
     "id": 75,
     "discogs_release_id": 981297,
     "discogs_master_id": 618854,
@@ -1130,6 +1000,16 @@
     "is_leader": 1
   },
   {
+    "id": 74,
+    "discogs_release_id": 1354692,
+    "discogs_master_id": 618853,
+    "title": "Live In Paris Part 2",
+    "release_year": 1972,
+    "label": "BYG Records",
+    "catalog_number": "YX-2027",
+    "is_leader": 1
+  },
+  {
     "id": 76,
     "discogs_release_id": 6287794,
     "discogs_master_id": 352344,
@@ -1137,16 +1017,6 @@
     "release_year": 1973,
     "label": "BYG Records",
     "catalog_number": "YX-2039",
-    "is_leader": 1
-  },
-  {
-    "id": 77,
-    "discogs_release_id": 13880845,
-    "discogs_master_id": 76015,
-    "title": "Live In Paris",
-    "release_year": 1973,
-    "label": "BYG Records",
-    "catalog_number": "YX-4001~2",
     "is_leader": 1
   },
   {
@@ -1170,6 +1040,16 @@
     "is_leader": 0
   },
   {
+    "id": 77,
+    "discogs_release_id": 13880845,
+    "discogs_master_id": 76015,
+    "title": "Live In Paris",
+    "release_year": 1973,
+    "label": "BYG Records",
+    "catalog_number": "YX-4001~2",
+    "is_leader": 1
+  },
+  {
     "id": 79,
     "discogs_release_id": 933890,
     "discogs_master_id": 75755,
@@ -1190,16 +1070,6 @@
     "is_leader": 1
   },
   {
-    "id": 38,
-    "discogs_release_id": 859340,
-    "discogs_master_id": 313934,
-    "title": "Dial Africa - 1958",
-    "release_year": 1975,
-    "label": "Musidisc",
-    "catalog_number": "30 JA 5158",
-    "is_leader": 1
-  },
-  {
     "id": 81,
     "discogs_release_id": 6717021,
     "discogs_master_id": 224002,
@@ -1210,13 +1080,13 @@
     "is_leader": 1
   },
   {
-    "id": 82,
-    "discogs_release_id": 1052400,
-    "discogs_master_id": 91613,
-    "title": "Two Giants Together - Rare Live Performance 1962",
-    "release_year": 1976,
+    "id": 38,
+    "discogs_release_id": 859340,
+    "discogs_master_id": 313934,
+    "title": "Dial Africa - 1958",
+    "release_year": 1975,
     "label": "Musidisc",
-    "catalog_number": "30 JA 5184",
+    "catalog_number": "30 JA 5158",
     "is_leader": 1
   },
   {
@@ -1240,33 +1110,13 @@
     "is_leader": 0
   },
   {
-    "id": 21,
-    "discogs_release_id": 574968,
-    "discogs_master_id": 75667,
-    "title": "Cannonball Adderley - John Coltrane",
-    "release_year": 1977,
-    "label": "AMIGA",
-    "catalog_number": "8 55 492",
-    "is_leader": 1
-  },
-  {
-    "id": 43,
-    "discogs_release_id": 380897,
-    "discogs_master_id": 123225,
-    "title": "Miles & Monk At Newport",
-    "release_year": 1977,
-    "label": "Columbia",
-    "catalog_number": "PC 8978",
-    "is_leader": 1
-  },
-  {
-    "id": 84,
-    "discogs_release_id": 12628739,
-    "discogs_master_id": null,
-    "title": "Afro Blue Impressions Vol 2",
-    "release_year": 1977,
-    "label": "Pablo Live",
-    "catalog_number": "2308 122",
+    "id": 82,
+    "discogs_release_id": 1052400,
+    "discogs_master_id": 91613,
+    "title": "Two Giants Together - Rare Live Performance 1962",
+    "release_year": 1976,
+    "label": "Musidisc",
+    "catalog_number": "30 JA 5184",
     "is_leader": 1
   },
   {
@@ -1280,6 +1130,26 @@
     "is_leader": 1
   },
   {
+    "id": 84,
+    "discogs_release_id": 12628739,
+    "discogs_master_id": null,
+    "title": "Afro Blue Impressions Vol 2",
+    "release_year": 1977,
+    "label": "Pablo Live",
+    "catalog_number": "2308 122",
+    "is_leader": 1
+  },
+  {
+    "id": 21,
+    "discogs_release_id": 574968,
+    "discogs_master_id": 75667,
+    "title": "Cannonball Adderley - John Coltrane",
+    "release_year": 1977,
+    "label": "AMIGA",
+    "catalog_number": "8 55 492",
+    "is_leader": 1
+  },
+  {
     "id": 86,
     "discogs_release_id": 372811,
     "discogs_master_id": 75774,
@@ -1287,16 +1157,6 @@
     "release_year": 1977,
     "label": "ABC Impulse!",
     "catalog_number": "AS-9332",
-    "is_leader": 1
-  },
-  {
-    "id": 87,
-    "discogs_release_id": 2195036,
-    "discogs_master_id": 223986,
-    "title": "The Other Village Vanguard Tapes",
-    "release_year": 1977,
-    "label": "ABC Impulse!",
-    "catalog_number": "AS-9325",
     "is_leader": 1
   },
   {
@@ -1310,23 +1170,13 @@
     "is_leader": 1
   },
   {
-    "id": 89,
-    "discogs_release_id": 2967545,
-    "discogs_master_id": 514095,
-    "title": "The Inner Man",
+    "id": 43,
+    "discogs_release_id": 380897,
+    "discogs_master_id": 123225,
+    "title": "Miles & Monk At Newport",
     "release_year": 1977,
-    "label": "Vee Jay Records",
-    "catalog_number": "UXP-88-JY",
-    "is_leader": 1
-  },
-  {
-    "id": 90,
-    "discogs_release_id": 29014228,
-    "discogs_master_id": 392091,
-    "title": "The Big Sound",
-    "release_year": 1977,
-    "label": "Prestige",
-    "catalog_number": "VIJ-5031-M",
+    "label": "Columbia",
+    "catalog_number": "PC 8978",
     "is_leader": 1
   },
   {
@@ -1340,13 +1190,33 @@
     "is_leader": 0
   },
   {
-    "id": 92,
-    "discogs_release_id": 572141,
-    "discogs_master_id": 75992,
-    "title": "The Mastery Of John Coltrane / Vol. III \"Jupiter Variation\"",
-    "release_year": 1978,
+    "id": 90,
+    "discogs_release_id": 29014228,
+    "discogs_master_id": 392091,
+    "title": "The Big Sound",
+    "release_year": 1977,
+    "label": "Prestige",
+    "catalog_number": "VIJ-5031-M",
+    "is_leader": 1
+  },
+  {
+    "id": 89,
+    "discogs_release_id": 2967545,
+    "discogs_master_id": 514095,
+    "title": "The Inner Man",
+    "release_year": 1977,
+    "label": "Vee Jay Records",
+    "catalog_number": "UXP-88-JY",
+    "is_leader": 1
+  },
+  {
+    "id": 87,
+    "discogs_release_id": 2195036,
+    "discogs_master_id": 223986,
+    "title": "The Other Village Vanguard Tapes",
+    "release_year": 1977,
     "label": "ABC Impulse!",
-    "catalog_number": "IA-9360",
+    "catalog_number": "AS-9325",
     "is_leader": 1
   },
   {
@@ -1370,13 +1240,13 @@
     "is_leader": 1
   },
   {
-    "id": 95,
-    "discogs_release_id": 3430057,
-    "discogs_master_id": 76011,
-    "title": "The Paris Concert",
-    "release_year": 1979,
-    "label": "Pablo Live",
-    "catalog_number": "2308 217",
+    "id": 92,
+    "discogs_release_id": 572141,
+    "discogs_master_id": 75992,
+    "title": "The Mastery Of John Coltrane / Vol. III \"Jupiter Variation\"",
+    "release_year": 1978,
+    "label": "ABC Impulse!",
+    "catalog_number": "IA-9360",
     "is_leader": 1
   },
   {
@@ -1387,6 +1257,16 @@
     "release_year": 1979,
     "label": "ABC Impulse!",
     "catalog_number": "IZ-9361/2",
+    "is_leader": 1
+  },
+  {
+    "id": 95,
+    "discogs_release_id": 3430057,
+    "discogs_master_id": 76011,
+    "title": "The Paris Concert",
+    "release_year": 1979,
+    "label": "Pablo Live",
+    "catalog_number": "2308 217",
     "is_leader": 1
   },
   {
@@ -1470,16 +1350,6 @@
     "is_leader": 1
   },
   {
-    "id": 104,
-    "discogs_release_id": 6208352,
-    "discogs_master_id": 699971,
-    "title": "The Coltrane Legacy",
-    "release_year": 1985,
-    "label": "Video Artists International, Inc.",
-    "catalog_number": "69035",
-    "is_leader": 1
-  },
-  {
     "id": 195,
     "discogs_release_id": 4993525,
     "discogs_master_id": 1453989,
@@ -1500,6 +1370,16 @@
     "is_leader": 0
   },
   {
+    "id": 104,
+    "discogs_release_id": 6208352,
+    "discogs_master_id": 699971,
+    "title": "The Coltrane Legacy",
+    "release_year": 1985,
+    "label": "Video Artists International, Inc.",
+    "catalog_number": "69035",
+    "is_leader": 1
+  },
+  {
     "id": 197,
     "discogs_release_id": 5730860,
     "discogs_master_id": null,
@@ -1515,8 +1395,18 @@
     "discogs_master_id": 404232,
     "title": "For Minors Only",
     "release_year": 1986,
-    "label": "Th\u00e9sis Jazz",
+    "label": "Thésis Jazz",
     "catalog_number": "THJ 82028",
+    "is_leader": 0
+  },
+  {
+    "id": 200,
+    "discogs_release_id": 2279908,
+    "discogs_master_id": 615151,
+    "title": "All White People Look Alike",
+    "release_year": 1987,
+    "label": "Some Philharmonic Music",
+    "catalog_number": "SOME PHIL 2",
     "is_leader": 0
   },
   {
@@ -1540,24 +1430,14 @@
     "is_leader": 0
   },
   {
-    "id": 200,
-    "discogs_release_id": 2279908,
-    "discogs_master_id": 615151,
-    "title": "All White People Look Alike",
-    "release_year": 1987,
-    "label": "Some Philharmonic Music",
-    "catalog_number": "SOME PHIL 2",
-    "is_leader": 0
-  },
-  {
-    "id": 106,
-    "discogs_release_id": 2593812,
-    "discogs_master_id": 463346,
-    "title": "Live In Antibes, 1965",
+    "id": 201,
+    "discogs_release_id": 33969756,
+    "discogs_master_id": null,
+    "title": "Benefit",
     "release_year": 1988,
-    "label": "France's Concert",
-    "catalog_number": "FC 119",
-    "is_leader": 1
+    "label": "Fly By Night Sas",
+    "catalog_number": "CDFLY 1042",
+    "is_leader": 0
   },
   {
     "id": 107,
@@ -1567,6 +1447,16 @@
     "release_year": 1988,
     "label": "Bandstand",
     "catalog_number": "BDCD1514",
+    "is_leader": 1
+  },
+  {
+    "id": 106,
+    "discogs_release_id": 2593812,
+    "discogs_master_id": 463346,
+    "title": "Live In Antibes, 1965",
+    "release_year": 1988,
+    "label": "France's Concert",
+    "catalog_number": "FC 119",
     "is_leader": 1
   },
   {
@@ -1580,16 +1470,6 @@
     "is_leader": 1
   },
   {
-    "id": 201,
-    "discogs_release_id": 33969756,
-    "discogs_master_id": null,
-    "title": "Benefit",
-    "release_year": 1988,
-    "label": "Fly By Night Sas",
-    "catalog_number": "CDFLY 1042",
-    "is_leader": 0
-  },
-  {
     "id": 100,
     "discogs_release_id": 3402720,
     "discogs_master_id": 570099,
@@ -1597,16 +1477,6 @@
     "release_year": 1989,
     "label": "Fresh Sound Records",
     "catalog_number": "FSR-CD 20",
-    "is_leader": 1
-  },
-  {
-    "id": 109,
-    "discogs_release_id": 8757731,
-    "discogs_master_id": 512568,
-    "title": "Copenhagen 1960",
-    "release_year": 1989,
-    "label": "Royal Jazz",
-    "catalog_number": "RJ 501",
     "is_leader": 1
   },
   {
@@ -1620,14 +1490,14 @@
     "is_leader": 1
   },
   {
-    "id": 202,
-    "discogs_release_id": 3720256,
-    "discogs_master_id": 452549,
-    "title": "Weldon & The Kats",
+    "id": 109,
+    "discogs_release_id": 8757731,
+    "discogs_master_id": 512568,
+    "title": "Copenhagen 1960",
     "release_year": 1989,
-    "label": "Nodlew Music",
-    "catalog_number": "1003",
-    "is_leader": 0
+    "label": "Royal Jazz",
+    "catalog_number": "RJ 501",
+    "is_leader": 1
   },
   {
     "id": 203,
@@ -1637,6 +1507,16 @@
     "release_year": 1989,
     "label": "Columbia",
     "catalog_number": "CK 45358",
+    "is_leader": 0
+  },
+  {
+    "id": 202,
+    "discogs_release_id": 3720256,
+    "discogs_master_id": 452549,
+    "title": "Weldon & The Kats",
+    "release_year": 1989,
+    "label": "Nodlew Music",
+    "catalog_number": "1003",
     "is_leader": 0
   },
   {
@@ -1660,14 +1540,14 @@
     "is_leader": 1
   },
   {
-    "id": 111,
-    "discogs_release_id": 14806345,
-    "discogs_master_id": 1397169,
-    "title": "The World According To John Coltrane",
+    "id": 205,
+    "discogs_release_id": 2632988,
+    "discogs_master_id": 624057,
+    "title": "Hearts Of Fire",
     "release_year": 1991,
-    "label": "BMG Video",
-    "catalog_number": "80067-6",
-    "is_leader": 1
+    "label": "GRP",
+    "catalog_number": "GRD-9653",
+    "is_leader": 0
   },
   {
     "id": 113,
@@ -1678,6 +1558,16 @@
     "label": "Prestige",
     "catalog_number": "VICJ-23573",
     "is_leader": 1
+  },
+  {
+    "id": 204,
+    "discogs_release_id": 6390573,
+    "discogs_master_id": 1229823,
+    "title": "Matchowé",
+    "release_year": 1991,
+    "label": "Buda Musique",
+    "catalog_number": "82814-2",
+    "is_leader": 0
   },
   {
     "id": 114,
@@ -1700,23 +1590,33 @@
     "is_leader": 1
   },
   {
-    "id": 204,
-    "discogs_release_id": 6390573,
-    "discogs_master_id": 1229823,
-    "title": "Matchow\u00e9",
+    "id": 111,
+    "discogs_release_id": 14806345,
+    "discogs_master_id": 1397169,
+    "title": "The World According To John Coltrane",
     "release_year": 1991,
-    "label": "Buda Musique",
-    "catalog_number": "82814-2",
+    "label": "BMG Video",
+    "catalog_number": "80067-6",
+    "is_leader": 1
+  },
+  {
+    "id": 207,
+    "discogs_release_id": 1602402,
+    "discogs_master_id": 1451543,
+    "title": "Afrodisiac",
+    "release_year": 1992,
+    "label": "Zoo Entertainment",
+    "catalog_number": "72445-11035-2",
     "is_leader": 0
   },
   {
-    "id": 205,
-    "discogs_release_id": 2632988,
-    "discogs_master_id": 624057,
-    "title": "Hearts Of Fire",
-    "release_year": 1991,
-    "label": "GRP",
-    "catalog_number": "GRD-9653",
+    "id": 206,
+    "discogs_release_id": 37032387,
+    "discogs_master_id": null,
+    "title": "Dig It !",
+    "release_year": 1992,
+    "label": "Original Jazz Classics",
+    "catalog_number": "OJCCD-392-2 (P7229)",
     "is_leader": 0
   },
   {
@@ -1730,26 +1630,6 @@
     "is_leader": 1
   },
   {
-    "id": 206,
-    "discogs_release_id": 37032387,
-    "discogs_master_id": null,
-    "title": "Dig It !",
-    "release_year": 1992,
-    "label": "Original Jazz Classics",
-    "catalog_number": "OJCCD-392-2 (P7229)",
-    "is_leader": 0
-  },
-  {
-    "id": 207,
-    "discogs_release_id": 1602402,
-    "discogs_master_id": 1451543,
-    "title": "Afrodisiac",
-    "release_year": 1992,
-    "label": "Zoo Entertainment",
-    "catalog_number": "72445-11035-2",
-    "is_leader": 0
-  },
-  {
     "id": 208,
     "discogs_release_id": 1925189,
     "discogs_master_id": 220618,
@@ -1757,6 +1637,16 @@
     "release_year": 1992,
     "label": "Polydor",
     "catalog_number": "513 197-2",
+    "is_leader": 0
+  },
+  {
+    "id": 209,
+    "discogs_release_id": 118142,
+    "discogs_master_id": 62486,
+    "title": "Illuminate The Planet",
+    "release_year": 1993,
+    "label": "MFS",
+    "catalog_number": "323.7038.2 41",
     "is_leader": 0
   },
   {
@@ -1770,20 +1660,10 @@
     "is_leader": 1
   },
   {
-    "id": 209,
-    "discogs_release_id": 118142,
-    "discogs_master_id": 62486,
-    "title": "Illuminate The Planet",
-    "release_year": 1993,
-    "label": "MFS",
-    "catalog_number": "323.7038.2 41",
-    "is_leader": 0
-  },
-  {
     "id": 118,
     "discogs_release_id": 4668633,
     "discogs_master_id": 614510,
-    "title": "En Concert Avec Europe 1 - Olympia Mars \u2022 1960 - Octobre \u2022 1960",
+    "title": "En Concert Avec Europe 1 - Olympia Mars • 1960 - Octobre • 1960",
     "release_year": 1994,
     "label": "Trema",
     "catalog_number": "710455",
@@ -1810,6 +1690,16 @@
     "is_leader": 0
   },
   {
+    "id": 213,
+    "discogs_release_id": 11034689,
+    "discogs_master_id": null,
+    "title": "Norrbotten Big Band",
+    "release_year": 1995,
+    "label": "Caprice Records",
+    "catalog_number": "CAP 21494",
+    "is_leader": 0
+  },
+  {
     "id": 120,
     "discogs_release_id": 6559269,
     "discogs_master_id": null,
@@ -1817,16 +1707,6 @@
     "release_year": 1995,
     "label": "Rhino Records (2)",
     "catalog_number": "R1 71984",
-    "is_leader": 1
-  },
-  {
-    "id": 121,
-    "discogs_release_id": 1172049,
-    "discogs_master_id": 75823,
-    "title": "Stellar Regions",
-    "release_year": 1995,
-    "label": "Impulse!",
-    "catalog_number": "IMP 169",
     "is_leader": 1
   },
   {
@@ -1850,14 +1730,14 @@
     "is_leader": 0
   },
   {
-    "id": 213,
-    "discogs_release_id": 11034689,
-    "discogs_master_id": null,
-    "title": "Norrbotten Big Band",
+    "id": 121,
+    "discogs_release_id": 1172049,
+    "discogs_master_id": 75823,
+    "title": "Stellar Regions",
     "release_year": 1995,
-    "label": "Caprice Records",
-    "catalog_number": "CAP 21494",
-    "is_leader": 0
+    "label": "Impulse!",
+    "catalog_number": "IMP 169",
+    "is_leader": 1
   },
   {
     "id": 123,
@@ -1910,16 +1790,6 @@
     "is_leader": 0
   },
   {
-    "id": 125,
-    "discogs_release_id": 1733132,
-    "discogs_master_id": 293362,
-    "title": "Living Space",
-    "release_year": 1998,
-    "label": "Impulse!",
-    "catalog_number": "IMPD-246",
-    "is_leader": 1
-  },
-  {
     "id": 216,
     "discogs_release_id": 5576055,
     "discogs_master_id": null,
@@ -1950,6 +1820,16 @@
     "is_leader": 0
   },
   {
+    "id": 125,
+    "discogs_release_id": 1733132,
+    "discogs_master_id": 293362,
+    "title": "Living Space",
+    "release_year": 1998,
+    "label": "Impulse!",
+    "catalog_number": "IMPD-246",
+    "is_leader": 1
+  },
+  {
     "id": 219,
     "discogs_release_id": 2487841,
     "discogs_master_id": 1573892,
@@ -1957,16 +1837,6 @@
     "release_year": 1998,
     "label": "Fresh Sound New Talent",
     "catalog_number": "FSNT 037 CD",
-    "is_leader": 0
-  },
-  {
-    "id": 220,
-    "discogs_release_id": 31218397,
-    "discogs_master_id": null,
-    "title": "Tornant A Jamaica",
-    "release_year": 1999,
-    "label": "Not On Label",
-    "catalog_number": "none",
     "is_leader": 0
   },
   {
@@ -1980,14 +1850,14 @@
     "is_leader": 0
   },
   {
-    "id": 126,
-    "discogs_release_id": 2823724,
-    "discogs_master_id": 1429606,
-    "title": "The Sound Of Miles Davis",
-    "release_year": 2000,
-    "label": "Columbia",
+    "id": 220,
+    "discogs_release_id": 31218397,
+    "discogs_master_id": null,
+    "title": "Tornant A Jamaica",
+    "release_year": 1999,
+    "label": "Not On Label",
     "catalog_number": "none",
-    "is_leader": 1
+    "is_leader": 0
   },
   {
     "id": 222,
@@ -1997,16 +1867,6 @@
     "release_year": 2000,
     "label": "Grass Roots Records (3)",
     "catalog_number": "GRD010",
-    "is_leader": 0
-  },
-  {
-    "id": 223,
-    "discogs_release_id": 1764706,
-    "discogs_master_id": 1263833,
-    "title": "The Zu Side Of The Chadbourne",
-    "release_year": 2000,
-    "label": "Felmay",
-    "catalog_number": "Fy 7018",
     "is_leader": 0
   },
   {
@@ -2020,23 +1880,23 @@
     "is_leader": 0
   },
   {
-    "id": 127,
-    "discogs_release_id": 678281,
-    "discogs_master_id": 76017,
-    "title": "The Olatunji Concert: The Last Live Recording",
-    "release_year": 2001,
-    "label": "Impulse!",
-    "catalog_number": "314 589 120-2",
+    "id": 126,
+    "discogs_release_id": 2823724,
+    "discogs_master_id": 1429606,
+    "title": "The Sound Of Miles Davis",
+    "release_year": 2000,
+    "label": "Columbia",
+    "catalog_number": "none",
     "is_leader": 1
   },
   {
-    "id": 225,
-    "discogs_release_id": 10671014,
-    "discogs_master_id": null,
-    "title": "Live At Onyx",
-    "release_year": 2001,
-    "label": "File Records",
-    "catalog_number": "FRCD-111",
+    "id": 223,
+    "discogs_release_id": 1764706,
+    "discogs_master_id": 1263833,
+    "title": "The Zu Side Of The Chadbourne",
+    "release_year": 2000,
+    "label": "Felmay",
+    "catalog_number": "Fy 7018",
     "is_leader": 0
   },
   {
@@ -2050,6 +1910,16 @@
     "is_leader": 0
   },
   {
+    "id": 225,
+    "discogs_release_id": 10671014,
+    "discogs_master_id": null,
+    "title": "Live At Onyx",
+    "release_year": 2001,
+    "label": "File Records",
+    "catalog_number": "FRCD-111",
+    "is_leader": 0
+  },
+  {
     "id": 227,
     "discogs_release_id": 14477956,
     "discogs_master_id": 1645609,
@@ -2057,6 +1927,26 @@
     "release_year": 2001,
     "label": "Linn Records",
     "catalog_number": "AKD 196",
+    "is_leader": 0
+  },
+  {
+    "id": 127,
+    "discogs_release_id": 678281,
+    "discogs_master_id": 76017,
+    "title": "The Olatunji Concert: The Last Live Recording",
+    "release_year": 2001,
+    "label": "Impulse!",
+    "catalog_number": "314 589 120-2",
+    "is_leader": 1
+  },
+  {
+    "id": 229,
+    "discogs_release_id": 30901722,
+    "discogs_master_id": null,
+    "title": "Hi-Fly = ハイ・フライ",
+    "release_year": 2002,
+    "label": "Roving Spirits",
+    "catalog_number": "RKCJ 2003",
     "is_leader": 0
   },
   {
@@ -2068,6 +1958,16 @@
     "label": "RMG Records",
     "catalog_number": "rm 033 mp3",
     "is_leader": 1
+  },
+  {
+    "id": 230,
+    "discogs_release_id": 35065739,
+    "discogs_master_id": null,
+    "title": "Mechanism",
+    "release_year": 2002,
+    "label": "Not On Label",
+    "catalog_number": "none",
+    "is_leader": 0
   },
   {
     "id": 129,
@@ -2087,26 +1987,6 @@
     "release_year": 2002,
     "label": "Golden Years Of New Jazz",
     "catalog_number": "GY 17",
-    "is_leader": 0
-  },
-  {
-    "id": 229,
-    "discogs_release_id": 30901722,
-    "discogs_master_id": null,
-    "title": "Hi-Fly = \u30cf\u30a4\u30fb\u30d5\u30e9\u30a4",
-    "release_year": 2002,
-    "label": "Roving Spirits",
-    "catalog_number": "RKCJ 2003",
-    "is_leader": 0
-  },
-  {
-    "id": 230,
-    "discogs_release_id": 35065739,
-    "discogs_master_id": null,
-    "title": "Mechanism",
-    "release_year": 2002,
-    "label": "Not On Label",
-    "catalog_number": "none",
     "is_leader": 0
   },
   {
@@ -2130,13 +2010,13 @@
     "is_leader": 0
   },
   {
-    "id": 233,
-    "discogs_release_id": 10896594,
-    "discogs_master_id": null,
-    "title": "The Sound Of New York Jazz Underground ",
+    "id": 236,
+    "discogs_release_id": 582510,
+    "discogs_master_id": 1310861,
+    "title": "A Love Supreme",
     "release_year": 2004,
-    "label": "Fresh Sound New Talent",
-    "catalog_number": "FSNT 200",
+    "label": "Palmetto Records",
+    "catalog_number": "PM 2106",
     "is_leader": 0
   },
   {
@@ -2160,23 +2040,23 @@
     "is_leader": 0
   },
   {
-    "id": 236,
-    "discogs_release_id": 582510,
-    "discogs_master_id": 1310861,
-    "title": "A Love Supreme",
+    "id": 233,
+    "discogs_release_id": 10896594,
+    "discogs_master_id": null,
+    "title": "The Sound Of New York Jazz Underground ",
     "release_year": 2004,
-    "label": "Palmetto Records",
-    "catalog_number": "PM 2106",
+    "label": "Fresh Sound New Talent",
+    "catalog_number": "FSNT 200",
     "is_leader": 0
   },
   {
-    "id": 119,
-    "discogs_release_id": 2693961,
-    "discogs_master_id": 325969,
-    "title": "Live In Den Haag",
+    "id": 132,
+    "discogs_release_id": 546933,
+    "discogs_master_id": 71667,
+    "title": "At Carnegie Hall",
     "release_year": 2005,
-    "label": "Lone Hill Jazz",
-    "catalog_number": "LHJ10206",
+    "label": "Blue Note",
+    "catalog_number": "0946 3 35173 2 5",
     "is_leader": 1
   },
   {
@@ -2190,6 +2070,26 @@
     "is_leader": 1
   },
   {
+    "id": 119,
+    "discogs_release_id": 2693961,
+    "discogs_master_id": 325969,
+    "title": "Live In Den Haag",
+    "release_year": 2005,
+    "label": "Lone Hill Jazz",
+    "catalog_number": "LHJ10206",
+    "is_leader": 1
+  },
+  {
+    "id": 238,
+    "discogs_release_id": 7172142,
+    "discogs_master_id": 853212,
+    "title": "Love For Sale",
+    "release_year": 2005,
+    "label": "Polonia Records",
+    "catalog_number": "CD 215",
+    "is_leader": 0
+  },
+  {
     "id": 131,
     "discogs_release_id": 2041387,
     "discogs_master_id": 75927,
@@ -2200,16 +2100,6 @@
     "is_leader": 1
   },
   {
-    "id": 132,
-    "discogs_release_id": 546933,
-    "discogs_master_id": 71667,
-    "title": "At Carnegie Hall",
-    "release_year": 2005,
-    "label": "Blue Note",
-    "catalog_number": "0946 3 35173 2 5",
-    "is_leader": 1
-  },
-  {
     "id": 237,
     "discogs_release_id": 3035576,
     "discogs_master_id": null,
@@ -2217,16 +2107,6 @@
     "release_year": 2005,
     "label": "Not On Label (Clockwork (22) Self-released)",
     "catalog_number": "PAC2980",
-    "is_leader": 0
-  },
-  {
-    "id": 238,
-    "discogs_release_id": 7172142,
-    "discogs_master_id": 853212,
-    "title": "Love For Sale",
-    "release_year": 2005,
-    "label": "Polonia Records",
-    "catalog_number": "CD 215",
     "is_leader": 0
   },
   {
@@ -2270,6 +2150,16 @@
     "is_leader": 0
   },
   {
+    "id": 248,
+    "discogs_release_id": 2205223,
+    "discogs_master_id": 64650,
+    "title": "Ascenseur Pour L'Échafaud = Lift To The Scaffold",
+    "release_year": 2009,
+    "label": "Jazz Wax Records",
+    "catalog_number": "JWR 4503",
+    "is_leader": 0
+  },
+  {
     "id": 243,
     "discogs_release_id": 2099021,
     "discogs_master_id": null,
@@ -2283,7 +2173,7 @@
     "id": 244,
     "discogs_release_id": 7117116,
     "discogs_master_id": null,
-    "title": "Jeste\u015bmy... Witold Janiak Mainstreet Quartet",
+    "title": "Jesteśmy... Witold Janiak Mainstreet Quartet",
     "release_year": 2009,
     "label": "Polskie Radio Katowice",
     "catalog_number": "PRK CD 104",
@@ -2300,16 +2190,6 @@
     "is_leader": 0
   },
   {
-    "id": 246,
-    "discogs_release_id": 4305801,
-    "discogs_master_id": 1833148,
-    "title": "Words",
-    "release_year": 2009,
-    "label": "Verve Records",
-    "catalog_number": "UCCJ-2079",
-    "is_leader": 0
-  },
-  {
     "id": 247,
     "discogs_release_id": 2519893,
     "discogs_master_id": 48172,
@@ -2320,13 +2200,13 @@
     "is_leader": 0
   },
   {
-    "id": 248,
-    "discogs_release_id": 2205223,
-    "discogs_master_id": 64650,
-    "title": "Ascenseur Pour L'\u00c9chafaud = Lift To The Scaffold",
+    "id": 246,
+    "discogs_release_id": 4305801,
+    "discogs_master_id": 1833148,
+    "title": "Words",
     "release_year": 2009,
-    "label": "Jazz Wax Records",
-    "catalog_number": "JWR 4503",
+    "label": "Verve Records",
+    "catalog_number": "UCCJ-2079",
     "is_leader": 0
   },
   {
@@ -2340,16 +2220,6 @@
     "is_leader": 1
   },
   {
-    "id": 249,
-    "discogs_release_id": 7117549,
-    "discogs_master_id": null,
-    "title": "Urba\u0144ski",
-    "release_year": 2010,
-    "label": "Not On Label",
-    "catalog_number": "none",
-    "is_leader": 0
-  },
-  {
     "id": 250,
     "discogs_release_id": 5076049,
     "discogs_master_id": 4299024,
@@ -2360,13 +2230,13 @@
     "is_leader": 0
   },
   {
-    "id": 251,
-    "discogs_release_id": 13115827,
+    "id": 249,
+    "discogs_release_id": 7117549,
     "discogs_master_id": null,
-    "title": "Waltzing Moon",
-    "release_year": 2011,
-    "label": "Celinka",
-    "catalog_number": "CEL CD 020",
+    "title": "Urbański",
+    "release_year": 2010,
+    "label": "Not On Label",
+    "catalog_number": "none",
     "is_leader": 0
   },
   {
@@ -2377,6 +2247,16 @@
     "release_year": 2011,
     "label": "EWE Records",
     "catalog_number": "EWBS-0184",
+    "is_leader": 0
+  },
+  {
+    "id": 251,
+    "discogs_release_id": 13115827,
+    "discogs_master_id": null,
+    "title": "Waltzing Moon",
+    "release_year": 2011,
+    "label": "Celinka",
+    "catalog_number": "CEL CD 020",
     "is_leader": 0
   },
   {
@@ -2400,16 +2280,6 @@
     "is_leader": 0
   },
   {
-    "id": 254,
-    "discogs_release_id": 8695359,
-    "discogs_master_id": null,
-    "title": "Li'l Darlin'",
-    "release_year": 2012,
-    "label": "Spice Of Life",
-    "catalog_number": "PBCM-61045",
-    "is_leader": 0
-  },
-  {
     "id": 255,
     "discogs_release_id": 10847028,
     "discogs_master_id": null,
@@ -2430,6 +2300,16 @@
     "is_leader": 0
   },
   {
+    "id": 254,
+    "discogs_release_id": 8695359,
+    "discogs_master_id": null,
+    "title": "Li'l Darlin'",
+    "release_year": 2012,
+    "label": "Spice Of Life",
+    "catalog_number": "PBCM-61045",
+    "is_leader": 0
+  },
+  {
     "id": 257,
     "discogs_release_id": 4918976,
     "discogs_master_id": 1498213,
@@ -2440,43 +2320,13 @@
     "is_leader": 0
   },
   {
-    "id": 258,
-    "discogs_release_id": 4640880,
-    "discogs_master_id": null,
-    "title": "Om Suite Ohm",
-    "release_year": 2013,
-    "label": "Dog My Cat Records",
-    "catalog_number": "DMCR00874",
-    "is_leader": 0
-  },
-  {
-    "id": 259,
-    "discogs_release_id": 6146551,
-    "discogs_master_id": null,
-    "title": "un",
-    "release_year": 2013,
-    "label": "unmusic",
-    "catalog_number": "UNCD01",
-    "is_leader": 0
-  },
-  {
     "id": 260,
     "discogs_release_id": 7185618,
     "discogs_master_id": null,
-    "title": "Don\u2019t Explain",
+    "title": "Don’t Explain",
     "release_year": 2013,
     "label": "SOJazz Records",
     "catalog_number": "SOJ 008",
-    "is_leader": 0
-  },
-  {
-    "id": 261,
-    "discogs_release_id": 11659401,
-    "discogs_master_id": null,
-    "title": "En Mots M\u00e2ch\u00e9s Et Notes Bris\u00e9es",
-    "release_year": 2013,
-    "label": "Not On Label (Raptou Self-released)",
-    "catalog_number": "none",
     "is_leader": 0
   },
   {
@@ -2490,6 +2340,26 @@
     "is_leader": 0
   },
   {
+    "id": 261,
+    "discogs_release_id": 11659401,
+    "discogs_master_id": null,
+    "title": "En Mots Mâchés Et Notes Brisées",
+    "release_year": 2013,
+    "label": "Not On Label (Raptou Self-released)",
+    "catalog_number": "none",
+    "is_leader": 0
+  },
+  {
+    "id": 258,
+    "discogs_release_id": 4640880,
+    "discogs_master_id": null,
+    "title": "Om Suite Ohm",
+    "release_year": 2013,
+    "label": "Dog My Cat Records",
+    "catalog_number": "DMCR00874",
+    "is_leader": 0
+  },
+  {
     "id": 263,
     "discogs_release_id": 13792554,
     "discogs_master_id": 1069878,
@@ -2500,14 +2370,24 @@
     "is_leader": 0
   },
   {
-    "id": 135,
-    "discogs_release_id": 38941288,
+    "id": 259,
+    "discogs_release_id": 6146551,
     "discogs_master_id": null,
-    "title": "The quintessence - NEW YORK CITY 1956-1962",
+    "title": "un",
+    "release_year": 2013,
+    "label": "unmusic",
+    "catalog_number": "UNCD01",
+    "is_leader": 0
+  },
+  {
+    "id": 265,
+    "discogs_release_id": 15626604,
+    "discogs_master_id": 1804668,
+    "title": "John Coltrane: A Love Supreme",
     "release_year": 2014,
-    "label": "Fr\u00e9meaux & Associ\u00e9s",
-    "catalog_number": "FA 297",
-    "is_leader": 1
+    "label": "Jazz&People",
+    "catalog_number": "JPCD 814001",
+    "is_leader": 0
   },
   {
     "id": 136,
@@ -2530,26 +2410,6 @@
     "is_leader": 1
   },
   {
-    "id": 264,
-    "discogs_release_id": 12935773,
-    "discogs_master_id": null,
-    "title": "\u0150szi V\u00e1zlatok - \u00c9l\u0151 Koncertfelv\u00e9telek",
-    "release_year": 2014,
-    "label": "Not On Label (T\u00e1rk\u00e1ny M\u0171vek Self-released)",
-    "catalog_number": "TM 2014",
-    "is_leader": 0
-  },
-  {
-    "id": 265,
-    "discogs_release_id": 15626604,
-    "discogs_master_id": 1804668,
-    "title": "John Coltrane: A Love Supreme",
-    "release_year": 2014,
-    "label": "Jazz&People",
-    "catalog_number": "JPCD 814001",
-    "is_leader": 0
-  },
-  {
     "id": 266,
     "discogs_release_id": 7947061,
     "discogs_master_id": 118117,
@@ -2557,6 +2417,46 @@
     "release_year": 2014,
     "label": "Masterworks Series",
     "catalog_number": "21348",
+    "is_leader": 0
+  },
+  {
+    "id": 135,
+    "discogs_release_id": 38941288,
+    "discogs_master_id": null,
+    "title": "The quintessence - NEW YORK CITY 1956-1962",
+    "release_year": 2014,
+    "label": "Frémeaux & Associés",
+    "catalog_number": "FA 297",
+    "is_leader": 1
+  },
+  {
+    "id": 264,
+    "discogs_release_id": 12935773,
+    "discogs_master_id": null,
+    "title": "Őszi Vázlatok - Élő Koncertfelvételek",
+    "release_year": 2014,
+    "label": "Not On Label (Tárkány Művek Self-released)",
+    "catalog_number": "TM 2014",
+    "is_leader": 0
+  },
+  {
+    "id": 268,
+    "discogs_release_id": 12652962,
+    "discogs_master_id": null,
+    "title": "Aoura",
+    "release_year": 2015,
+    "label": "Frémeaux & Associés",
+    "catalog_number": "FA 8517",
+    "is_leader": 0
+  },
+  {
+    "id": 270,
+    "discogs_release_id": 7268442,
+    "discogs_master_id": 863628,
+    "title": "At Newport 1955-1975 (The Bootleg Series Vol. 4)",
+    "release_year": 2015,
+    "label": "Columbia",
+    "catalog_number": "88875081952",
     "is_leader": 0
   },
   {
@@ -2570,16 +2470,6 @@
     "is_leader": 0
   },
   {
-    "id": 268,
-    "discogs_release_id": 12652962,
-    "discogs_master_id": null,
-    "title": "Aoura",
-    "release_year": 2015,
-    "label": "Fr\u00e9meaux & Associ\u00e9s",
-    "catalog_number": "FA 8517",
-    "is_leader": 0
-  },
-  {
     "id": 269,
     "discogs_release_id": 13807206,
     "discogs_master_id": null,
@@ -2590,13 +2480,23 @@
     "is_leader": 0
   },
   {
-    "id": 270,
-    "discogs_release_id": 7268442,
-    "discogs_master_id": 863628,
-    "title": "At Newport 1955-1975 (The Bootleg Series Vol. 4)",
-    "release_year": 2015,
-    "label": "Columbia",
-    "catalog_number": "88875081952",
+    "id": 273,
+    "discogs_release_id": 9575178,
+    "discogs_master_id": 2824847,
+    "title": "Final Definition",
+    "release_year": 2016,
+    "label": "P-Vine Records",
+    "catalog_number": "PCD-24572",
+    "is_leader": 0
+  },
+  {
+    "id": 272,
+    "discogs_release_id": 9091708,
+    "discogs_master_id": 1299781,
+    "title": "The Declaration Of Musical Independence",
+    "release_year": 2016,
+    "label": "ECM Records",
+    "catalog_number": "ECM 2430",
     "is_leader": 0
   },
   {
@@ -2617,26 +2517,6 @@
     "release_year": 2016,
     "label": "For Tune",
     "catalog_number": "0115 073",
-    "is_leader": 0
-  },
-  {
-    "id": 272,
-    "discogs_release_id": 9091708,
-    "discogs_master_id": 1299781,
-    "title": "The Declaration Of Musical Independence",
-    "release_year": 2016,
-    "label": "ECM Records",
-    "catalog_number": "ECM 2430",
-    "is_leader": 0
-  },
-  {
-    "id": 273,
-    "discogs_release_id": 9575178,
-    "discogs_master_id": 2824847,
-    "title": "Final Definition",
-    "release_year": 2016,
-    "label": "P-Vine Records",
-    "catalog_number": "PCD-24572",
     "is_leader": 0
   },
   {
@@ -2665,19 +2545,9 @@
     "discogs_master_id": 3494499,
     "title": "Nobody Knows",
     "release_year": 2017,
-    "label": "Fr\u00e9meaux & Associ\u00e9s",
+    "label": "Frémeaux & Associés",
     "catalog_number": "FA 8541",
     "is_leader": 0
-  },
-  {
-    "id": 140,
-    "discogs_release_id": 12833921,
-    "discogs_master_id": null,
-    "title": "Untitled Original 11383 / Impressions",
-    "release_year": 2018,
-    "label": "Impulse!",
-    "catalog_number": "B0028987-11",
-    "is_leader": 1
   },
   {
     "id": 141,
@@ -2688,6 +2558,16 @@
     "label": "Impulse!",
     "catalog_number": "B0028228-02",
     "is_leader": 1
+  },
+  {
+    "id": 277,
+    "discogs_release_id": 13936173,
+    "discogs_master_id": 64721,
+    "title": "Miles Ahead",
+    "release_year": 2018,
+    "label": "Jazz Images",
+    "catalog_number": "38044",
+    "is_leader": 0
   },
   {
     "id": 142,
@@ -2710,13 +2590,23 @@
     "is_leader": 0
   },
   {
-    "id": 277,
-    "discogs_release_id": 13936173,
-    "discogs_master_id": 64721,
-    "title": "Miles Ahead",
+    "id": 140,
+    "discogs_release_id": 12833921,
+    "discogs_master_id": null,
+    "title": "Untitled Original 11383 / Impressions",
     "release_year": 2018,
-    "label": "Jazz Images",
-    "catalog_number": "38044",
+    "label": "Impulse!",
+    "catalog_number": "B0028987-11",
+    "is_leader": 1
+  },
+  {
+    "id": 279,
+    "discogs_release_id": 15965195,
+    "discogs_master_id": null,
+    "title": "Big Rock",
+    "release_year": 2019,
+    "label": "Klarthe Records",
+    "catalog_number": "KRJ021",
     "is_leader": 0
   },
   {
@@ -2730,16 +2620,6 @@
     "is_leader": 1
   },
   {
-    "id": 144,
-    "discogs_release_id": 26778563,
-    "discogs_master_id": 3103992,
-    "title": "Love Will Save The Day / A Love Supreme",
-    "release_year": 2019,
-    "label": "G.A.M.M.",
-    "catalog_number": "GAMM136",
-    "is_leader": 1
-  },
-  {
     "id": 278,
     "discogs_release_id": 14538428,
     "discogs_master_id": null,
@@ -2750,14 +2630,14 @@
     "is_leader": 0
   },
   {
-    "id": 279,
-    "discogs_release_id": 15965195,
-    "discogs_master_id": null,
-    "title": "Big Rock",
+    "id": 144,
+    "discogs_release_id": 26778563,
+    "discogs_master_id": 3103992,
+    "title": "Love Will Save The Day / A Love Supreme",
     "release_year": 2019,
-    "label": "Klarthe Records",
-    "catalog_number": "KRJ021",
-    "is_leader": 0
+    "label": "G.A.M.M.",
+    "catalog_number": "GAMM136",
+    "is_leader": 1
   },
   {
     "id": 280,
@@ -2775,7 +2655,7 @@
     "discogs_master_id": null,
     "title": "Live In Paris - 17 Novembre 1962",
     "release_year": 2020,
-    "label": "Fr\u00e9meaux & Associ\u00e9s",
+    "label": "Frémeaux & Associés",
     "catalog_number": "FA 5768",
     "is_leader": 1
   },
@@ -2810,16 +2690,6 @@
     "is_leader": 0
   },
   {
-    "id": 147,
-    "discogs_release_id": 24045071,
-    "discogs_master_id": null,
-    "title": "The Lost 1965 Seattle Broadcast",
-    "release_year": 2022,
-    "label": "Fat Alberts Bag",
-    "catalog_number": "FAJB001CD",
-    "is_leader": 1
-  },
-  {
     "id": 148,
     "discogs_release_id": 37512723,
     "discogs_master_id": null,
@@ -2827,16 +2697,6 @@
     "release_year": 2022,
     "label": "Moochin' About",
     "catalog_number": "none",
-    "is_leader": 1
-  },
-  {
-    "id": 149,
-    "discogs_release_id": 31044421,
-    "discogs_master_id": 3594740,
-    "title": "The 1961 Newport Set",
-    "release_year": 2022,
-    "label": "Essential Jazz Classics",
-    "catalog_number": "EJC55767",
     "is_leader": 1
   },
   {
@@ -2860,23 +2720,23 @@
     "is_leader": 0
   },
   {
-    "id": 150,
-    "discogs_release_id": 31786397,
-    "discogs_master_id": null,
-    "title": "Thelonious Monk & John Coltrane At Carnegie Hall",
-    "release_year": 2023,
-    "label": "Destination Moon Records",
-    "catalog_number": "DMOO076",
+    "id": 149,
+    "discogs_release_id": 31044421,
+    "discogs_master_id": 3594740,
+    "title": "The 1961 Newport Set",
+    "release_year": 2022,
+    "label": "Essential Jazz Classics",
+    "catalog_number": "EJC55767",
     "is_leader": 1
   },
   {
-    "id": 151,
-    "discogs_release_id": 27684567,
-    "discogs_master_id": 3167358,
-    "title": "Evenings At The Village Gate",
-    "release_year": 2023,
-    "label": "Impulse!",
-    "catalog_number": "B0037785-01",
+    "id": 147,
+    "discogs_release_id": 24045071,
+    "discogs_master_id": null,
+    "title": "The Lost 1965 Seattle Broadcast",
+    "release_year": 2022,
+    "label": "Fat Alberts Bag",
+    "catalog_number": "FAJB001CD",
     "is_leader": 1
   },
   {
@@ -2890,6 +2750,16 @@
     "is_leader": 0
   },
   {
+    "id": 151,
+    "discogs_release_id": 27684567,
+    "discogs_master_id": 3167358,
+    "title": "Evenings At The Village Gate",
+    "release_year": 2023,
+    "label": "Impulse!",
+    "catalog_number": "B0037785-01",
+    "is_leader": 1
+  },
+  {
     "id": 286,
     "discogs_release_id": 28845598,
     "discogs_master_id": 3303532,
@@ -2900,23 +2770,23 @@
     "is_leader": 0
   },
   {
-    "id": 152,
-    "discogs_release_id": 31963073,
+    "id": 150,
+    "discogs_release_id": 31786397,
     "discogs_master_id": null,
-    "title": "Complete Caf\u00e9 Bohemia Bandstand U.S.A. 1956-58 Radio Broadcasts Volume 1",
-    "release_year": 2024,
-    "label": "GRooVE back records",
-    "catalog_number": "GBR00124",
+    "title": "Thelonious Monk & John Coltrane At Carnegie Hall",
+    "release_year": 2023,
+    "label": "Destination Moon Records",
+    "catalog_number": "DMOO076",
     "is_leader": 1
   },
   {
-    "id": 153,
-    "discogs_release_id": 30833874,
-    "discogs_master_id": 613976,
-    "title": "Live In Zurich 1960",
+    "id": 152,
+    "discogs_release_id": 31963073,
+    "discogs_master_id": null,
+    "title": "Complete Café Bohemia Bandstand U.S.A. 1956-58 Radio Broadcasts Volume 1",
     "release_year": 2024,
-    "label": "Jazz Wax Records",
-    "catalog_number": "JWR 4634",
+    "label": "GRooVE back records",
+    "catalog_number": "GBR00124",
     "is_leader": 1
   },
   {
@@ -2930,6 +2800,16 @@
     "is_leader": 0
   },
   {
+    "id": 153,
+    "discogs_release_id": 30833874,
+    "discogs_master_id": 613976,
+    "title": "Live In Zurich 1960",
+    "release_year": 2024,
+    "label": "Jazz Wax Records",
+    "catalog_number": "JWR 4634",
+    "is_leader": 1
+  },
+  {
     "id": 288,
     "discogs_release_id": 30272873,
     "discogs_master_id": 3571961,
@@ -2938,16 +2818,6 @@
     "label": "Fingerpoppin' Records",
     "catalog_number": "117029",
     "is_leader": 0
-  },
-  {
-    "id": 154,
-    "discogs_release_id": 36005221,
-    "discogs_master_id": 4154782,
-    "title": "Live In Finland 1961 \u2022 1962",
-    "release_year": 2025,
-    "label": "The Lost Recordings",
-    "catalog_number": "TLR-2504065V",
-    "is_leader": 1
   },
   {
     "id": 289,
@@ -2967,6 +2837,46 @@
     "release_year": 2025,
     "label": "Calm Courage",
     "catalog_number": "Calm Courage 2025",
+    "is_leader": 0
+  },
+  {
+    "id": 154,
+    "discogs_release_id": 36005221,
+    "discogs_master_id": 4154782,
+    "title": "Live In Finland 1961 • 1962",
+    "release_year": 2025,
+    "label": "The Lost Recordings",
+    "catalog_number": "TLR-2504065V",
+    "is_leader": 1
+  },
+  {
+    "id": 291,
+    "discogs_release_id": 38724123,
+    "discogs_master_id": null,
+    "title": "Ballads ",
+    "release_year": 2026,
+    "label": "Ober Entertainment",
+    "catalog_number": "350305",
+    "is_leader": 0
+  },
+  {
+    "id": 292,
+    "discogs_release_id": 38791842,
+    "discogs_master_id": null,
+    "title": "Chasin' the Trane: Copenhagen 1962",
+    "release_year": 2026,
+    "label": "Impulse!",
+    "catalog_number": "881061210825",
+    "is_leader": 0
+  },
+  {
+    "id": 293,
+    "discogs_release_id": 38282145,
+    "discogs_master_id": 4402046,
+    "title": "EGT / EGQ",
+    "release_year": 2026,
+    "label": "Djs Techno Conference",
+    "catalog_number": "DTC029",
     "is_leader": 0
   },
   {
@@ -3000,33 +2910,123 @@
     "is_leader": 1
   },
   {
-    "id": 291,
-    "discogs_release_id": 38724123,
+    "id": 159,
+    "discogs_release_id": 37268811,
     "discogs_master_id": null,
-    "title": "Ballads ",
-    "release_year": 2026,
-    "label": "Ober Entertainment",
-    "catalog_number": "350305",
+    "title": "Ballads And More",
+    "release_year": null,
+    "label": "Prestige",
+    "catalog_number": "VICJ-60524",
+    "is_leader": 1
+  },
+  {
+    "id": 296,
+    "discogs_release_id": 8449874,
+    "discogs_master_id": null,
+    "title": "Caravan",
+    "release_year": null,
+    "label": "Not On Label",
+    "catalog_number": "SAXCD01",
     "is_leader": 0
   },
   {
-    "id": 292,
-    "discogs_release_id": 38791842,
+    "id": 297,
+    "discogs_release_id": 16900440,
     "discogs_master_id": null,
-    "title": "Chasin' the Trane: Copenhagen 1962",
-    "release_year": 2026,
-    "label": "Impulse!",
-    "catalog_number": "881061210825",
+    "title": "Clarinettologia",
+    "release_year": null,
+    "label": "Real Sound",
+    "catalog_number": "CBR 1110",
     "is_leader": 0
   },
   {
-    "id": 293,
-    "discogs_release_id": 38282145,
-    "discogs_master_id": 4402046,
-    "title": "EGT / EGQ",
-    "release_year": 2026,
-    "label": "Djs Techno Conference",
-    "catalog_number": "DTC029",
+    "id": 302,
+    "discogs_release_id": 22672511,
+    "discogs_master_id": 2569826,
+    "title": "Coast To Coast / Oo-la-la",
+    "release_year": null,
+    "label": "Telefunken Capitol",
+    "catalog_number": "450",
+    "is_leader": 0
+  },
+  {
+    "id": 301,
+    "discogs_release_id": 9748448,
+    "discogs_master_id": 1134703,
+    "title": "Earl Bostic And His Alto Sax",
+    "release_year": null,
+    "label": "Parlophone",
+    "catalog_number": "PMD1016",
+    "is_leader": 0
+  },
+  {
+    "id": 295,
+    "discogs_release_id": 4988425,
+    "discogs_master_id": null,
+    "title": "Jazz Track",
+    "release_year": null,
+    "label": "Fontana",
+    "catalog_number": "662 042 TR",
+    "is_leader": 0
+  },
+  {
+    "id": 294,
+    "discogs_release_id": 3550499,
+    "discogs_master_id": null,
+    "title": "Rare",
+    "release_year": null,
+    "label": "Duke Records (4)",
+    "catalog_number": "D-1016",
+    "is_leader": 0
+  },
+  {
+    "id": 303,
+    "discogs_release_id": 9031997,
+    "discogs_master_id": 1105540,
+    "title": "Smoke Gets In Your Eyes / For You",
+    "release_year": null,
+    "label": "Omega (2)",
+    "catalog_number": "78.632",
+    "is_leader": 0
+  },
+  {
+    "id": 158,
+    "discogs_release_id": 32331063,
+    "discogs_master_id": null,
+    "title": "Standard Jazz Collection",
+    "release_year": null,
+    "label": "Nihon Audio Co., Ltd.",
+    "catalog_number": "MZC-1007",
+    "is_leader": 1
+  },
+  {
+    "id": 299,
+    "discogs_release_id": 38955932,
+    "discogs_master_id": null,
+    "title": "The John Coltrane Quartet Plays",
+    "release_year": null,
+    "label": "MCA Records",
+    "catalog_number": "MCAC-29018",
+    "is_leader": 0
+  },
+  {
+    "id": 300,
+    "discogs_release_id": 9448164,
+    "discogs_master_id": 905022,
+    "title": "Velvet Sunset / Linger Awhile",
+    "release_year": null,
+    "label": "Vogue Records",
+    "catalog_number": "V2169",
+    "is_leader": 0
+  },
+  {
+    "id": 298,
+    "discogs_release_id": 37321383,
+    "discogs_master_id": null,
+    "title": "Workin' With The Miles Davis Quintet",
+    "release_year": null,
+    "label": "Original Jazz Classics",
+    "catalog_number": "OJCCD-296-2",
     "is_leader": 0
   }
 ]

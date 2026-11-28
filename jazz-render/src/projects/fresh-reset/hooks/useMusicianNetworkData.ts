@@ -30,6 +30,7 @@ export function transformNetworkJsonToGraph(
   }
 
   const nodeMap = new Map<string, MusicianNode>();
+  const musicianSessionsMap = new Map<string, Set<number>>();
   for (const m of raw.musicians) {
     const id = String(m.id);
     nodeMap.set(id, {
@@ -41,6 +42,7 @@ export function transformNetworkJsonToGraph(
       albums: [],
       isColtrane: m.name.toLowerCase() === "john coltrane",
     });
+    musicianSessionsMap.set(id, new Set());
   }
 
   const sessionsMap = new Map<number, string[]>();
@@ -49,9 +51,17 @@ export function transformNetworkJsonToGraph(
     const node = nodeMap.get(musicianId);
     if (!node) continue;
 
-    node.sessionCount += 1;
+    const mSessions = musicianSessionsMap.get(musicianId)!;
+    if (!mSessions.has(rel.session_id)) {
+      mSessions.add(rel.session_id);
+      node.sessionCount = mSessions.size;
+    }
+
     if (rel.instrument && !node.instruments.includes(rel.instrument)) {
       node.instruments.push(rel.instrument);
+    }
+    if (rel.album_title && !node.albums.includes(rel.album_title)) {
+      node.albums.push(rel.album_title);
     }
 
     const list = sessionsMap.get(rel.session_id);

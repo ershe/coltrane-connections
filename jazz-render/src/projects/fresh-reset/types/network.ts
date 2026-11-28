@@ -19,6 +19,9 @@ export interface RawNetworkRelationship {
   instrument: string;
   role: string;
   session_date: string | null;
+  album_title?: string | null;
+  release_year?: number | null;
+  is_leader?: number;
 }
 
 export interface RawNetworkData {

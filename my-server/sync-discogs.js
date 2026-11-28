@@ -57,12 +57,69 @@ const nonPerformingRoles = [
   "text",
   "typography",
   "layout",
+  "music by",
+  "lyrics",
+  "words by",
+  "lacquer",
+  "research",
+  "illustration",
+  "supervised",
+  "directed by",
+  "featuring",
+  "remaster",
+  "transfer",
+  "restoration",
+  "reissue",
+  "conductor",
+  "conducted",
+  "cover",
+  "painting",
+  "drawing",
+  "portrait",
+  "notes",
+  "booklet",
+  "editor",
+  "management",
+  "a&r",
+  "tape",
+  "cutting",
+  "technician",
+  "assistant",
+  "consultant",
+  "transcribed",
+  "transcription",
+  "copyist",
+  "contractor",
 ];
+
+const genericRoles = new Set(["performer", "musician", "artist", "soloist", "featured", "other"]);
 
 function isPerformingRole(role) {
   if (!role) return true; // Main artists often don't have a specific role listed
-  const r = role.toLowerCase();
+  const r = role.toLowerCase().trim();
+  if (genericRoles.has(r)) return false;
   return !nonPerformingRoles.some((np) => r.includes(np));
+}
+
+function cleanMusicianName(name) {
+  return name.replace(/\s*\(\d+\)$/, "").trim();
+}
+
+function isEnsembleName(name) {
+  const low = name.toLowerCase();
+  return [
+    "orchestra",
+    "ensemble",
+    "quintet",
+    "quartet",
+    "sextet",
+    "septet",
+    "octet",
+    "big band",
+    "chorus",
+    "choir",
+    "and his ",
+  ].some((w) => low.includes(w));
 }
 
 const statements = {
@@ -236,12 +293,9 @@ async function syncColtraneDiscography() {
 
         for (const member of rawPersonnel) {
           if (!member.id || !member.name) continue;
+          if (isEnsembleName(member.name)) continue;
 
           const rawRole = member.role || "Performer";
-
-          // Skip writers, producers, engineers, etc.
-          if (!isPerformingRole(rawRole)) continue;
-
           let cleanRole = rawRole.split("[")[0].trim();
 
           // Ensure Coltrane receives a valid instrument tag if blank/generic
@@ -250,13 +304,17 @@ async function syncColtraneDiscography() {
             if (cleanRole === "Performer" || cleanRole === "") {
               cleanRole = "Saxophone";
             }
+          } else if (!isPerformingRole(cleanRole)) {
+            // Skip writers, producers, engineers, and generic non-instrument credits
+            continue;
           }
 
+          const cleanName = cleanMusicianName(member.name);
           const uniqueKey = `${member.id}-${cleanRole}`;
           if (!validPerformers.has(uniqueKey)) {
             validPerformers.set(uniqueKey, {
               id: member.id,
-              name: member.name,
+              name: cleanName,
               role: cleanRole,
               isLeader: (releaseDetail.artists || []).some(
                 (a) => a.id === member.id,

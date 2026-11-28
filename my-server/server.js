@@ -132,27 +132,181 @@ app.get("/api/albums/:id", (req, res) => {
   }
 });
 
+// Shared helpers to keep network & timeline endpoints focused on real performing collaborations
+const NON_PERFORMING_KEYWORDS = [
+  "written",
+  "writer",
+  "compose",
+  "arrange",
+  "produce",
+  "engineer",
+  "master",
+  "mix",
+  "record",
+  "design",
+  "art",
+  "artwork",
+  "photo",
+  "liner",
+  "sleeve",
+  "compile",
+  "coordinator",
+  "executive",
+  "presenter",
+  "text",
+  "typography",
+  "layout",
+  "music by",
+  "lyrics",
+  "words by",
+  "lacquer",
+  "research",
+  "illustration",
+  "supervised",
+  "directed by",
+  "featuring",
+  "remaster",
+  "transfer",
+  "restoration",
+  "reissue",
+  "conductor",
+  "conducted",
+  "cover",
+  "painting",
+  "drawing",
+  "portrait",
+  "notes",
+  "booklet",
+  "editor",
+  "management",
+  "a&r",
+  "tape",
+  "cutting",
+  "technician",
+  "assistant",
+  "consultant",
+  "transcribed",
+  "transcription",
+  "copyist",
+  "contractor",
+];
+
+const GENERIC_ROLES = new Set([
+  "performer",
+  "musician",
+  "artist",
+  "soloist",
+  "featured",
+  "other",
+]);
+
+function isPerformingInstrument(instrument) {
+  if (!instrument) return false;
+  const low = instrument.toLowerCase().trim();
+  if (GENERIC_ROLES.has(low)) return false;
+  return !NON_PERFORMING_KEYWORDS.some((kw) => low.includes(kw));
+}
+
+function cleanMusicianName(name) {
+  return name.replace(/\s*\(\d+\)$/, "").trim();
+}
+
+function isEnsembleName(name) {
+  const low = name.toLowerCase();
+  return [
+    "orchestra",
+    "ensemble",
+    "quintet",
+    "quartet",
+    "sextet",
+    "septet",
+    "octet",
+    "big band",
+    "chorus",
+    "choir",
+    "and his ",
+  ].some((w) => low.includes(w));
+}
+
 // Fetch complete network graph data (musicians + session relationships)
 app.get("/api/network", (req, res) => {
   try {
-    const musicians = db
+    const rawMusicians = db
       .prepare("SELECT id, name, primary_instrument FROM musicians")
       .all();
-    const relationships = db
+    const rawRelationships = db
       .prepare(
         `
-      SELECT 
+      SELECT DISTINCT
         sm.session_id,
         sm.musician_id,
         sm.instrument,
         sm.role,
-        s.session_date
+        s.session_date,
+        a.title AS album_title,
+        a.release_year,
+        a.is_leader
       FROM session_musicians sm
       JOIN sessions s ON sm.session_id = s.id
+      LEFT JOIN tracks t ON t.session_id = s.id
+      LEFT JOIN albums a ON t.album_id = a.id
       ORDER BY s.session_date ASC
     `,
       )
       .all();
+
+    // Deduplicate musicians by cleaned name and filter out ensembles/non-performers
+    const canonicalByName = new Map();
+    const idRemap = new Map();
+    for (const m of rawMusicians) {
+      if (isEnsembleName(m.name)) continue;
+      const cleanName = cleanMusicianName(m.name);
+      const existing = canonicalByName.get(cleanName);
+      if (!existing) {
+        canonicalByName.set(cleanName, {
+          id: m.id,
+          name: cleanName,
+          primary_instrument: isPerformingInstrument(m.primary_instrument)
+            ? m.primary_instrument
+            : null,
+        });
+        idRemap.set(m.id, m.id);
+      } else {
+        idRemap.set(m.id, existing.id);
+        if (!existing.primary_instrument && isPerformingInstrument(m.primary_instrument)) {
+          existing.primary_instrument = m.primary_instrument;
+        }
+      }
+    }
+
+    const relationships = [];
+    const seenRel = new Set();
+    const activeMusicianIds = new Set();
+
+    for (const rel of rawRelationships) {
+      const mappedId = idRemap.get(rel.musician_id);
+      if (!mappedId) continue;
+      if (!isPerformingInstrument(rel.instrument)) continue;
+
+      const dedupeKey = `${rel.session_id}:${mappedId}:${rel.instrument}`;
+      if (seenRel.has(dedupeKey)) continue;
+      seenRel.add(dedupeKey);
+
+      const canon = Array.from(canonicalByName.values()).find((m) => m.id === mappedId);
+      if (canon && !canon.primary_instrument) {
+        canon.primary_instrument = rel.instrument;
+      }
+
+      activeMusicianIds.add(mappedId);
+      relationships.push({
+        ...rel,
+        musician_id: mappedId,
+      });
+    }
+
+    const musicians = Array.from(canonicalByName.values()).filter((m) =>
+      activeMusicianIds.has(m.id),
+    );
 
     res.json({ musicians, relationships });
   } catch (error) {
@@ -190,6 +344,10 @@ app.get("/api/timeline", (req, res) => {
     let yearObj = null;
 
     rows.forEach((row) => {
+      if (isEnsembleName(row.musician_name)) return;
+      if (!isPerformingInstrument(row.instrument)) return;
+      const cleanName = cleanMusicianName(row.musician_name);
+
       // 1. Group by the actual Recording Year
       if (row.recording_year !== currentYear) {
         currentYear = row.recording_year;
@@ -197,10 +355,10 @@ app.get("/api/timeline", (req, res) => {
         timeline.push(yearObj);
       }
 
-      // 2. Group by Musician
-      let musObj = yearObj.musicians.find((m) => m.id === row.musician_id);
+      // 2. Group by Musician (deduped by cleaned name)
+      let musObj = yearObj.musicians.find((m) => m.name === cleanName);
       if (!musObj) {
-        musObj = { id: row.musician_id, name: row.musician_name, albums: [] };
+        musObj = { id: row.musician_id, name: cleanName, albums: [] };
         yearObj.musicians.push(musObj);
       }
 

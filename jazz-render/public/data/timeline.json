@@ -12,17 +12,6 @@
             "instrument": "Vocals"
           }
         ]
-      },
-      {
-        "id": 270,
-        "name": "Dizzy Gillespie And His Orchestra",
-        "albums": [
-          {
-            "id": 160,
-            "title": "Say When / You Stole My Wife - You Horse Thief",
-            "instrument": "Performer"
-          }
-        ]
       }
     ]
   },
@@ -74,17 +63,6 @@
         ]
       },
       {
-        "id": 270,
-        "name": "Dizzy Gillespie And His Orchestra",
-        "albums": [
-          {
-            "id": 161,
-            "title": "Tally-Ho / I Can't Remember",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
         "id": 281,
         "name": "Don Slaughter",
         "albums": [
@@ -108,7 +86,7 @@
       },
       {
         "id": 277,
-        "name": "Jesse Powell (2)",
+        "name": "Jesse Powell",
         "albums": [
           {
             "id": 161,
@@ -130,7 +108,7 @@
       },
       {
         "id": 275,
-        "name": "John Collins (2)",
+        "name": "John Collins",
         "albums": [
           {
             "id": 161,
@@ -228,7 +206,7 @@
           {
             "id": 162,
             "title": "Tin Tin Daeo / Birks Works",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -304,17 +282,6 @@
         ]
       },
       {
-        "id": 302,
-        "name": "Andy Razaf",
-        "albums": [
-          {
-            "id": 166,
-            "title": "Moonglow / Ain't Misbehavin'",
-            "instrument": "Lyrics By"
-          }
-        ]
-      },
-      {
         "id": 54,
         "name": "Art Blakey",
         "albums": [
@@ -365,7 +332,7 @@
           {
             "id": 167,
             "title": "Dizzy Gillespie",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -387,27 +354,6 @@
             "id": 165,
             "title": "You Go To My Head / The Hour Of Parting",
             "instrument": "Alto Saxophone"
-          }
-        ]
-      },
-      {
-        "id": 290,
-        "name": "Earl Bostic And His Orchestra",
-        "albums": [
-          {
-            "id": 164,
-            "title": "Linger Awhile / Lover Come Back To Me",
-            "instrument": "Performer"
-          },
-          {
-            "id": 166,
-            "title": "Moonglow / Ain't Misbehavin'",
-            "instrument": "Performer"
-          },
-          {
-            "id": 165,
-            "title": "You Go To My Head / The Hour Of Parting",
-            "instrument": "Performer"
           }
         ]
       },
@@ -434,17 +380,6 @@
         ]
       },
       {
-        "id": 287,
-        "name": "Gay Crosse & His Good Humor Six",
-        "albums": [
-          {
-            "id": 163,
-            "title": "Easy Rockin' / G. C. Rock",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
         "id": 297,
         "name": "Gene Redd",
         "albums": [
@@ -467,7 +402,7 @@
       },
       {
         "id": 301,
-        "name": "Harold Grant (2)",
+        "name": "Harold Grant",
         "albums": [
           {
             "id": 165,
@@ -478,7 +413,7 @@
       },
       {
         "id": 292,
-        "name": "Ike Isaacs (2)",
+        "name": "Ike Isaacs",
         "albums": [
           {
             "id": 164,
@@ -548,7 +483,7 @@
       },
       {
         "id": 294,
-        "name": "Joe Knight (4)",
+        "name": "Joe Knight",
         "albums": [
           {
             "id": 164,
@@ -569,7 +504,7 @@
       },
       {
         "id": 296,
-        "name": "Joe Mitchell (4)",
+        "name": "Joe Mitchell",
         "albums": [
           {
             "id": 164,
@@ -639,7 +574,7 @@
       },
       {
         "id": 309,
-        "name": "Melvin Moore (8)",
+        "name": "Melvin Moore",
         "albums": [
           {
             "id": 167,
@@ -746,28 +681,6 @@
         ]
       },
       {
-        "id": 310,
-        "name": "Coatesville Harris Orch.",
-        "albums": [
-          {
-            "id": 168,
-            "title": "Ham Hocks And Hominy / Strange Things All The Rage",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 313,
-        "name": "Comte",
-        "albums": [
-          {
-            "id": 169,
-            "title": "Earl Bostic His Alto Sax And His Orchestra",
-            "instrument": "Illustration"
-          }
-        ]
-      },
-      {
         "id": 291,
         "name": "Earl Bostic",
         "albums": [
@@ -775,17 +688,6 @@
             "id": 169,
             "title": "Earl Bostic His Alto Sax And His Orchestra",
             "instrument": "Alto Saxophone"
-          }
-        ]
-      },
-      {
-        "id": 290,
-        "name": "Earl Bostic And His Orchestra",
-        "albums": [
-          {
-            "id": 169,
-            "title": "Earl Bostic His Alto Sax And His Orchestra",
-            "instrument": "Orchestra"
           }
         ]
       },
@@ -802,7 +704,7 @@
       },
       {
         "id": 292,
-        "name": "Ike Isaacs (2)",
+        "name": "Ike Isaacs",
         "albums": [
           {
             "id": 169,
@@ -835,7 +737,7 @@
       },
       {
         "id": 294,
-        "name": "Joe Knight (4)",
+        "name": "Joe Knight",
         "albums": [
           {
             "id": 169,
@@ -846,7 +748,7 @@
       },
       {
         "id": 296,
-        "name": "Joe Mitchell (4)",
+        "name": "Joe Mitchell",
         "albums": [
           {
             "id": 169,
@@ -901,12 +803,12 @@
       },
       {
         "id": 311,
-        "name": "Rodney Smith (9)",
+        "name": "Rodney Smith",
         "albums": [
           {
             "id": 168,
             "title": "Ham Hocks And Hominy / Strange Things All The Rage",
-            "instrument": "Performer"
+            "instrument": "Vocals"
           }
         ]
       }
@@ -949,17 +851,6 @@
         ]
       },
       {
-        "id": 314,
-        "name": "Johnny Hodges And His Orchestra",
-        "albums": [
-          {
-            "id": 170,
-            "title": "Sweet As Bear Meat / Skokiaan",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
         "id": 199,
         "name": "Johnny Williams",
         "albums": [
@@ -989,17 +880,6 @@
             "id": 170,
             "title": "Sweet As Bear Meat / Skokiaan",
             "instrument": "Drums"
-          }
-        ]
-      },
-      {
-        "id": 259,
-        "name": "Norman Granz",
-        "albums": [
-          {
-            "id": 170,
-            "title": "Sweet As Bear Meat / Skokiaan",
-            "instrument": "Supervised By"
           }
         ]
       },
@@ -1047,7 +927,7 @@
           {
             "id": 5,
             "title": "Tenor Conclave",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       },
@@ -1144,43 +1024,7 @@
           {
             "id": 2,
             "title": "Mal/2",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 9,
-        "name": "Bob Weinstock",
-        "albums": [
-          {
-            "id": 3,
-            "title": "Coltrane",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 1,
-            "title": "Interplay For 2 Trumpets And 2 Tenors",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 2,
-            "title": "Mal/2",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 4,
-            "title": "Mating Call",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 172,
-            "title": "Taylor's Wailers",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 5,
-            "title": "Tenor Conclave",
-            "instrument": "Supervised By"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -1191,7 +1035,7 @@
           {
             "id": 1,
             "title": "Interplay For 2 Trumpets And 2 Tenors",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       },
@@ -1224,7 +1068,7 @@
           {
             "id": 174,
             "title": "School Days",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -1256,17 +1100,6 @@
         ]
       },
       {
-        "id": 22,
-        "name": "Esmond Edwards",
-        "albums": [
-          {
-            "id": 4,
-            "title": "Mating Call",
-            "instrument": "Cover"
-          }
-        ]
-      },
-      {
         "id": 308,
         "name": "Freddy Strong",
         "albums": [
@@ -1289,7 +1122,7 @@
           {
             "id": 5,
             "title": "Tenor Conclave",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       },
@@ -1311,12 +1144,12 @@
           {
             "id": 1,
             "title": "Interplay For 2 Trumpets And 2 Tenors",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           },
           {
             "id": 2,
             "title": "Mal/2",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -1354,7 +1187,7 @@
           {
             "id": 174,
             "title": "School Days",
-            "instrument": "Performer"
+            "instrument": "Vocals"
           }
         ]
       },
@@ -1376,7 +1209,7 @@
           {
             "id": 173,
             "title": "A Blowing Session",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       },
@@ -1457,18 +1290,18 @@
           {
             "id": 1,
             "title": "Interplay For 2 Trumpets And 2 Tenors",
-            "instrument": "Performer"
+            "instrument": "Piano"
           },
           {
             "id": 2,
             "title": "Mal/2",
-            "instrument": "Performer"
+            "instrument": "Piano"
           }
         ]
       },
       {
         "id": 309,
-        "name": "Melvin Moore (8)",
+        "name": "Melvin Moore",
         "albums": [
           {
             "id": 174,
@@ -1484,7 +1317,7 @@
           {
             "id": 171,
             "title": "'Round About Midnight",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -1501,7 +1334,7 @@
       },
       {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 171,
@@ -1537,17 +1370,6 @@
             "id": 176,
             "title": "Whims Of Chambers",
             "instrument": "Bass"
-          }
-        ]
-      },
-      {
-        "id": 320,
-        "name": "Paul Chambers Sextet",
-        "albums": [
-          {
-            "id": 176,
-            "title": "Whims Of Chambers",
-            "instrument": "Performer"
           }
         ]
       },
@@ -1600,43 +1422,6 @@
         ]
       },
       {
-        "id": 15,
-        "name": "Richard Jennings (2)",
-        "albums": [
-          {
-            "id": 2,
-            "title": "Mal/2",
-            "instrument": "Painting"
-          }
-        ]
-      },
-      {
-        "id": 17,
-        "name": "Rudy Van Gelder",
-        "albums": [
-          {
-            "id": 3,
-            "title": "Coltrane",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 172,
-            "title": "Taylor's Wailers",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 5,
-            "title": "Tenor Conclave",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 176,
-            "title": "Whims Of Chambers",
-            "instrument": "Lacquer Cut By"
-          }
-        ]
-      },
-      {
         "id": 11,
         "name": "Sahib Shihab",
         "albums": [
@@ -1670,18 +1455,7 @@
           {
             "id": 4,
             "title": "Mating Call",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 134,
-        "name": "The Miles Davis Quintet",
-        "albums": [
-          {
-            "id": 171,
-            "title": "'Round About Midnight",
-            "instrument": "Ensemble"
+            "instrument": "Piano"
           }
         ]
       },
@@ -1692,18 +1466,7 @@
           {
             "id": 175,
             "title": "Thelonious Himself",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 23,
-        "name": "Tom Hannan",
-        "albums": [
-          {
-            "id": 4,
-            "title": "Mating Call",
-            "instrument": "Cover"
+            "instrument": "Piano"
           }
         ]
       },
@@ -1714,7 +1477,7 @@
           {
             "id": 1,
             "title": "Interplay For 2 Trumpets And 2 Tenors",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -1763,7 +1526,7 @@
           {
             "id": 5,
             "title": "Tenor Conclave",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       }
@@ -1893,32 +1656,6 @@
             "id": 180,
             "title": "Legrand Jazz",
             "instrument": "Trombone"
-          }
-        ]
-      },
-      {
-        "id": 9,
-        "name": "Bob Weinstock",
-        "albums": [
-          {
-            "id": 13,
-            "title": "John Coltrane With The Red Garland Trio",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 178,
-            "title": "Relaxin' With The Miles Davis Quintet",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 10,
-            "title": "Soultrane",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 8,
-            "title": "Wheelin' & Dealin'",
-            "instrument": "Supervised By"
           }
         ]
       },
@@ -2069,22 +1806,6 @@
         ]
       },
       {
-        "id": 22,
-        "name": "Esmond Edwards",
-        "albums": [
-          {
-            "id": 10,
-            "title": "Soultrane",
-            "instrument": "Cover"
-          },
-          {
-            "id": 8,
-            "title": "Wheelin' & Dealin'",
-            "instrument": "Cover"
-          }
-        ]
-      },
-      {
         "id": 56,
         "name": "Frank Rehak",
         "albums": [
@@ -2102,7 +1823,7 @@
           {
             "id": 8,
             "title": "Wheelin' & Dealin'",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone, Flute"
           }
         ]
       },
@@ -2316,29 +2037,7 @@
           {
             "id": 8,
             "title": "Wheelin' & Dealin'",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 47,
-        "name": "Marc Rice",
-        "albums": [
-          {
-            "id": 13,
-            "title": "John Coltrane With The Red Garland Trio",
-            "instrument": "Cover"
-          }
-        ]
-      },
-      {
-        "id": 327,
-        "name": "Michel Legrand",
-        "albums": [
-          {
-            "id": 180,
-            "title": "Legrand Jazz",
-            "instrument": "Performer"
+            "instrument": "Piano"
           }
         ]
       },
@@ -2349,12 +2048,12 @@
           {
             "id": 180,
             "title": "Legrand Jazz",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           },
           {
             "id": 181,
             "title": "Milestones",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           },
           {
             "id": 178,
@@ -2397,19 +2096,8 @@
         ]
       },
       {
-        "id": 37,
-        "name": "Ozzie Cadena",
-        "albums": [
-          {
-            "id": 7,
-            "title": "Mainstream 1958",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 12,
@@ -2455,7 +2143,7 @@
           {
             "id": 8,
             "title": "Wheelin' & Dealin'",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       },
@@ -2514,38 +2202,7 @@
           {
             "id": 10,
             "title": "Soultrane",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 17,
-        "name": "Rudy Van Gelder",
-        "albums": [
-          {
-            "id": 12,
-            "title": "Blue Train",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 178,
-            "title": "Relaxin' With The Miles Davis Quintet",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 179,
-            "title": "Sonny's Crib",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 10,
-            "title": "Soultrane",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 8,
-            "title": "Wheelin' & Dealin'",
-            "instrument": "Lacquer Cut By"
+            "instrument": "Piano"
           }
         ]
       },
@@ -2578,7 +2235,7 @@
           {
             "id": 179,
             "title": "Sonny's Crib",
-            "instrument": "Performer"
+            "instrument": "Piano"
           }
         ]
       },
@@ -2616,46 +2273,13 @@
         ]
       },
       {
-        "id": 134,
-        "name": "The Miles Davis Quintet",
-        "albums": [
-          {
-            "id": 178,
-            "title": "Relaxin' With The Miles Davis Quintet",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 28,
-        "name": "The Ray Draper Quintet",
-        "albums": [
-          {
-            "id": 6,
-            "title": "The Ray Draper Quintet Featuring John Coltrane",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 46,
-        "name": "The Red Garland Trio",
-        "albums": [
-          {
-            "id": 13,
-            "title": "John Coltrane With The Red Garland Trio",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
         "id": 34,
         "name": "Tommy Flanagan",
         "albums": [
           {
             "id": 7,
             "title": "Mainstream 1958",
-            "instrument": "Performer"
+            "instrument": "Piano"
           }
         ]
       },
@@ -2889,17 +2513,6 @@
         ]
       },
       {
-        "id": 347,
-        "name": "George Russell Orchestra",
-        "albums": [
-          {
-            "id": 183,
-            "title": "New York, N.Y.",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
         "id": 354,
         "name": "Hal McKusick",
         "albums": [
@@ -2917,7 +2530,7 @@
           {
             "id": 15,
             "title": "The Cats",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -3054,12 +2667,12 @@
           {
             "id": 184,
             "title": "Jazz Track",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           },
           {
             "id": 182,
             "title": "Kind Of Blue",
-            "instrument": "Performer"
+            "instrument": "Trumpet, Leader"
           }
         ]
       },
@@ -3076,7 +2689,7 @@
       },
       {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 184,
@@ -3097,7 +2710,7 @@
           {
             "id": 14,
             "title": "Cattin' With Coltrane And Quinichette",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       },
@@ -3125,23 +2738,12 @@
       },
       {
         "id": 362,
-        "name": "Ren\u00e9 Urtreger",
+        "name": "René Urtreger",
         "albums": [
           {
             "id": 184,
             "title": "Jazz Track",
             "instrument": "Piano"
-          }
-        ]
-      },
-      {
-        "id": 17,
-        "name": "Rudy Van Gelder",
-        "albums": [
-          {
-            "id": 14,
-            "title": "Cattin' With Coltrane And Quinichette",
-            "instrument": "Lacquer Cut By"
           }
         ]
       },
@@ -3174,7 +2776,7 @@
           {
             "id": 15,
             "title": "The Cats",
-            "instrument": "Performer"
+            "instrument": "Piano"
           }
         ]
       },
@@ -3222,24 +2824,13 @@
         ]
       },
       {
-        "id": 9,
-        "name": "Bob Weinstock",
-        "albums": [
-          {
-            "id": 19,
-            "title": "Soul Junction",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
         "id": 40,
         "name": "Donald Byrd",
         "albums": [
           {
             "id": 19,
             "title": "Soul Junction",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -3277,19 +2868,8 @@
         ]
       },
       {
-        "id": 62,
-        "name": "Nesuhi Ertegun",
-        "albums": [
-          {
-            "id": 18,
-            "title": "Giant Steps",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 16,
@@ -3311,39 +2891,6 @@
             "id": 19,
             "title": "Soul Junction",
             "instrument": "Piano"
-          }
-        ]
-      },
-      {
-        "id": 17,
-        "name": "Rudy Van Gelder",
-        "albums": [
-          {
-            "id": 19,
-            "title": "Soul Junction",
-            "instrument": "Lacquer Cut By"
-          }
-        ]
-      },
-      {
-        "id": 48,
-        "name": "Sid Herison",
-        "albums": [
-          {
-            "id": 16,
-            "title": "Chambers' Music",
-            "instrument": "Cover"
-          }
-        ]
-      },
-      {
-        "id": 63,
-        "name": "The Red Garland Quintet",
-        "albums": [
-          {
-            "id": 19,
-            "title": "Soul Junction",
-            "instrument": "Performer"
           }
         ]
       },
@@ -3429,7 +2976,7 @@
         "albums": [
           {
             "id": 29,
-            "title": "Ol\u00e9 Coltrane",
+            "title": "Olé Coltrane",
             "instrument": "Bass"
           }
         ]
@@ -3472,32 +3019,6 @@
         ]
       },
       {
-        "id": 9,
-        "name": "Bob Weinstock",
-        "albums": [
-          {
-            "id": 186,
-            "title": "Groove Blues",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 26,
-            "title": "High Pressure",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 24,
-            "title": "Settin' The Pace",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 185,
-            "title": "Steamin' With The Miles Davis Quintet",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
         "id": 76,
         "name": "Coleman Hawkins",
         "albums": [
@@ -3526,7 +3047,7 @@
           {
             "id": 26,
             "title": "High Pressure",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           },
           {
             "id": 20,
@@ -3589,19 +3110,8 @@
           },
           {
             "id": 29,
-            "title": "Ol\u00e9 Coltrane",
+            "title": "Olé Coltrane",
             "instrument": "Drums"
-          }
-        ]
-      },
-      {
-        "id": 22,
-        "name": "Esmond Edwards",
-        "albums": [
-          {
-            "id": 23,
-            "title": "Lush Life",
-            "instrument": "Cover"
           }
         ]
       },
@@ -3633,7 +3143,7 @@
         "albums": [
           {
             "id": 29,
-            "title": "Ol\u00e9 Coltrane",
+            "title": "Olé Coltrane",
             "instrument": "Trumpet"
           }
         ]
@@ -3646,17 +3156,6 @@
             "id": 186,
             "title": "Groove Blues",
             "instrument": "Tenor Saxophone"
-          }
-        ]
-      },
-      {
-        "id": 171,
-        "name": "Gene Ammons' All Stars",
-        "albums": [
-          {
-            "id": 186,
-            "title": "Groove Blues",
-            "instrument": "Performer"
           }
         ]
       },
@@ -3693,7 +3192,7 @@
         "albums": [
           {
             "id": 29,
-            "title": "Ol\u00e9 Coltrane",
+            "title": "Olé Coltrane",
             "instrument": "Alto Saxophone"
           }
         ]
@@ -3721,17 +3220,6 @@
         ]
       },
       {
-        "id": 25,
-        "name": "Hank Mobley",
-        "albums": [
-          {
-            "id": 187,
-            "title": "Someday My Prince Will Come",
-            "instrument": "Featuring"
-          }
-        ]
-      },
-      {
         "id": 172,
         "name": "Jerome Richardson",
         "albums": [
@@ -3750,11 +3238,6 @@
             "id": 25,
             "title": "Coltrane Jazz",
             "instrument": "Drums"
-          },
-          {
-            "id": 187,
-            "title": "Someday My Prince Will Come",
-            "instrument": "Featuring"
           }
         ]
       },
@@ -3807,7 +3290,7 @@
           },
           {
             "id": 29,
-            "title": "Ol\u00e9 Coltrane",
+            "title": "Olé Coltrane",
             "instrument": "Piano"
           }
         ]
@@ -3816,11 +3299,6 @@
         "id": 135,
         "name": "Miles Davis",
         "albums": [
-          {
-            "id": 187,
-            "title": "Someday My Prince Will Come",
-            "instrument": "Performer"
-          },
           {
             "id": 185,
             "title": "Steamin' With The Miles Davis Quintet",
@@ -3835,28 +3313,7 @@
           {
             "id": 27,
             "title": "Bags & Trane",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 62,
-        "name": "Nesuhi Ertegun",
-        "albums": [
-          {
-            "id": 27,
-            "title": "Bags & Trane",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 28,
-            "title": "My Favorite Things",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 29,
-            "title": "Ol\u00e9 Coltrane",
-            "instrument": "Supervised By"
+            "instrument": "Vibraphone"
           }
         ]
       },
@@ -3873,7 +3330,7 @@
       },
       {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 27,
@@ -3894,11 +3351,6 @@
             "id": 24,
             "title": "Settin' The Pace",
             "instrument": "Bass"
-          },
-          {
-            "id": 187,
-            "title": "Someday My Prince Will Come",
-            "instrument": "Featuring"
           },
           {
             "id": 185,
@@ -3926,17 +3378,6 @@
             "id": 186,
             "title": "Groove Blues",
             "instrument": "Baritone Saxophone"
-          }
-        ]
-      },
-      {
-        "id": 74,
-        "name": "Prophet (22)",
-        "albums": [
-          {
-            "id": 22,
-            "title": "Thelonious Monk With John Coltrane",
-            "instrument": "Cover"
           }
         ]
       },
@@ -3983,56 +3424,19 @@
         "albums": [
           {
             "id": 29,
-            "title": "Ol\u00e9 Coltrane",
+            "title": "Olé Coltrane",
             "instrument": "Bass"
           }
         ]
       },
       {
-        "id": 15,
-        "name": "Richard Jennings (2)",
-        "albums": [
-          {
-            "id": 22,
-            "title": "Thelonious Monk With John Coltrane",
-            "instrument": "Painting"
-          }
-        ]
-      },
-      {
         "id": 66,
-        "name": "Rolf K\u00fchn",
+        "name": "Rolf Kühn",
         "albums": [
           {
             "id": 20,
             "title": "John Coltrane In The Winner's Circle",
             "instrument": "Clarinet"
-          }
-        ]
-      },
-      {
-        "id": 17,
-        "name": "Rudy Van Gelder",
-        "albums": [
-          {
-            "id": 186,
-            "title": "Groove Blues",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 23,
-            "title": "Lush Life",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 24,
-            "title": "Settin' The Pace",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 185,
-            "title": "Steamin' With The Miles Davis Quintet",
-            "instrument": "Lacquer Cut By"
           }
         ]
       },
@@ -4064,50 +3468,6 @@
         ]
       },
       {
-        "id": 134,
-        "name": "The Miles Davis Quintet",
-        "albums": [
-          {
-            "id": 185,
-            "title": "Steamin' With The Miles Davis Quintet",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 105,
-        "name": "The Miles Davis Sextet",
-        "albums": [
-          {
-            "id": 187,
-            "title": "Someday My Prince Will Come",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 63,
-        "name": "The Red Garland Quintet",
-        "albums": [
-          {
-            "id": 26,
-            "title": "High Pressure",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 71,
-        "name": "Thelonious Monk",
-        "albums": [
-          {
-            "id": 22,
-            "title": "Thelonious Monk With John Coltrane",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
         "id": 73,
         "name": "Wilbur Ware",
         "albums": [
@@ -4126,11 +3486,6 @@
             "id": 25,
             "title": "Coltrane Jazz",
             "instrument": "Piano"
-          },
-          {
-            "id": 187,
-            "title": "Someday My Prince Will Come",
-            "instrument": "Featuring"
           }
         ]
       }
@@ -4147,33 +3502,6 @@
             "id": 33,
             "title": "Dig It!",
             "instrument": "Drums"
-          }
-        ]
-      },
-      {
-        "id": 88,
-        "name": "Bob Slutzky Graphics",
-        "albums": [
-          {
-            "id": 30,
-            "title": "Coltrane Plays The Blues",
-            "instrument": "Cover"
-          }
-        ]
-      },
-      {
-        "id": 9,
-        "name": "Bob Weinstock",
-        "albums": [
-          {
-            "id": 33,
-            "title": "Dig It!",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 31,
-            "title": "Standard Coltrane",
-            "instrument": "Supervised By"
           }
         ]
       },
@@ -4238,17 +3566,6 @@
         ]
       },
       {
-        "id": 89,
-        "name": "Marty Norman",
-        "albums": [
-          {
-            "id": 30,
-            "title": "Coltrane Plays The Blues",
-            "instrument": "Cover"
-          }
-        ]
-      },
-      {
         "id": 80,
         "name": "McCoy Tyner",
         "albums": [
@@ -4265,19 +3582,8 @@
         ]
       },
       {
-        "id": 62,
-        "name": "Nesuhi Ertegun",
-        "albums": [
-          {
-            "id": 30,
-            "title": "Coltrane Plays The Blues",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 33,
@@ -4319,27 +3625,6 @@
         ]
       },
       {
-        "id": 17,
-        "name": "Rudy Van Gelder",
-        "albums": [
-          {
-            "id": 32,
-            "title": "\"Live\" At The Village Vanguard",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 33,
-            "title": "Dig It!",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 31,
-            "title": "Standard Coltrane",
-            "instrument": "Lacquer Cut By"
-          }
-        ]
-      },
-      {
         "id": 78,
         "name": "Steve Davis",
         "albums": [
@@ -4347,17 +3632,6 @@
             "id": 30,
             "title": "Coltrane Plays The Blues",
             "instrument": "Bass"
-          }
-        ]
-      },
-      {
-        "id": 63,
-        "name": "The Red Garland Quintet",
-        "albums": [
-          {
-            "id": 33,
-            "title": "Dig It!",
-            "instrument": "Performer"
           }
         ]
       },
@@ -4378,17 +3652,6 @@
     "year": 1963,
     "musicians": [
       {
-        "id": 101,
-        "name": "Aaron Bell",
-        "albums": [
-          {
-            "id": 40,
-            "title": "Duke Ellington & John Coltrane",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
         "id": 8,
         "name": "Art Taylor",
         "albums": [
@@ -4401,17 +3664,6 @@
             "id": 37,
             "title": "Stardust",
             "instrument": "Drums"
-          }
-        ]
-      },
-      {
-        "id": 9,
-        "name": "Bob Weinstock",
-        "albums": [
-          {
-            "id": 37,
-            "title": "Stardust",
-            "instrument": "Supervised By"
           }
         ]
       },
@@ -4438,17 +3690,6 @@
         ]
       },
       {
-        "id": 100,
-        "name": "Duke Ellington",
-        "albums": [
-          {
-            "id": 40,
-            "title": "Duke Ellington & John Coltrane",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
         "id": 79,
         "name": "Elvin Jones",
         "albums": [
@@ -4456,11 +3697,6 @@
             "id": 188,
             "title": "Ballads",
             "instrument": "Drums"
-          },
-          {
-            "id": 40,
-            "title": "Duke Ellington & John Coltrane",
-            "instrument": "Performer"
           },
           {
             "id": 41,
@@ -4522,11 +3758,6 @@
             "instrument": "Bass"
           },
           {
-            "id": 40,
-            "title": "Duke Ellington & John Coltrane",
-            "instrument": "Performer"
-          },
-          {
             "id": 41,
             "title": "Impressions",
             "instrument": "Bass"
@@ -4545,7 +3776,7 @@
           {
             "id": 42,
             "title": "John Coltrane And Johnny Hartman",
-            "instrument": "Performer"
+            "instrument": "Vocals"
           }
         ]
       },
@@ -4594,7 +3825,7 @@
       },
       {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 39,
@@ -4649,55 +3880,6 @@
             "id": 41,
             "title": "Impressions",
             "instrument": "Drums"
-          }
-        ]
-      },
-      {
-        "id": 17,
-        "name": "Rudy Van Gelder",
-        "albums": [
-          {
-            "id": 188,
-            "title": "Ballads",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 41,
-            "title": "Impressions",
-            "instrument": "Lacquer Cut By"
-          }
-        ]
-      },
-      {
-        "id": 102,
-        "name": "Sam Woodyard",
-        "albums": [
-          {
-            "id": 40,
-            "title": "Duke Ellington & John Coltrane",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 98,
-        "name": "Teddy Charles",
-        "albums": [
-          {
-            "id": 36,
-            "title": "Dakar",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
-        "id": 364,
-        "name": "The John Coltrane Quartet",
-        "albums": [
-          {
-            "id": 188,
-            "title": "Ballads",
-            "instrument": "Performer"
           }
         ]
       },
@@ -4761,29 +3943,13 @@
         ]
       },
       {
-        "id": 9,
-        "name": "Bob Weinstock",
-        "albums": [
-          {
-            "id": 9,
-            "title": "All Mornin' Long",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 48,
-            "title": "Black Pearls",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
         "id": 40,
         "name": "Donald Byrd",
         "albums": [
           {
             "id": 9,
             "title": "All Mornin' Long",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           },
           {
             "id": 48,
@@ -4830,17 +3996,6 @@
         ]
       },
       {
-        "id": 22,
-        "name": "Esmond Edwards",
-        "albums": [
-          {
-            "id": 9,
-            "title": "All Mornin' Long",
-            "instrument": "Cover"
-          }
-        ]
-      },
-      {
         "id": 87,
         "name": "Freddie Hubbard",
         "albums": [
@@ -4869,7 +4024,7 @@
           {
             "id": 11,
             "title": "Two Tenors",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       },
@@ -4896,17 +4051,6 @@
         ]
       },
       {
-        "id": 108,
-        "name": "Marvin Israel",
-        "albums": [
-          {
-            "id": 44,
-            "title": "Coltrane's Sound",
-            "instrument": "Cover"
-          }
-        ]
-      },
-      {
         "id": 80,
         "name": "McCoy Tyner",
         "albums": [
@@ -4923,19 +4067,8 @@
         ]
       },
       {
-        "id": 62,
-        "name": "Nesuhi Ertegun",
-        "albums": [
-          {
-            "id": 44,
-            "title": "Coltrane's Sound",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 48,
@@ -4961,7 +4094,7 @@
           {
             "id": 9,
             "title": "All Mornin' Long",
-            "instrument": "Performer"
+            "instrument": "Piano"
           },
           {
             "id": 48,
@@ -4972,22 +4105,6 @@
             "id": 45,
             "title": "The Believer",
             "instrument": "Piano"
-          }
-        ]
-      },
-      {
-        "id": 17,
-        "name": "Rudy Van Gelder",
-        "albums": [
-          {
-            "id": 9,
-            "title": "All Mornin' Long",
-            "instrument": "Lacquer Cut By"
-          },
-          {
-            "id": 11,
-            "title": "Two Tenors",
-            "instrument": "Lacquer Cut By"
           }
         ]
       },
@@ -5067,22 +4184,6 @@
         ]
       },
       {
-        "id": 9,
-        "name": "Bob Weinstock",
-        "albums": [
-          {
-            "id": 52,
-            "title": "Bahia",
-            "instrument": "Supervised By"
-          },
-          {
-            "id": 49,
-            "title": "The Last Trane",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
         "id": 44,
         "name": "Curtis Fuller",
         "albums": [
@@ -5149,13 +4250,13 @@
           {
             "id": 51,
             "title": "The Dealers",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone, Flute"
           }
         ]
       },
       {
         "id": 110,
-        "name": "Howard Williams (4)",
+        "name": "Howard Williams",
         "albums": [
           {
             "id": 50,
@@ -5231,7 +4332,7 @@
           {
             "id": 51,
             "title": "The Dealers",
-            "instrument": "Performer"
+            "instrument": "Piano"
           }
         ]
       },
@@ -5253,7 +4354,7 @@
       },
       {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 52,
@@ -5274,7 +4375,7 @@
           {
             "id": 51,
             "title": "The Dealers",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       },
@@ -5291,17 +4392,6 @@
             "id": 49,
             "title": "The Last Trane",
             "instrument": "Piano"
-          }
-        ]
-      },
-      {
-        "id": 364,
-        "name": "The John Coltrane Quartet",
-        "albums": [
-          {
-            "id": 189,
-            "title": "The John Coltrane Quartet Plays",
-            "instrument": "Performer"
           }
         ]
       },
@@ -5331,17 +4421,6 @@
             "instrument": "Flugelhorn"
           }
         ]
-      },
-      {
-        "id": 109,
-        "name": "Wilbur Harden Sextet",
-        "albums": [
-          {
-            "id": 50,
-            "title": "Tanganyika Strut",
-            "instrument": "Ensemble"
-          }
-        ]
       }
     ]
   },
@@ -5356,17 +4435,6 @@
             "id": 57,
             "title": "Tenor Madness",
             "instrument": "Drums"
-          }
-        ]
-      },
-      {
-        "id": 128,
-        "name": "Abidin Dino",
-        "albums": [
-          {
-            "id": 58,
-            "title": "The Avant-Garde",
-            "instrument": "Painting"
           }
         ]
       },
@@ -5398,7 +4466,7 @@
           {
             "id": 54,
             "title": "New Thing At Newport",
-            "instrument": "Performer"
+            "instrument": "Tenor Saxophone"
           }
         ]
       },
@@ -5426,17 +4494,6 @@
             "id": 54,
             "title": "New Thing At Newport",
             "instrument": "Bass"
-          }
-        ]
-      },
-      {
-        "id": 9,
-        "name": "Bob Weinstock",
-        "albums": [
-          {
-            "id": 57,
-            "title": "Tenor Madness",
-            "instrument": "Supervised By"
           }
         ]
       },
@@ -5485,7 +4542,7 @@
           {
             "id": 58,
             "title": "The Avant-Garde",
-            "instrument": "Performer"
+            "instrument": "Trumpet"
           }
         ]
       },
@@ -5585,22 +4642,6 @@
         ]
       },
       {
-        "id": 113,
-        "name": "John Coltrane Orchestra",
-        "albums": [
-          {
-            "id": 59,
-            "title": "Ascension (Edition I)",
-            "instrument": "Orchestra"
-          },
-          {
-            "id": 53,
-            "title": "Ascension (Edition II)",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
         "id": 111,
         "name": "John Tchicai",
         "albums": [
@@ -5659,19 +4700,8 @@
         ]
       },
       {
-        "id": 62,
-        "name": "Nesuhi Ertegun",
-        "albums": [
-          {
-            "id": 58,
-            "title": "The Avant-Garde",
-            "instrument": "Supervised By"
-          }
-        ]
-      },
-      {
         "id": 7,
-        "name": "Paul Chambers (3)",
+        "name": "Paul Chambers",
         "albums": [
           {
             "id": 57,
@@ -5745,17 +4775,6 @@
         ]
       },
       {
-        "id": 17,
-        "name": "Rudy Van Gelder",
-        "albums": [
-          {
-            "id": 53,
-            "title": "Ascension (Edition II)",
-            "instrument": "Lacquer Cut By"
-          }
-        ]
-      },
-      {
         "id": 123,
         "name": "Sonny Rollins",
         "albums": [
@@ -5763,17 +4782,6 @@
             "id": 57,
             "title": "Tenor Madness",
             "instrument": "Tenor Saxophone"
-          }
-        ]
-      },
-      {
-        "id": 122,
-        "name": "Sonny Rollins Quartet",
-        "albums": [
-          {
-            "id": 57,
-            "title": "Tenor Madness",
-            "instrument": "Performer"
           }
         ]
       }
@@ -5821,7 +4829,7 @@
         "albums": [
           {
             "id": 60,
-            "title": "Kulu S\u00e9 Mama",
+            "title": "Kulu Sé Mama",
             "instrument": "Bass, Bass Clarinet"
           },
           {
@@ -5837,7 +4845,7 @@
         "albums": [
           {
             "id": 60,
-            "title": "Kulu S\u00e9 Mama",
+            "title": "Kulu Sé Mama",
             "instrument": "Drums"
           },
           {
@@ -5853,7 +4861,7 @@
         "albums": [
           {
             "id": 60,
-            "title": "Kulu S\u00e9 Mama",
+            "title": "Kulu Sé Mama",
             "instrument": "Drums"
           }
         ]
@@ -5880,7 +4888,7 @@
           },
           {
             "id": 60,
-            "title": "Kulu S\u00e9 Mama",
+            "title": "Kulu Sé Mama",
             "instrument": "Bass"
           },
           {
@@ -5907,7 +4915,7 @@
         "albums": [
           {
             "id": 60,
-            "title": "Kulu S\u00e9 Mama",
+            "title": "Kulu Sé Mama",
             "instrument": "Vocals, Percussion"
           }
         ]
@@ -5918,7 +4926,7 @@
         "albums": [
           {
             "id": 60,
-            "title": "Kulu S\u00e9 Mama",
+            "title": "Kulu Sé Mama",
             "instrument": "Piano"
           },
           {
@@ -5939,7 +4947,7 @@
           },
           {
             "id": 60,
-            "title": "Kulu S\u00e9 Mama",
+            "title": "Kulu Sé Mama",
             "instrument": "Tenor Saxophone"
           },
           {
@@ -5978,18 +4986,7 @@
           {
             "id": 63,
             "title": "Monk's Music",
-            "instrument": "Performer"
-          }
-        ]
-      },
-      {
-        "id": 132,
-        "name": "Victor Kalin",
-        "albums": [
-          {
-            "id": 61,
-            "title": "Expression",
-            "instrument": "Painting"
+            "instrument": "Piano"
           }
         ]
       },
