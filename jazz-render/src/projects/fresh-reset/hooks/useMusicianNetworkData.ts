@@ -36,8 +36,10 @@ export function transformNetworkJsonToGraph(
 
   const nodeMap = new Map<string, MusicianNode>();
   const musicianSessionsMap = new Map<string, Set<number>>();
+  const musicianYearsMap = new Map<string, number[]>();
   for (const m of raw.musicians) {
     const id = String(m.id);
+    const isColtrane = m.name.toLowerCase() === "john coltrane";
     nodeMap.set(id, {
       id,
       name: m.name,
@@ -45,9 +47,13 @@ export function transformNetworkJsonToGraph(
       instruments: m.primary_instrument ? [m.primary_instrument] : [],
       sessionCount: 0,
       albums: [],
-      isColtrane: m.name.toLowerCase() === "john coltrane",
+      earliestYear: null,
+      medianYear: null,
+      isColtrane,
+      ...(isColtrane ? { fx: 0, fy: 0, fz: 0 } : {}),
     });
     musicianSessionsMap.set(id, new Set());
+    musicianYearsMap.set(id, []);
   }
 
   const sessionsMap = new Map<
@@ -68,6 +74,20 @@ export function transformNetworkJsonToGraph(
     if (!mSessions.has(rel.session_id)) {
       mSessions.add(rel.session_id);
       node.sessionCount = mSessions.size;
+
+      const dateYear = rel.session_date
+        ? Number.parseInt(rel.session_date.slice(0, 4), 10)
+        : NaN;
+      const candidateYear = Number.isFinite(dateYear)
+        ? dateYear
+        : (rel.release_year ?? NaN);
+      if (
+        Number.isFinite(candidateYear) &&
+        candidateYear >= 1946 &&
+        candidateYear <= 1967
+      ) {
+        musicianYearsMap.get(musicianId)!.push(candidateYear);
+      }
     }
 
     if (rel.instrument && !node.instruments.includes(rel.instrument)) {
@@ -135,9 +155,17 @@ export function transformNetworkJsonToGraph(
     }
   }
 
-  const connectedNodes = Array.from(nodeMap.values()).filter(
-    (n) => n.sessionCount > 0,
-  );
+  const connectedNodes = Array.from(nodeMap.values())
+    .filter((n) => n.sessionCount > 0)
+    .map((n) => {
+      const yrs = musicianYearsMap.get(n.id) ?? [];
+      if (yrs.length > 0) {
+        const sorted = [...yrs].sort((a, b) => a - b);
+        n.earliestYear = sorted[0];
+        n.medianYear = sorted[Math.floor(sorted.length / 2)];
+      }
+      return n;
+    });
 
   const records: RecordClump[] = Array.from(recordMap.values())
     .filter((r) => r.musicianIds.size >= 2)

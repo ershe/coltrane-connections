@@ -36,6 +36,8 @@ export interface MusicianNode {
   instruments: string[];
   sessionCount: number;
   albums: string[];
+  earliestYear: number | null;
+  medianYear: number | null;
   isColtrane: boolean;
   x?: number;
   y?: number;
@@ -43,6 +45,9 @@ export interface MusicianNode {
   vx?: number;
   vy?: number;
   vz?: number;
+  fx?: number;
+  fy?: number;
+  fz?: number;
 }
 
 export interface MusicianLink {
