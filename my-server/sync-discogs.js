@@ -1,125 +1,130 @@
-require("dotenv").config();
-const Database = require("better-sqlite3");
-
-const db = new Database("coltrane.db");
-db.pragma("foreign_keys = ON");
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
+const {
+  db,
+  COLTRANE_ARTIST_ID,
+  extractPerformingRoles,
+  cleanMusicianName,
+  isEnsembleName,
+} = require("./db");
 
 const DISCOGS_TOKEN = process.env.DISCOGS_TOKEN;
-const COLTRANE_ARTIST_ID = 97545;
+const DISCOGS_API_BASE_URL = "https://api.discogs.com";
 const USER_AGENT = "ColtraneArchiveApp/4.0 (+http://localhost:3000)";
+const RATE_LIMIT_DELAY_MS = 1050;
+const LOW_QUOTA_DELAY_MS = 2500;
+const LOW_QUOTA_THRESHOLD = 2;
+const REQUEST_TIMEOUT_MS = 15000;
+const MAX_RETRY_ATTEMPTS = 4;
+const BASE_BACKOFF_MS = 2000;
+const RELEASES_PER_PAGE = 50;
 
 if (!DISCOGS_TOKEN) {
   console.error("Error: DISCOGS_TOKEN missing in environment variables.");
   process.exit(1);
 }
 
-// 60 requests/min = ~1050ms delay
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function fetchDiscogs(endpoint) {
-  await delay(1050);
-  const response = await fetch(`https://api.discogs.com${endpoint}`, {
-    headers: {
-      "User-Agent": USER_AGENT,
-      Authorization: `Discogs token=${DISCOGS_TOKEN}`,
-    },
-  });
+function isRetryableStatus(status) {
+  return status === 429 || (status >= 500 && status <= 599);
+}
+
+function getRetryDelayMs(response, attempt) {
+  const retryAfterHeader = response?.headers?.get("retry-after");
+  if (retryAfterHeader) {
+    const retryAfterSeconds = Number(retryAfterHeader);
+    if (!Number.isNaN(retryAfterSeconds) && retryAfterSeconds > 0) {
+      return retryAfterSeconds * 1000;
+    }
+  }
+  return BASE_BACKOFF_MS * Math.pow(2, attempt - 1);
+}
+
+async function fetchDiscogs(endpoint, attempt = 1) {
+  await delay(RATE_LIMIT_DELAY_MS);
+
+  let response;
+  try {
+    response = await fetch(`${DISCOGS_API_BASE_URL}${endpoint}`, {
+      headers: {
+        "User-Agent": USER_AGENT,
+        Authorization: `Discogs token=${DISCOGS_TOKEN}`,
+      },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+  } catch (networkError) {
+    if (attempt < MAX_RETRY_ATTEMPTS) {
+      const backoffMs = BASE_BACKOFF_MS * Math.pow(2, attempt - 1);
+      console.warn(
+        `! Network/timeout error for ${endpoint} (attempt ${attempt}/${MAX_RETRY_ATTEMPTS}): ${networkError.message}. Retrying in ${backoffMs}ms...`,
+      );
+      await delay(backoffMs);
+      return fetchDiscogs(endpoint, attempt + 1);
+    }
+    throw networkError;
+  }
 
   if (!response.ok) {
+    if (isRetryableStatus(response.status) && attempt < MAX_RETRY_ATTEMPTS) {
+      const backoffMs = getRetryDelayMs(response, attempt);
+      console.warn(
+        `! Discogs HTTP ${response.status} for ${endpoint} (attempt ${attempt}/${MAX_RETRY_ATTEMPTS}). Retrying in ${backoffMs}ms...`,
+      );
+      await delay(backoffMs);
+      return fetchDiscogs(endpoint, attempt + 1);
+    }
     throw new Error(
       `Discogs API HTTP Error: ${response.status} ${response.statusText}`,
     );
   }
+
+  const remainingQuotaHeader = response.headers.get(
+    "x-discogs-ratelimit-remaining",
+  );
+  if (
+    remainingQuotaHeader !== null &&
+    Number(remainingQuotaHeader) <= LOW_QUOTA_THRESHOLD
+  ) {
+    await delay(LOW_QUOTA_DELAY_MS);
+  }
+
   return response.json();
 }
 
-// Check if a credit role is a musical performance vs behind-the-scenes
-const nonPerformingRoles = [
-  "written",
-  "writer",
-  "compose",
-  "arrange",
-  "produce",
-  "engineer",
-  "master",
-  "mix",
-  "record",
-  "design",
-  "art",
-  "artwork",
-  "photo",
-  "liner",
-  "sleeve",
-  "compile",
-  "coordinator",
-  "executive",
-  "presenter",
-  "text",
-  "typography",
-  "layout",
-  "music by",
-  "lyrics",
-  "words by",
-  "lacquer",
-  "research",
-  "illustration",
-  "supervised",
-  "directed by",
-  "featuring",
-  "remaster",
-  "transfer",
-  "restoration",
-  "reissue",
-  "conductor",
-  "conducted",
-  "cover",
-  "painting",
-  "drawing",
-  "portrait",
-  "notes",
-  "booklet",
-  "editor",
-  "management",
-  "a&r",
-  "tape",
-  "cutting",
-  "technician",
-  "assistant",
-  "consultant",
-  "transcribed",
-  "transcription",
-  "copyist",
-  "contractor",
-];
+/**
+ * Flattens Discogs tracklist entries, skipping section headings and expanding
+ * index tracks that contain nested sub_tracks.
+ */
+function flattenPlayableTracks(tracklist) {
+  const tracks = [];
+  for (const entry of tracklist || []) {
+    if (entry.type_ === "heading") continue;
 
-const genericRoles = new Set(["performer", "musician", "artist", "soloist", "featured", "other"]);
+    if (
+      entry.type_ === "index" &&
+      Array.isArray(entry.sub_tracks) &&
+      entry.sub_tracks.length > 0
+    ) {
+      const parentExtras = entry.extraartists || [];
+      for (const subTrack of entry.sub_tracks) {
+        if (!subTrack.title || subTrack.type_ === "heading") continue;
+        tracks.push({
+          title: subTrack.title,
+          extraartists: [...parentExtras, ...(subTrack.extraartists || [])],
+        });
+      }
+      continue;
+    }
 
-function isPerformingRole(role) {
-  if (!role) return true; // Main artists often don't have a specific role listed
-  const r = role.toLowerCase().trim();
-  if (genericRoles.has(r)) return false;
-  return !nonPerformingRoles.some((np) => r.includes(np));
-}
-
-function cleanMusicianName(name) {
-  return name.replace(/\s*\(\d+\)$/, "").trim();
-}
-
-function isEnsembleName(name) {
-  const low = name.toLowerCase();
-  return [
-    "orchestra",
-    "ensemble",
-    "quintet",
-    "quartet",
-    "sextet",
-    "septet",
-    "octet",
-    "big band",
-    "chorus",
-    "choir",
-    "and his ",
-  ].some((w) => low.includes(w));
+    if (entry.title) {
+      tracks.push({
+        title: entry.title,
+        extraartists: entry.extraartists || [],
+      });
+    }
+  }
+  return tracks;
 }
 
 const statements = {
@@ -128,26 +133,55 @@ const statements = {
     VALUES (?, ?, ?)
     ON CONFLICT(discogs_id) DO UPDATE SET
       name = excluded.name,
-      primary_instrument = COALESCE(excluded.primary_instrument, musicians.primary_instrument)
+      primary_instrument = COALESCE(NULLIF(musicians.primary_instrument, ''), excluded.primary_instrument)
     RETURNING id;
   `),
   upsertSession: db.prepare(`
-    INSERT INTO sessions (session_date, location, notes)
-    VALUES (?, ?, ?)
+    INSERT INTO sessions (album_id, discogs_release_id, session_date, date_precision, location, release_country, notes)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(discogs_release_id) DO UPDATE SET
+      album_id = excluded.album_id,
+      session_date = excluded.session_date,
+      date_precision = excluded.date_precision,
+      location = excluded.location,
+      release_country = excluded.release_country,
+      notes = excluded.notes
     RETURNING id;
   `),
   upsertAlbum: db.prepare(`
     INSERT INTO albums (discogs_release_id, discogs_master_id, title, release_year, label, catalog_number, is_leader)
     VALUES (?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(discogs_release_id) DO UPDATE SET
+      discogs_master_id = COALESCE(excluded.discogs_master_id, albums.discogs_master_id),
       title = excluded.title,
       release_year = excluded.release_year,
-      label = excluded.label
+      label = excluded.label,
+      catalog_number = COALESCE(excluded.catalog_number, albums.catalog_number),
+      is_leader = excluded.is_leader
     RETURNING id;
+  `),
+  deleteSessionMusicians: db.prepare(`
+    DELETE FROM session_musicians WHERE session_id = ?;
+  `),
+  getAlbumLegacySessionIds: db.prepare(`
+    SELECT DISTINCT t.session_id
+    FROM tracks t
+    JOIN sessions s ON t.session_id = s.id
+    WHERE t.album_id = ? AND s.discogs_release_id IS NULL;
+  `),
+  deleteOrphanLegacySession: db.prepare(`
+    DELETE FROM sessions
+    WHERE id = ?
+      AND discogs_release_id IS NULL
+      AND NOT EXISTS (SELECT 1 FROM tracks WHERE session_id = ?);
+  `),
+  deleteAlbumTracks: db.prepare(`
+    DELETE FROM tracks WHERE album_id = ?;
   `),
   insertTrack: db.prepare(`
     INSERT INTO tracks (album_id, session_id, title, track_number)
-    VALUES (?, ?, ?, ?);
+    VALUES (?, ?, ?, ?)
+    RETURNING id;
   `),
   upsertSessionMusician: db.prepare(`
     INSERT INTO session_musicians (session_id, musician_id, instrument, role)
@@ -155,13 +189,150 @@ const statements = {
     ON CONFLICT(session_id, musician_id, instrument) DO UPDATE SET
       role = excluded.role;
   `),
+  upsertTrackMusician: db.prepare(`
+    INSERT INTO track_musicians (track_id, musician_id, instrument, role)
+    VALUES (?, ?, ?, ?)
+    ON CONFLICT(track_id, musician_id, instrument) DO UPDATE SET
+      role = excluded.role;
+  `),
 };
+
+const syncReleaseTransaction = db.transaction(
+  ({
+    releaseDetail,
+    masterId,
+    releaseYear,
+    labelName,
+    catNo,
+    isLeader,
+    validPerformers,
+    playableTracks,
+  }) => {
+    const albumRecord = statements.upsertAlbum.get(
+      releaseDetail.id,
+      masterId,
+      releaseDetail.title,
+      releaseYear,
+      labelName,
+      catNo,
+      isLeader,
+    );
+
+    const sessionDate = releaseYear ? `${releaseYear}-01-01` : null;
+    const datePrecision = releaseYear ? "year_release" : "unknown";
+    const sessionRecord = statements.upsertSession.get(
+      albumRecord.id,
+      releaseDetail.id,
+      sessionDate,
+      datePrecision,
+      null,
+      releaseDetail.country || null,
+      releaseDetail.notes || null,
+    );
+
+    // Clear prior tracks (and any pre-migration orphaned sessions) and session_musicians
+    const legacySessions = statements.getAlbumLegacySessionIds.all(
+      albumRecord.id,
+    );
+    statements.deleteAlbumTracks.run(albumRecord.id);
+    for (const legacy of legacySessions) {
+      statements.deleteOrphanLegacySession.run(
+        legacy.session_id,
+        legacy.session_id,
+      );
+    }
+    statements.deleteSessionMusicians.run(sessionRecord.id);
+
+    const musicianIdByDiscogsId = new Map();
+    const sessionRoleByDiscogsId = new Map();
+
+    for (const performer of validPerformers.values()) {
+      const primaryInstrument =
+        performer.role === "Performer" ? null : performer.role;
+      const musicianRecord = statements.upsertMusician.get(
+        performer.id,
+        performer.name,
+        primaryInstrument,
+      );
+
+      const sessionRole = performer.isLeader
+        ? performer.id === COLTRANE_ARTIST_ID
+          ? "Leader"
+          : "Co-Leader"
+        : "Sideman";
+
+      musicianIdByDiscogsId.set(performer.id, musicianRecord.id);
+      sessionRoleByDiscogsId.set(performer.id, sessionRole);
+
+      statements.upsertSessionMusician.run(
+        sessionRecord.id,
+        musicianRecord.id,
+        performer.role,
+        sessionRole,
+      );
+    }
+
+    playableTracks.forEach((track, index) => {
+      const trackRecord = statements.insertTrack.get(
+        albumRecord.id,
+        sessionRecord.id,
+        track.title,
+        index + 1,
+      );
+
+      for (const artist of track.extraartists) {
+        if (!artist.id || !artist.name) continue;
+        if (isEnsembleName(artist.name)) continue;
+
+        const musicianDbId = musicianIdByDiscogsId.get(artist.id);
+        if (!musicianDbId) continue;
+
+        const trackRoles = extractPerformingRoles(artist.role, {
+          isMainArtist: false,
+          isColtrane: artist.id === COLTRANE_ARTIST_ID,
+        });
+        const trackRole = sessionRoleByDiscogsId.get(artist.id) || "Sideman";
+
+        for (const instrument of trackRoles) {
+          statements.upsertTrackMusician.run(
+            trackRecord.id,
+            musicianDbId,
+            instrument,
+            trackRole,
+          );
+        }
+      }
+    });
+  },
+);
+
+const SKIP_FORMAT_TOKENS = [
+  "box set",
+  "single",
+  "ep",
+  '7"',
+  "45 rpm",
+  "compilation",
+  "unofficial",
+  "dvd",
+  "dvd-video",
+  "blu-ray",
+  "vhs",
+  "video",
+];
+
+function recordSkip(skipCounts, title, reason, detail = null) {
+  skipCounts.set(reason, (skipCounts.get(reason) || 0) + 1);
+  const suffix = detail ? ` (${detail})` : "";
+  console.log(`- Skipping "${title}": ${reason}${suffix}`);
+}
 
 async function syncColtraneDiscography() {
   console.log("--- Starting Strict Discogs Sync for John Coltrane ---");
 
   const processedMasterIds = new Set();
   const processedReleaseIds = new Set();
+  const skipCounts = new Map();
 
   let page = 1;
   let totalPages = 1;
@@ -169,7 +340,7 @@ async function syncColtraneDiscography() {
   do {
     console.log(`\nFetching page ${page} of releases...`);
     const releaseListData = await fetchDiscogs(
-      `/artists/${COLTRANE_ARTIST_ID}/releases?per_page=50&page=${page}`,
+      `/artists/${COLTRANE_ARTIST_ID}/releases?per_page=${RELEASES_PER_PAGE}&page=${page}`,
     );
     totalPages = releaseListData.pagination.pages;
 
@@ -179,6 +350,7 @@ async function syncColtraneDiscography() {
         item.role !== "Appearance" &&
         item.role !== "TrackAppearance"
       ) {
+        recordSkip(skipCounts, item.title, "Unsupported artist role", item.role);
         continue;
       }
 
@@ -186,23 +358,37 @@ async function syncColtraneDiscography() {
       const titleString = (item.title || "").toLowerCase();
 
       // Filter out compilations, promos, and video formats (DVD, Blu-ray, VHS) at the high level
-      const isCompilation =
+      const highLevelReasons = [];
+      if (
         formatString.includes("compilation") ||
         titleString.includes("greatest hits") ||
         titleString.includes("best of") ||
-        titleString.includes("anthology");
-      const isRemix =
-        formatString.includes("remix") || titleString.includes("remix");
-      const isUnofficial =
-        formatString.includes("unofficial") || formatString.includes("promo");
-      const isVideo =
+        titleString.includes("anthology")
+      ) {
+        highLevelReasons.push("compilation");
+      }
+      if (formatString.includes("remix") || titleString.includes("remix")) {
+        highLevelReasons.push("remix");
+      }
+      if (formatString.includes("unofficial") || formatString.includes("promo")) {
+        highLevelReasons.push("unofficial/promo");
+      }
+      if (
         formatString.includes("dvd") ||
         formatString.includes("video") ||
         formatString.includes("blu-ray") ||
-        formatString.includes("vhs");
+        formatString.includes("vhs")
+      ) {
+        highLevelReasons.push("video format");
+      }
 
-      if (isCompilation || isRemix || isUnofficial || isVideo) {
-        console.log(`- Skipping Non-Original/Video: "${item.title}"`);
+      if (highLevelReasons.length > 0) {
+        recordSkip(
+          skipCounts,
+          item.title,
+          "Excluded at list level",
+          highLevelReasons.join(", "),
+        );
         continue;
       }
 
@@ -211,16 +397,28 @@ async function syncColtraneDiscography() {
 
       if (item.type === "master") {
         masterId = item.id;
-        if (processedMasterIds.has(masterId)) continue;
+        if (processedMasterIds.has(masterId)) {
+          recordSkip(skipCounts, item.title, "Duplicate master ID", `m=${masterId}`);
+          continue;
+        }
         processedMasterIds.add(masterId);
+        if (!item.main_release) {
+          recordSkip(skipCounts, item.title, "Master missing main_release");
+          continue;
+        }
         targetReleaseId = item.main_release;
       } else if (item.type === "release") {
-        if (processedReleaseIds.has(item.id)) continue;
-        processedReleaseIds.add(item.id);
         targetReleaseId = item.id;
       } else {
+        recordSkip(skipCounts, item.title, "Unsupported item type", item.type);
         continue;
       }
+
+      if (processedReleaseIds.has(targetReleaseId)) {
+        recordSkip(skipCounts, item.title, "Duplicate release ID", `r=${targetReleaseId}`);
+        continue;
+      }
+      processedReleaseIds.add(targetReleaseId);
 
       try {
         console.log(
@@ -230,24 +428,21 @@ async function syncColtraneDiscography() {
           `/releases/${targetReleaseId}`,
         );
 
-        const formatDescriptions = (releaseDetail.formats || [])
-          .flatMap((f) => f.descriptions || [])
+        const formatTokens = (releaseDetail.formats || [])
+          .flatMap((f) => [f.name, ...(f.descriptions || [])])
+          .filter(Boolean)
           .map((d) => d.toLowerCase());
 
         // 1. Check for Box Sets, Singles, EPs, and lingering compilations/video
-        if (
-          formatDescriptions.includes("box set") ||
-          formatDescriptions.includes("single") ||
-          formatDescriptions.includes("ep") ||
-          formatDescriptions.includes('7"') ||
-          formatDescriptions.includes("45 rpm") ||
-          formatDescriptions.includes("compilation") ||
-          formatDescriptions.includes("unofficial") ||
-          formatDescriptions.includes("dvd-video") ||
-          formatDescriptions.includes("video")
-        ) {
-          console.log(
-            `- Secondary Skip (Format detail): "${releaseDetail.title}"`,
+        const matchedFormatTokens = SKIP_FORMAT_TOKENS.filter((token) =>
+          formatTokens.includes(token),
+        );
+        if (matchedFormatTokens.length > 0) {
+          recordSkip(
+            skipCounts,
+            releaseDetail.title,
+            "Excluded release format",
+            matchedFormatTokens.join(", "),
           );
           continue;
         }
@@ -256,13 +451,17 @@ async function syncColtraneDiscography() {
         const genres = (releaseDetail.genres || []).map((g) => g.toLowerCase());
         const styles = (releaseDetail.styles || []).map((s) => s.toLowerCase());
 
-        if (
-          genres.includes("non-music") ||
-          styles.includes("interview") ||
-          styles.includes("spoken word")
-        ) {
-          console.log(
-            `- Skipping Non-Music / Interview: "${releaseDetail.title}"`,
+        const nonMusicReasons = [];
+        if (genres.includes("non-music")) nonMusicReasons.push("genre: non-music");
+        if (styles.includes("interview")) nonMusicReasons.push("style: interview");
+        if (styles.includes("spoken word")) nonMusicReasons.push("style: spoken word");
+
+        if (nonMusicReasons.length > 0) {
+          recordSkip(
+            skipCounts,
+            releaseDetail.title,
+            "Non-music / interview / spoken word",
+            nonMusicReasons.join(", "),
           );
           continue;
         }
@@ -272,61 +471,88 @@ async function syncColtraneDiscography() {
           (a) => a.name === "Various" || a.name === "Various Artists",
         );
         if (isVariousArtists) {
-          console.log(
-            `- Skipping Various Artists Sampler: "${releaseDetail.title}"`,
-          );
+          recordSkip(skipCounts, releaseDetail.title, "Various Artists sampler");
           continue;
         }
 
-        // Gather all personnel across the album and specific tracks
+        const playableTracks = flattenPlayableTracks(releaseDetail.tracklist);
+
+        // Gather all personnel across the album and playable tracks
+        const mainArtistIds = new Set(
+          (releaseDetail.artists || []).map((artist) => artist.id),
+        );
         const rawPersonnel = [
-          ...(releaseDetail.artists || []),
-          ...(releaseDetail.extraartists || []),
+          ...(releaseDetail.artists || []).map((artist) => ({
+            ...artist,
+            isMainArtist: true,
+          })),
+          ...(releaseDetail.extraartists || []).map((artist) => ({
+            ...artist,
+            isMainArtist: false,
+          })),
         ];
-        (releaseDetail.tracklist || []).forEach((t) => {
-          if (t.extraartists) rawPersonnel.push(...t.extraartists);
-        });
+        for (const track of playableTracks) {
+          for (const artist of track.extraartists) {
+            rawPersonnel.push({ ...artist, isMainArtist: false });
+          }
+        }
 
         // Deduplicate and filter performing roles
         const validPerformers = new Map();
+        const specificRolesByMusician = new Set();
         let coltranePerformed = false;
 
         for (const member of rawPersonnel) {
           if (!member.id || !member.name) continue;
           if (isEnsembleName(member.name)) continue;
 
-          const rawRole = member.role || "Performer";
-          let cleanRole = rawRole.split("[")[0].trim();
+          const isColtrane = member.id === COLTRANE_ARTIST_ID;
+          const roles = extractPerformingRoles(member.role, {
+            isMainArtist: member.isMainArtist,
+            isColtrane,
+          });
+          if (roles.length === 0) continue;
 
-          // Ensure Coltrane receives a valid instrument tag if blank/generic
-          if (member.id === COLTRANE_ARTIST_ID) {
+          if (isColtrane) {
             coltranePerformed = true;
-            if (cleanRole === "Performer" || cleanRole === "") {
-              cleanRole = "Saxophone";
-            }
-          } else if (!isPerformingRole(cleanRole)) {
-            // Skip writers, producers, engineers, and generic non-instrument credits
-            continue;
           }
 
           const cleanName = cleanMusicianName(member.name);
-          const uniqueKey = `${member.id}-${cleanRole}`;
-          if (!validPerformers.has(uniqueKey)) {
-            validPerformers.set(uniqueKey, {
-              id: member.id,
-              name: cleanName,
-              role: cleanRole,
-              isLeader: (releaseDetail.artists || []).some(
-                (a) => a.id === member.id,
-              ),
-            });
+          const isLeaderMember = mainArtistIds.has(member.id);
+
+          for (const cleanRole of roles) {
+            if (cleanRole !== "Performer") {
+              specificRolesByMusician.add(member.id);
+            }
+            const uniqueKey = `${member.id}-${cleanRole}`;
+            if (!validPerformers.has(uniqueKey)) {
+              validPerformers.set(uniqueKey, {
+                id: member.id,
+                name: cleanName,
+                role: cleanRole,
+                isLeader: isLeaderMember,
+              });
+            }
+          }
+        }
+
+        // Drop generic "Performer" fallback if the musician has a specific instrument credit
+        for (const [key, performer] of validPerformers.entries()) {
+          if (
+            performer.role === "Performer" &&
+            specificRolesByMusician.has(performer.id)
+          ) {
+            validPerformers.delete(key);
           }
         }
 
         // If Coltrane was only a writer on this release, skip inserting the album entirely
         if (!coltranePerformed) {
-          console.log(
-            `- Skipping: Coltrane did not perform (likely a writing/composition credit only): "${releaseDetail.title}"`,
+          recordSkip(
+            skipCounts,
+            releaseDetail.title,
+            "Coltrane did not perform",
+            "likely writing/composition credit only",
           );
           continue;
         }
@@ -336,61 +562,16 @@ async function syncColtraneDiscography() {
         const catNo = releaseDetail.labels?.[0]?.catno || null;
         const releaseYear = releaseDetail.year || item.year || null;
 
-        const syncTransaction = db.transaction(() => {
-          // Save Album
-          const albumRecord = statements.upsertAlbum.get(
-            releaseDetail.id,
-            masterId,
-            releaseDetail.title,
-            releaseYear,
-            labelName,
-            catNo,
-            isLeader,
-          );
-
-          // Create Recording Session
-          const sessionRecord = statements.upsertSession.get(
-            releaseYear ? `${releaseYear}-01-01` : null,
-            releaseDetail.country || "Studio/Live Venue",
-            releaseDetail.notes || null,
-          );
-
-          // Save Valid Performing Bandmates
-          for (const performer of validPerformers.values()) {
-            const musicianRecord = statements.upsertMusician.get(
-              performer.id,
-              performer.name,
-              performer.role,
-            );
-
-            const sessionRole = performer.isLeader
-              ? performer.id === COLTRANE_ARTIST_ID
-                ? "Leader"
-                : "Co-Leader"
-              : "Sideman";
-
-            statements.upsertSessionMusician.run(
-              sessionRecord.id,
-              musicianRecord.id,
-              performer.role,
-              sessionRole,
-            );
-          }
-
-          // Save Tracklist
-          (releaseDetail.tracklist || []).forEach((track, index) => {
-            if (track.title) {
-              statements.insertTrack.run(
-                albumRecord.id,
-                sessionRecord.id,
-                track.title,
-                index + 1,
-              );
-            }
-          });
+        syncReleaseTransaction({
+          releaseDetail,
+          masterId,
+          releaseYear,
+          labelName,
+          catNo,
+          isLeader,
+          validPerformers,
+          playableTracks,
         });
-
-        syncTransaction();
         console.log(
           `✓ Inserted: "${releaseDetail.title}" (${releaseYear}) with ${validPerformers.size} performing musicians.`,
         );
@@ -404,11 +585,44 @@ async function syncColtraneDiscography() {
     page++;
   } while (page <= totalPages);
 
+  // Recompute per-musician instrument counts and deterministic primary_instrument
+  db.exec(`
+    DELETE FROM musician_instruments;
+    INSERT INTO musician_instruments (musician_id, instrument, session_count)
+    SELECT musician_id, instrument, COUNT(*) AS session_count
+    FROM session_musicians
+    WHERE instrument != 'Performer'
+    GROUP BY musician_id, instrument;
+
+    UPDATE musicians
+    SET primary_instrument = (
+      SELECT instrument
+      FROM musician_instruments mi
+      WHERE mi.musician_id = musicians.id
+      ORDER BY mi.session_count DESC, mi.instrument ASC
+      LIMIT 1
+    )
+    WHERE EXISTS (
+      SELECT 1 FROM musician_instruments mi WHERE mi.musician_id = musicians.id
+    );
+  `);
+
   console.log("\n=========================================");
   console.log("✓ Strict official discography sync complete!");
+  if (skipCounts.size > 0) {
+    console.log("Skip summary:");
+    for (const [reason, count] of skipCounts.entries()) {
+      console.log(`  - ${reason}: ${count}`);
+    }
+  }
   console.log("=========================================");
 }
 
-syncColtraneDiscography().catch((err) => {
-  console.error("Fatal Sync Error:", err);
-});
+syncColtraneDiscography()
+  .catch((err) => {
+    console.error("Fatal Sync Error:", err);
+    process.exitCode = 1;
+  })
+  .finally(() => {
+    db.close();
+  });

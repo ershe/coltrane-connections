@@ -1,7 +1,14 @@
 // my-server/server.js
 const express = require("express");
 const cors = require("cors");
-const Database = require("better-sqlite3");
+const {
+  db,
+  COLTRANE_ARTIST_ID,
+  isPerformingInstrument,
+  cleanMusicianName,
+  isEnsembleName,
+  isCompilationSession,
+} = require("./db");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -9,64 +16,6 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
-
-// Initialize SQLite database file
-const db = new Database("coltrane.db");
-
-// Enforce foreign key constraints in SQLite
-db.pragma("foreign_keys = ON");
-
-// Initialize database tables on server start
-db.exec(`
-  CREATE TABLE IF NOT EXISTS musicians (
-    id INTEGER PRIMARY KEY,
-    discogs_id INTEGER UNIQUE,
-    name TEXT NOT NULL,
-    primary_instrument TEXT
-  );
-
-  CREATE TABLE IF NOT EXISTS sessions (
-    id INTEGER PRIMARY KEY,
-    session_date TEXT,
-    location TEXT,
-    notes TEXT
-  );
-
-  CREATE TABLE IF NOT EXISTS albums (
-    id INTEGER PRIMARY KEY,
-    discogs_release_id INTEGER UNIQUE,
-    discogs_master_id INTEGER,
-    title TEXT NOT NULL,
-    release_year INTEGER,
-    label TEXT,
-    catalog_number TEXT,
-    is_leader INTEGER NOT NULL DEFAULT 0
-  );
-
-  CREATE TABLE IF NOT EXISTS tracks (
-    id INTEGER PRIMARY KEY,
-    album_id INTEGER,
-    session_id INTEGER,
-    title TEXT NOT NULL,
-    track_number INTEGER,
-    FOREIGN KEY (album_id) REFERENCES albums(id) ON DELETE CASCADE,
-    FOREIGN KEY (session_id) REFERENCES sessions(id) ON DELETE SET NULL
-  );
-
-  CREATE TABLE IF NOT EXISTS session_musicians (
-    session_id INTEGER NOT NULL,
-    musician_id INTEGER NOT NULL,
-    instrument TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'Sideman',
-    PRIMARY KEY (session_id, musician_id, instrument),
-    FOREIGN KEY (session_id) REFERENCES sessions(id) ON DELETE CASCADE,
-    FOREIGN KEY (musician_id) REFERENCES musicians(id) ON DELETE CASCADE
-  );
-  CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
-  );
-`);
 
 // --- API ENDPOINTS FOR REACT ---
 
@@ -117,7 +66,7 @@ app.get("/api/albums/:id", (req, res) => {
     const tracks = db
       .prepare(
         `
-      SELECT t.*, s.session_date, s.location 
+      SELECT t.*, s.session_date, s.date_precision, s.location, s.release_country
       FROM tracks t
       LEFT JOIN sessions s ON t.session_id = s.id
       WHERE t.album_id = ?
@@ -126,107 +75,42 @@ app.get("/api/albums/:id", (req, res) => {
       )
       .all(req.params.id);
 
-    res.json({ ...album, tracks });
+    const trackCreditRows = db
+      .prepare(
+        `
+      SELECT tm.track_id, tm.musician_id, m.name, tm.instrument, tm.role
+      FROM track_musicians tm
+      JOIN tracks t ON tm.track_id = t.id
+      JOIN musicians m ON tm.musician_id = m.id
+      WHERE t.album_id = ?
+      ORDER BY m.name ASC
+    `,
+      )
+      .all(req.params.id);
+
+    const creditsByTrackId = new Map();
+    for (const credit of trackCreditRows) {
+      if (!creditsByTrackId.has(credit.track_id)) {
+        creditsByTrackId.set(credit.track_id, []);
+      }
+      creditsByTrackId.get(credit.track_id).push({
+        musician_id: credit.musician_id,
+        name: cleanMusicianName(credit.name),
+        instrument: credit.instrument,
+        role: credit.role,
+      });
+    }
+
+    const enrichedTracks = tracks.map((track) => ({
+      ...track,
+      musicians: creditsByTrackId.get(track.id) || [],
+    }));
+
+    res.json({ ...album, tracks: enrichedTracks });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
-
-// Shared helpers to keep network & timeline endpoints focused on real performing collaborations
-const NON_PERFORMING_KEYWORDS = [
-  "written",
-  "writer",
-  "compose",
-  "arrange",
-  "produce",
-  "engineer",
-  "master",
-  "mix",
-  "record",
-  "design",
-  "art",
-  "artwork",
-  "photo",
-  "liner",
-  "sleeve",
-  "compile",
-  "coordinator",
-  "executive",
-  "presenter",
-  "text",
-  "typography",
-  "layout",
-  "music by",
-  "lyrics",
-  "words by",
-  "lacquer",
-  "research",
-  "illustration",
-  "supervised",
-  "directed by",
-  "featuring",
-  "remaster",
-  "transfer",
-  "restoration",
-  "reissue",
-  "conductor",
-  "conducted",
-  "cover",
-  "painting",
-  "drawing",
-  "portrait",
-  "notes",
-  "booklet",
-  "editor",
-  "management",
-  "a&r",
-  "tape",
-  "cutting",
-  "technician",
-  "assistant",
-  "consultant",
-  "transcribed",
-  "transcription",
-  "copyist",
-  "contractor",
-];
-
-const GENERIC_ROLES = new Set([
-  "performer",
-  "musician",
-  "artist",
-  "soloist",
-  "featured",
-  "other",
-]);
-
-function isPerformingInstrument(instrument) {
-  if (!instrument) return false;
-  const low = instrument.toLowerCase().trim();
-  if (GENERIC_ROLES.has(low)) return false;
-  return !NON_PERFORMING_KEYWORDS.some((kw) => low.includes(kw));
-}
-
-function cleanMusicianName(name) {
-  return name.replace(/\s*\(\d+\)$/, "").trim();
-}
-
-function isEnsembleName(name) {
-  const low = name.toLowerCase();
-  return [
-    "orchestra",
-    "ensemble",
-    "quintet",
-    "quartet",
-    "sextet",
-    "septet",
-    "octet",
-    "big band",
-    "chorus",
-    "choir",
-    "and his ",
-  ].some((w) => low.includes(w));
-}
 
 // Fetch complete network graph data (musicians + session relationships)
 app.get("/api/network", (req, res) => {
@@ -249,7 +133,7 @@ app.get("/api/network", (req, res) => {
       FROM session_musicians sm
       JOIN sessions s ON sm.session_id = s.id
       LEFT JOIN tracks t ON t.session_id = s.id
-      LEFT JOIN albums a ON t.album_id = a.id
+      LEFT JOIN albums a ON COALESCE(s.album_id, t.album_id) = a.id
       ORDER BY s.session_date ASC
     `,
       )
@@ -257,19 +141,22 @@ app.get("/api/network", (req, res) => {
 
     // Deduplicate musicians by cleaned name and filter out ensembles/non-performers
     const canonicalByName = new Map();
+    const canonicalById = new Map();
     const idRemap = new Map();
     for (const m of rawMusicians) {
       if (isEnsembleName(m.name)) continue;
       const cleanName = cleanMusicianName(m.name);
       const existing = canonicalByName.get(cleanName);
       if (!existing) {
-        canonicalByName.set(cleanName, {
+        const canonical = {
           id: m.id,
           name: cleanName,
           primary_instrument: isPerformingInstrument(m.primary_instrument)
             ? m.primary_instrument
             : null,
-        });
+        };
+        canonicalByName.set(cleanName, canonical);
+        canonicalById.set(m.id, canonical);
         idRemap.set(m.id, m.id);
       } else {
         idRemap.set(m.id, existing.id);
@@ -279,29 +166,56 @@ app.get("/api/network", (req, res) => {
       }
     }
 
-    const relationships = [];
+    // First pass: group cleaned performers by session to detect compilation bloat
+    const sessionPerformers = new Map();
+    const sessionMeta = new Map();
+    const candidateRels = [];
     const seenRel = new Set();
-    const activeMusicianIds = new Set();
 
     for (const rel of rawRelationships) {
       const mappedId = idRemap.get(rel.musician_id);
       if (!mappedId) continue;
-      if (!isPerformingInstrument(rel.instrument)) continue;
+      if (!isPerformingInstrument(rel.instrument, rel.role)) continue;
 
       const dedupeKey = `${rel.session_id}:${mappedId}:${rel.instrument}`;
       if (seenRel.has(dedupeKey)) continue;
       seenRel.add(dedupeKey);
 
-      const canon = Array.from(canonicalByName.values()).find((m) => m.id === mappedId);
+      if (!sessionPerformers.has(rel.session_id)) {
+        sessionPerformers.set(rel.session_id, new Set());
+      }
+      sessionPerformers.get(rel.session_id).add(mappedId);
+      sessionMeta.set(rel.session_id, {
+        title: rel.album_title,
+        releaseYear: rel.release_year,
+      });
+      candidateRels.push({
+        ...rel,
+        musician_id: mappedId,
+      });
+    }
+
+    const excludedSessions = new Set();
+    for (const [sessionId, musicianIds] of sessionPerformers.entries()) {
+      const meta = sessionMeta.get(sessionId);
+      if (isCompilationSession(meta.title, meta.releaseYear, musicianIds.size)) {
+        excludedSessions.add(sessionId);
+      }
+    }
+
+    const relationships = [];
+    const activeMusicianIds = new Set();
+
+    for (const rel of candidateRels) {
+      if (excludedSessions.has(rel.session_id)) continue;
+
+      const canon = canonicalById.get(rel.musician_id);
       if (canon && !canon.primary_instrument) {
         canon.primary_instrument = rel.instrument;
       }
 
-      activeMusicianIds.add(mappedId);
-      relationships.push({
-        ...rel,
-        musician_id: mappedId,
-      });
+      activeMusicianIds.add(rel.musician_id);
+      relationships.push(rel);
     }
 
     const musicians = Array.from(canonicalByName.values()).filter((m) =>
@@ -326,14 +240,15 @@ app.get("/api/timeline", (req, res) => {
         m.name AS musician_name,
         a.id AS album_id,
         a.title AS album_title,
-        sm.instrument
+        sm.instrument,
+        sm.role
       FROM sessions s
-      JOIN tracks t ON s.id = t.session_id
-      JOIN albums a ON t.album_id = a.id
+      LEFT JOIN tracks t ON s.id = t.session_id
+      JOIN albums a ON COALESCE(s.album_id, t.album_id) = a.id
       JOIN session_musicians sm ON s.id = sm.session_id
       JOIN musicians m ON sm.musician_id = m.id
       WHERE s.session_date IS NOT NULL
-        AND m.discogs_id != 97545 -- Exclude Coltrane
+        AND m.discogs_id != ${COLTRANE_ARTIST_ID} -- Exclude Coltrane
       ORDER BY recording_year ASC, m.name ASC, a.title ASC
     `,
       )
@@ -345,7 +260,7 @@ app.get("/api/timeline", (req, res) => {
 
     rows.forEach((row) => {
       if (isEnsembleName(row.musician_name)) return;
-      if (!isPerformingInstrument(row.instrument)) return;
+      if (!isPerformingInstrument(row.instrument, row.role)) return;
       const cleanName = cleanMusicianName(row.musician_name);
 
       // 1. Group by the actual Recording Year

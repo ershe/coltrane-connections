@@ -39,13 +39,25 @@ COMPILATION_TITLE_KEYWORDS = [
 ]
 
 
-def is_performing_instrument(instrument: str | None) -> bool:
+LEADER_ROLES = {"Leader", "Co-Leader"}
+
+NON_PERFORMING_REGEX = re.compile(
+    r"\b(" + "|".join(re.escape(kw) for kw in NON_PERFORMING_KEYWORDS) + r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_performing_instrument(instrument: str | None, role: str | None = None) -> bool:
     if not instrument:
         return False
     low = instrument.lower().strip()
+    if not low:
+        return False
+    if low == "performer" and role in LEADER_ROLES:
+        return True
     if low in GENERIC_ROLES:
         return False
-    return not any(kw in low for kw in NON_PERFORMING_KEYWORDS)
+    return not NON_PERFORMING_REGEX.search(low)
 
 
 def clean_musician_name(name: str) -> str:
@@ -111,7 +123,7 @@ def main() -> None:
         FROM session_musicians sm
         JOIN sessions s ON sm.session_id = s.id
         LEFT JOIN tracks t ON t.session_id = s.id
-        LEFT JOIN albums a ON t.album_id = a.id
+        LEFT JOIN albums a ON COALESCE(s.album_id, t.album_id) = a.id
         ORDER BY s.session_date ASC
         """
     ).fetchall()
@@ -126,7 +138,7 @@ def main() -> None:
         mapped_id = id_remap.get(r["musician_id"])
         if mapped_id is None:
             continue
-        if not is_performing_instrument(r["instrument"]):
+        if not is_performing_instrument(r["instrument"], r["role"]):
             continue
         key = (r["session_id"], mapped_id, r["instrument"])
         if key in seen_rel_keys:
@@ -186,10 +198,11 @@ def main() -> None:
             m.name AS musician_name,
             a.id AS album_id,
             a.title AS album_title,
-            sm.instrument
+            sm.instrument,
+            sm.role
         FROM sessions s
-        JOIN tracks t ON s.id = t.session_id
-        JOIN albums a ON t.album_id = a.id
+        LEFT JOIN tracks t ON s.id = t.session_id
+        JOIN albums a ON COALESCE(s.album_id, t.album_id) = a.id
         JOIN session_musicians sm ON s.id = sm.session_id
         JOIN musicians m ON sm.musician_id = m.id
         WHERE s.session_date IS NOT NULL
@@ -205,7 +218,7 @@ def main() -> None:
             continue
         if is_ensemble_name(row["musician_name"]):
             continue
-        if not is_performing_instrument(row["instrument"]):
+        if not is_performing_instrument(row["instrument"], row["role"]):
             continue
         cname = clean_musician_name(row["musician_name"])
         mapped_id = id_remap.get(row["musician_id"], row["musician_id"])
