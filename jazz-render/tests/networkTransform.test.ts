@@ -13,7 +13,16 @@ import {
 
 test("parseRawNetworkData validates valid payloads and rejects malformed input", () => {
   const valid = parseRawNetworkData({
-    musicians: [{ id: 1, name: "John Coltrane", primary_instrument: "Tenor Saxophone" }],
+    musicians: [
+      {
+        id: 1,
+        name: "John Coltrane",
+        primary_instrument: "Tenor Saxophone",
+        x: 0,
+        y: 0,
+        z: 0,
+      },
+    ],
     relationships: [
       {
         session_id: 10,
@@ -46,8 +55,8 @@ test("mapInstrumentToRole maps instruments to canonical roles", () => {
 test("transformNetworkJsonToGraph builds nodes, links, and sorted record clumps", () => {
   const graph = transformNetworkJsonToGraph({
     musicians: [
-      { id: 1, name: "John Coltrane", primary_instrument: "Tenor Saxophone" },
-      { id: 2, name: "McCoy Tyner", primary_instrument: "Piano" },
+      { id: 1, name: "John Coltrane", primary_instrument: "Tenor Saxophone", x: 10, y: 20, z: 30 },
+      { id: 2, name: "McCoy Tyner", primary_instrument: "Piano", x: 112.5, y: -4.25, z: 88.1 },
       { id: 3, name: "Unused Musician", primary_instrument: "Bass" },
     ],
     relationships: [
@@ -93,9 +102,18 @@ test("transformNetworkJsonToGraph builds nodes, links, and sorted record clumps"
   assert.equal(graph.nodes.length, 2);
   const coltrane = graph.nodes.find((n) => n.isColtrane);
   assert.ok(coltrane);
+  assert.equal(coltrane.x, 0);
+  assert.equal(coltrane.y, 0);
+  assert.equal(coltrane.z, 0);
   assert.equal(coltrane.fx, 0);
   assert.equal(coltrane.earliestYear, 1961);
   assert.equal(coltrane.medianYear, 1964);
+
+  const tyner = graph.nodes.find((n) => n.id === "2");
+  assert.ok(tyner);
+  assert.equal(tyner.x, 112.5);
+  assert.equal(tyner.y, -4.25);
+  assert.equal(tyner.z, 88.1);
 
   assert.equal(graph.links.length, 1);
   assert.equal(graph.links[0].weight, 2);

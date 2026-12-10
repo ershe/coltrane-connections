@@ -40,12 +40,19 @@ function isObjectRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+function isOptionalFiniteNumber(value: unknown): boolean {
+  return value === undefined || (typeof value === "number" && Number.isFinite(value));
+}
+
 function isRawNetworkMusician(value: unknown): value is RawNetworkMusician {
   return (
     isObjectRecord(value) &&
     typeof value.id === "number" &&
     typeof value.name === "string" &&
-    typeof value.primary_instrument === "string"
+    typeof value.primary_instrument === "string" &&
+    isOptionalFiniteNumber(value.x) &&
+    isOptionalFiniteNumber(value.y) &&
+    isOptionalFiniteNumber(value.z)
   );
 }
 
@@ -204,7 +211,13 @@ export function transformNetworkJsonToGraph(
       earliestYear: null,
       medianYear: null,
       isColtrane,
-      ...(isColtrane ? { fx: 0, fy: 0, fz: 0 } : {}),
+      ...(isColtrane
+        ? { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: 0 }
+        : musician.x !== undefined &&
+            musician.y !== undefined &&
+            musician.z !== undefined
+          ? { x: musician.x, y: musician.y, z: musician.z }
+          : {}),
     });
     musicianSessionsMap.set(id, new Set());
     musicianYearsMap.set(id, []);
