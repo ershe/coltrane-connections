@@ -2,52 +2,55 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ForceGraph3D, { type ForceGraphMethods } from "react-force-graph-3d";
 import * as THREE from "three";
 import SpriteText from "three-spritetext";
+import {
+  CAMERA_CONFIG,
+  GRAPH_LAYOUT_CONFIG,
+  LINK_VISUAL_CONFIG,
+  NODE_VISUAL_CONFIG,
+  ROLE_COLORS,
+} from "../constants/networkGraph";
 import type {
   MusicianGraphData,
   MusicianLink,
   MusicianNode,
-  MusicianRole,
   RecordClump,
 } from "../types/network";
 
-export const ROLE_COLORS: Record<MusicianRole, string> = {
-  Saxophone: "#F59E0B", // Vibrant Amber / Gold
-  Trumpet: "#EF4444",   // Crimson / Coral Red (Brass)
-  Trombone: "#EF4444",  // Crimson / Coral Red (Brass)
-  Piano: "#0EA5E9",     // Electric Cyan / Sky Blue
-  Bass: "#10B981",      // Emerald / Mint Green
-  Drums: "#A855F7",     // Vivid Violet / Magenta
-  Other: "#F8FAFC",     // Warm Ivory / Crisp White
-};
-
-const MIN_YEAR = 1949;
-const MAX_YEAR = 1967;
-const INNER_RADIUS = 55;
-const YEAR_STEP = 20;
-const GUIDE_YEARS = [1950, 1954, 1958, 1961, 1964, 1967];
-
 function yearToRadius(year: number | null): number {
-  if (year === null) return INNER_RADIUS + (MAX_YEAR - MIN_YEAR) * 0.5 * YEAR_STEP;
-  const clamped = Math.max(MIN_YEAR, Math.min(MAX_YEAR, year));
-  return INNER_RADIUS + (clamped - MIN_YEAR) * YEAR_STEP;
+  const { minYear, maxYear, innerRadius, yearStep } = GRAPH_LAYOUT_CONFIG;
+  if (year === null) {
+    return innerRadius + (maxYear - minYear) * 0.5 * yearStep;
+  }
+  const clamped = Math.max(minYear, Math.min(maxYear, year));
+  return innerRadius + (clamped - minYear) * yearStep;
 }
 
 function getNodeRadius(node: MusicianNode): number {
-  if (node.isColtrane) return 11;
-  return Math.min(9.5, 3.8 + Math.sqrt(node.sessionCount) * 0.95);
+  if (node.isColtrane) {
+    return NODE_VISUAL_CONFIG.coltraneRadius;
+  }
+  return Math.min(
+    NODE_VISUAL_CONFIG.maxCollaboratorRadius,
+    NODE_VISUAL_CONFIG.baseCollaboratorRadius +
+      Math.sqrt(node.sessionCount) * NODE_VISUAL_CONFIG.sessionRadiusScale,
+  );
+}
+
+function getEndpointId(endpoint: string | MusicianNode): string {
+  return typeof endpoint === "string" ? endpoint : endpoint.id;
 }
 
 interface MusicianNetworkGraphProps {
-  graphData: MusicianGraphData;
-  selectedNodeId?: string | null;
-  activeRecord?: RecordClump | null;
-  onSelectNode?: (node: MusicianNode | null) => void;
+  readonly graphData: MusicianGraphData;
+  readonly selectedNodeId?: string | null;
+  readonly activeRecord?: RecordClump | null;
+  readonly onSelectNode?: (node: MusicianNode | null) => void;
 }
 
 interface DisposableResources {
-  geometries: Set<THREE.BufferGeometry>;
-  materials: Set<THREE.Material>;
-  textures: Set<THREE.Texture>;
+  readonly geometries: Set<THREE.BufferGeometry>;
+  readonly materials: Set<THREE.Material>;
+  readonly textures: Set<THREE.Texture>;
 }
 
 interface ChargeForce {
@@ -56,10 +59,6 @@ interface ChargeForce {
 
 interface LinkForce {
   distance: (value: number | ((link: MusicianLink) => number)) => LinkForce;
-}
-
-function getEndpointId(endpoint: string | MusicianNode): string {
-  return typeof endpoint === "string" ? endpoint : endpoint.id;
 }
 
 export default function MusicianNetworkGraph({
@@ -80,8 +79,14 @@ export default function MusicianNetworkGraph({
   const guideGroupRef = useRef<THREE.Group | null>(null);
 
   const [dimensions, setDimensions] = useState<{ width: number; height: number }>({
-    width: typeof window !== "undefined" ? window.innerWidth : 1200,
-    height: typeof window !== "undefined" ? window.innerHeight : 800,
+    width:
+      typeof window !== "undefined"
+        ? window.innerWidth
+        : CAMERA_CONFIG.defaultWidth,
+    height:
+      typeof window !== "undefined"
+        ? window.innerHeight
+        : CAMERA_CONFIG.defaultHeight,
   });
   const [hoveredNode, setHoveredNode] = useState<MusicianNode | null>(null);
 
@@ -90,17 +95,16 @@ export default function MusicianNetworkGraph({
     return new Set(activeRecord.musicianIds);
   }, [activeRecord]);
 
-  // Connected neighbor set for selected node dimming
   const connectedToSelectedSet = useMemo(() => {
     if (!selectedNodeId) return null;
-    const set = new Set<string>([selectedNodeId]);
+    const connectedIds = new Set<string>([selectedNodeId]);
     for (const link of graphData.links) {
-      const s = getEndpointId(link.source);
-      const t = getEndpointId(link.target);
-      if (s === selectedNodeId) set.add(t);
-      if (t === selectedNodeId) set.add(s);
+      const sourceId = getEndpointId(link.source);
+      const targetId = getEndpointId(link.target);
+      if (sourceId === selectedNodeId) connectedIds.add(targetId);
+      if (targetId === selectedNodeId) connectedIds.add(sourceId);
     }
-    return set;
+    return connectedIds;
   }, [selectedNodeId, graphData.links]);
 
   const disposeResources = useCallback(() => {
@@ -136,7 +140,7 @@ export default function MusicianNetworkGraph({
     };
   }, []);
 
-  // Configure radial chronological layout + collision anti-overlap + link forces
+  // Configure radial chronological layout, collision anti-overlap, and link forces
   useEffect(() => {
     const fg = graphRef.current;
     if (!fg) return;
@@ -144,17 +148,21 @@ export default function MusicianNetworkGraph({
     const chargeForce = fg.d3Force("charge") as unknown as
       | ChargeForce
       | undefined;
-    chargeForce?.strength(-140);
+    chargeForce?.strength(GRAPH_LAYOUT_CONFIG.chargeStrength);
 
     const linkForce = fg.d3Force("link") as unknown as LinkForce | undefined;
     linkForce?.distance((link: MusicianLink) =>
-      Math.max(28, 115 - Math.min(link.weight, 10) * 8),
+      Math.max(
+        GRAPH_LAYOUT_CONFIG.minLinkDistance,
+        GRAPH_LAYOUT_CONFIG.baseLinkDistance -
+          Math.min(link.weight, GRAPH_LAYOUT_CONFIG.maxWeightForLinkDistance) *
+            GRAPH_LAYOUT_CONFIG.linkDistanceWeightFactor,
+      ),
     );
 
-    // Chronological radial force: earliest/median year -> concentric ring distance
     let radialNodes: MusicianNode[] = [];
     const radialForce = (alpha: number) => {
-      const strength = 0.22 * alpha;
+      const strength = GRAPH_LAYOUT_CONFIG.radialForceFactor * alpha;
       for (const node of radialNodes) {
         if (node.isColtrane) {
           node.x = 0;
@@ -162,38 +170,43 @@ export default function MusicianNetworkGraph({
           node.z = 0;
           continue;
         }
-        const targetR = yearToRadius(node.earliestYear ?? node.medianYear);
+        const targetRadius = yearToRadius(node.earliestYear ?? node.medianYear);
         const x = node.x ?? 0;
         const z = node.z ?? 0;
-        const r = Math.hypot(x, z) || 1;
-        const delta = ((targetR - r) / r) * strength;
+        const radius = Math.hypot(x, z) || 1;
+        const delta = ((targetRadius - radius) / radius) * strength;
         node.vx = (node.vx ?? 0) + x * delta;
         node.vz = (node.vz ?? 0) + z * delta;
-        // Gently flatten Y toward the chronological plane
-        node.vy = (node.vy ?? 0) - (node.y ?? 0) * (0.08 * alpha);
+        node.vy =
+          (node.vy ?? 0) -
+          (node.y ?? 0) * (GRAPH_LAYOUT_CONFIG.verticalFlattenFactor * alpha);
       }
     };
     radialForce.initialize = (nodes: MusicianNode[]) => {
       radialNodes = nodes;
     };
+    // ForceGraphMethods.d3Force expects a built-in force type; custom forces are valid at runtime.
     fg.d3Force("radial", radialForce as unknown as never);
 
-    // Collision force with generous padding so labels & hit targets never overlap
     let collideNodes: MusicianNode[] = [];
     const collideForce = () => {
       for (let i = 0; i < collideNodes.length; i++) {
         const a = collideNodes[i];
-        const ra = getNodeRadius(a) + 14;
+        const radiusA = getNodeRadius(a) + GRAPH_LAYOUT_CONFIG.collisionPadding;
         for (let j = i + 1; j < collideNodes.length; j++) {
           const b = collideNodes[j];
-          const rb = getNodeRadius(b) + 14;
-          const minDist = ra + rb;
+          const radiusB =
+            getNodeRadius(b) + GRAPH_LAYOUT_CONFIG.collisionPadding;
+          const minDist = radiusA + radiusB;
           const dx = (b.x ?? 0) - (a.x ?? 0);
           const dy = (b.y ?? 0) - (a.y ?? 0);
           const dz = (b.z ?? 0) - (a.z ?? 0);
-          const dist = Math.hypot(dx, dy, dz) || 0.01;
+          const dist =
+            Math.hypot(dx, dy, dz) || GRAPH_LAYOUT_CONFIG.minCollisionDistance;
           if (dist < minDist) {
-            const push = ((minDist - dist) / dist) * 0.35;
+            const push =
+              ((minDist - dist) / dist) *
+              GRAPH_LAYOUT_CONFIG.collisionPushFactor;
             if (!a.isColtrane) {
               a.vx = (a.vx ?? 0) - dx * push;
               a.vy = (a.vy ?? 0) - dy * push;
@@ -226,36 +239,43 @@ export default function MusicianNetworkGraph({
     }
 
     const group = new THREE.Group();
-    const ringMat = new THREE.LineBasicMaterial({
-      color: "#334155",
+    const ringMaterial = new THREE.LineBasicMaterial({
+      color: NODE_VISUAL_CONFIG.guideRingColor,
       transparent: true,
-      opacity: 0.35,
+      opacity: NODE_VISUAL_CONFIG.guideRingOpacity,
     });
-    resourcesRef.current.materials.add(ringMat);
+    resourcesRef.current.materials.add(ringMaterial);
 
-    for (const year of GUIDE_YEARS) {
-      const r = yearToRadius(year);
-      const segments = 96;
+    for (const year of GRAPH_LAYOUT_CONFIG.guideYears) {
+      const radius = yearToRadius(year);
+      const segments = NODE_VISUAL_CONFIG.guideRingSegments;
       const points: THREE.Vector3[] = [];
       for (let i = 0; i <= segments; i++) {
         const theta = (i / segments) * Math.PI * 2;
-        points.push(new THREE.Vector3(Math.cos(theta) * r, 0, Math.sin(theta) * r));
+        points.push(
+          new THREE.Vector3(
+            Math.cos(theta) * radius,
+            0,
+            Math.sin(theta) * radius,
+          ),
+        );
       }
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
-      resourcesRef.current.geometries.add(lineGeo);
-      const circle = new THREE.Line(lineGeo, ringMat);
-      group.add(circle);
+      const lineGeometry = new THREE.BufferGeometry().setFromPoints(points);
+      resourcesRef.current.geometries.add(lineGeometry);
+      group.add(new THREE.Line(lineGeometry, ringMaterial));
 
       const yearLabel = new SpriteText(String(year));
-      yearLabel.color = "#64748b";
-      yearLabel.textHeight = 4.5;
-      yearLabel.fontFace = "JetBrains Mono Variable, monospace";
+      yearLabel.color = NODE_VISUAL_CONFIG.guideLabelColor;
+      yearLabel.textHeight = NODE_VISUAL_CONFIG.guideLabelHeight;
+      yearLabel.fontFace = NODE_VISUAL_CONFIG.fontFace;
       yearLabel.backgroundColor = "rgba(2, 6, 23, 0.7)";
-      yearLabel.padding = 1.2;
-      yearLabel.position.set(r, 2, 0);
-      const spriteMat = yearLabel.material as THREE.SpriteMaterial;
-      resourcesRef.current.materials.add(spriteMat);
-      if (spriteMat.map) resourcesRef.current.textures.add(spriteMat.map);
+      yearLabel.padding = NODE_VISUAL_CONFIG.guideLabelPadding;
+      yearLabel.position.set(radius, NODE_VISUAL_CONFIG.guideLabelOffsetY, 0);
+      const spriteMaterial = yearLabel.material as THREE.SpriteMaterial;
+      resourcesRef.current.materials.add(spriteMaterial);
+      if (spriteMaterial.map) {
+        resourcesRef.current.textures.add(spriteMaterial.map);
+      }
       group.add(yearLabel);
     }
 
@@ -279,13 +299,17 @@ export default function MusicianNetworkGraph({
     const x = node.x ?? 0;
     const y = node.y ?? 0;
     const z = node.z ?? 0;
-    const distance = 130;
-    const distRatio = 1 + distance / Math.hypot(x, y, z || 1);
+    const distRatio =
+      1 + CAMERA_CONFIG.selectedNodeDistance / Math.hypot(x, y, z || 1);
 
     fg.cameraPosition(
-      { x: x * distRatio, y: y * distRatio + 25, z: z * distRatio },
+      {
+        x: x * distRatio,
+        y: y * distRatio + CAMERA_CONFIG.selectedNodeElevationY,
+        z: z * distRatio,
+      },
       { x, y, z },
-      800,
+      CAMERA_CONFIG.selectedNodeTransitionMs,
     );
   }, [selectedNodeId, graphData.nodes]);
 
@@ -303,31 +327,41 @@ export default function MusicianNetworkGraph({
     let cx = 0;
     let cy = 0;
     let cz = 0;
-    for (const m of members) {
-      cx += m.x ?? 0;
-      cy += m.y ?? 0;
-      cz += m.z ?? 0;
+    for (const member of members) {
+      cx += member.x ?? 0;
+      cy += member.y ?? 0;
+      cz += member.z ?? 0;
     }
     cx /= members.length;
     cy /= members.length;
     cz /= members.length;
 
-    let maxRadius = 60;
-    for (const m of members) {
-      const d = Math.hypot((m.x ?? 0) - cx, (m.y ?? 0) - cy, (m.z ?? 0) - cz);
-      if (d > maxRadius) maxRadius = d;
+    let maxRadius: number = CAMERA_CONFIG.minClumpRadius;
+    for (const member of members) {
+      const distance = Math.hypot(
+        (member.x ?? 0) - cx,
+        (member.y ?? 0) - cy,
+        (member.z ?? 0) - cz,
+      );
+      if (distance > maxRadius) maxRadius = distance;
     }
 
-    const viewDist = Math.max(150, maxRadius * 2.1);
-    const len = Math.hypot(cx, cy, cz) || 1;
+    const viewDistance = Math.max(
+      CAMERA_CONFIG.minClumpViewDistance,
+      maxRadius * CAMERA_CONFIG.clumpViewDistanceScale,
+    );
+    const length = Math.hypot(cx, cy, cz) || 1;
     fg.cameraPosition(
       {
-        x: cx + (cx / len) * viewDist,
-        y: cy + (cy / len) * viewDist * 0.4 + 45,
-        z: cz + (cz / len) * viewDist,
+        x: cx + (cx / length) * viewDistance,
+        y:
+          cy +
+          (cy / length) * viewDistance * CAMERA_CONFIG.clumpElevationScaleY +
+          CAMERA_CONFIG.clumpElevationOffsetY,
+        z: cz + (cz / length) * viewDistance,
       },
       { x: cx, y: cy, z: cz },
-      900,
+      CAMERA_CONFIG.clumpTransitionMs,
     );
   }, [activeRecordMemberSet, graphData.nodes]);
 
@@ -352,54 +386,69 @@ export default function MusicianNetworkGraph({
       const radius = getNodeRadius(node);
       const colorHex = ROLE_COLORS[node.role];
 
-      // High-contrast dark border sphere (1.5px-2px outline effect)
-      const borderGeo = new THREE.SphereGeometry(radius + 0.75, 16, 16);
-      const borderMat = new THREE.MeshBasicMaterial({
-        color: "#020617",
+      // High-contrast dark border sphere for visual separation against links
+      const borderGeometry = new THREE.SphereGeometry(
+        radius + NODE_VISUAL_CONFIG.borderRadiusOffset,
+        16,
+        16,
+      );
+      const borderMaterial = new THREE.MeshBasicMaterial({
+        color: NODE_VISUAL_CONFIG.backgroundColor,
         side: THREE.BackSide,
         transparent: isDimmed,
-        opacity: isDimmed ? 0.2 : 0.95,
+        opacity: isDimmed
+          ? NODE_VISUAL_CONFIG.dimmedOpacity
+          : NODE_VISUAL_CONFIG.borderOpacity,
       });
-      resourcesRef.current.geometries.add(borderGeo);
-      resourcesRef.current.materials.add(borderMat);
-      group.add(new THREE.Mesh(borderGeo, borderMat));
+      resourcesRef.current.geometries.add(borderGeometry);
+      resourcesRef.current.materials.add(borderMaterial);
+      group.add(new THREE.Mesh(borderGeometry, borderMaterial));
 
-      // Main colored node sphere
       const geometry = new THREE.SphereGeometry(radius, 18, 18);
       const material = new THREE.MeshBasicMaterial({
         color: colorHex,
         transparent: isDimmed,
-        opacity: isDimmed ? 0.2 : 1,
+        opacity: isDimmed ? NODE_VISUAL_CONFIG.dimmedOpacity : 1,
       });
       resourcesRef.current.geometries.add(geometry);
       resourcesRef.current.materials.add(material);
       group.add(new THREE.Mesh(geometry, material));
 
       // Invisible expanded hit-target sphere for effortless pointer/hover interaction
-      const hitGeo = new THREE.SphereGeometry(radius * 1.75, 10, 10);
-      const hitMat = new THREE.MeshBasicMaterial({
+      const hitGeometry = new THREE.SphereGeometry(
+        radius * NODE_VISUAL_CONFIG.hitTargetRadiusMultiplier,
+        10,
+        10,
+      );
+      const hitMaterial = new THREE.MeshBasicMaterial({
         transparent: true,
         opacity: 0,
         depthWrite: false,
       });
-      resourcesRef.current.geometries.add(hitGeo);
-      resourcesRef.current.materials.add(hitMat);
-      group.add(new THREE.Mesh(hitGeo, hitMat));
+      resourcesRef.current.geometries.add(hitGeometry);
+      resourcesRef.current.materials.add(hitMaterial);
+      group.add(new THREE.Mesh(hitGeometry, hitMaterial));
 
       if (inActiveRecord || isSelected) {
-        const ringGeo = new THREE.RingGeometry(radius + 1.6, radius + 2.8, 24);
-        const ringMat = new THREE.MeshBasicMaterial({
+        const ringGeometry = new THREE.RingGeometry(
+          radius + NODE_VISUAL_CONFIG.selectionRingInnerOffset,
+          radius + NODE_VISUAL_CONFIG.selectionRingOuterOffset,
+          24,
+        );
+        const ringMaterial = new THREE.MeshBasicMaterial({
           color: isSelected ? "#ffffff" : "#f59e0b",
           side: THREE.DoubleSide,
           transparent: true,
-          opacity: 0.95,
+          opacity: NODE_VISUAL_CONFIG.selectionRingOpacity,
         });
-        resourcesRef.current.geometries.add(ringGeo);
-        resourcesRef.current.materials.add(ringMat);
-        group.add(new THREE.Mesh(ringGeo, ringMat));
+        resourcesRef.current.geometries.add(ringGeometry);
+        resourcesRef.current.materials.add(ringMaterial);
+        group.add(new THREE.Mesh(ringGeometry, ringMaterial));
       }
 
-      const isHighFreq = node.isColtrane || node.sessionCount >= 12;
+      const isHighFreq =
+        node.isColtrane ||
+        node.sessionCount >= NODE_VISUAL_CONFIG.highFrequencySessionThreshold;
       const showLabel =
         isSelected ||
         inActiveRecord ||
@@ -418,7 +467,7 @@ export default function MusicianNetworkGraph({
             : inActiveRecord
               ? 3.6
               : 3.2;
-        label.fontFace = "JetBrains Mono Variable, monospace";
+        label.fontFace = NODE_VISUAL_CONFIG.fontFace;
         label.fontWeight = isHighFreq || isSelected ? "700" : "600";
         label.backgroundColor = inActiveRecord
           ? "rgba(180, 83, 9, 0.88)"
@@ -456,13 +505,16 @@ export default function MusicianNetworkGraph({
 
   const isLinkHighlighted = useCallback(
     (link: MusicianLink): boolean => {
-      const s = getEndpointId(link.source);
-      const t = getEndpointId(link.target);
+      const sourceId = getEndpointId(link.source);
+      const targetId = getEndpointId(link.target);
       if (activeRecordMemberSet) {
-        return activeRecordMemberSet.has(s) && activeRecordMemberSet.has(t);
+        return (
+          activeRecordMemberSet.has(sourceId) &&
+          activeRecordMemberSet.has(targetId)
+        );
       }
       if (selectedNodeId) {
-        return s === selectedNodeId || t === selectedNodeId;
+        return sourceId === selectedNodeId || targetId === selectedNodeId;
       }
       return false;
     },
@@ -472,9 +524,17 @@ export default function MusicianNetworkGraph({
   const getLinkWidth = useCallback(
     (link: MusicianLink): number => {
       if (isLinkHighlighted(link)) {
-        return Math.min(4.2, 1.8 + link.weight * 0.5);
+        return Math.min(
+          LINK_VISUAL_CONFIG.highlightedMaxWidth,
+          LINK_VISUAL_CONFIG.highlightedBaseWidth +
+            link.weight * LINK_VISUAL_CONFIG.highlightedWeightScale,
+        );
       }
-      return Math.min(3.2, 0.6 + link.weight * 0.45);
+      return Math.min(
+        LINK_VISUAL_CONFIG.defaultMaxWidth,
+        LINK_VISUAL_CONFIG.defaultBaseWidth +
+          link.weight * LINK_VISUAL_CONFIG.defaultWeightScale,
+      );
     },
     [isLinkHighlighted],
   );
@@ -482,27 +542,33 @@ export default function MusicianNetworkGraph({
   const getLinkParticles = useCallback(
     (link: MusicianLink): number => {
       if (activeRecordMemberSet || selectedNodeId) {
-        return isLinkHighlighted(link) ? 3 : 0;
+        return isLinkHighlighted(link)
+          ? LINK_VISUAL_CONFIG.highlightedParticles
+          : 0;
       }
-      return Math.min(4, link.weight);
+      return Math.min(LINK_VISUAL_CONFIG.maxDefaultParticles, link.weight);
     },
     [activeRecordMemberSet, selectedNodeId, isLinkHighlighted],
   );
 
   const getLinkParticleSpeed = useCallback((link: MusicianLink): number => {
-    return 0.003 + Math.min(link.weight, 4) * 0.0012;
+    return (
+      LINK_VISUAL_CONFIG.baseParticleSpeed +
+      Math.min(link.weight, LINK_VISUAL_CONFIG.maxDefaultParticles) *
+        LINK_VISUAL_CONFIG.particleSpeedWeightScale
+    );
   }, []);
 
   const getLinkColor = useCallback(
     (link: MusicianLink): string => {
       if (activeRecordMemberSet || selectedNodeId) {
         return isLinkHighlighted(link)
-          ? "rgba(245, 158, 11, 0.85)"
-          : "rgba(148, 163, 184, 0.05)";
+          ? LINK_VISUAL_CONFIG.highlightedColor
+          : LINK_VISUAL_CONFIG.dimmedColor;
       }
       return link.weight > 1
-        ? "rgba(245, 158, 11, 0.48)"
-        : "rgba(148, 163, 184, 0.22)";
+        ? LINK_VISUAL_CONFIG.multiSessionColor
+        : LINK_VISUAL_CONFIG.singleSessionColor;
     },
     [activeRecordMemberSet, selectedNodeId, isLinkHighlighted],
   );
@@ -517,7 +583,7 @@ export default function MusicianNetworkGraph({
         width={dimensions.width}
         height={dimensions.height}
         graphData={graphData}
-        backgroundColor="#020617"
+        backgroundColor={NODE_VISUAL_CONFIG.backgroundColor}
         nodeThreeObject={buildNodeObject}
         nodeThreeObjectExtend={false}
         onNodeClick={handleNodeClick}
@@ -526,9 +592,9 @@ export default function MusicianNetworkGraph({
         linkWidth={getLinkWidth}
         linkColor={getLinkColor}
         linkDirectionalParticles={getLinkParticles}
-        linkDirectionalParticleWidth={1.8}
+        linkDirectionalParticleWidth={LINK_VISUAL_CONFIG.particleWidth}
         linkDirectionalParticleSpeed={getLinkParticleSpeed}
-        cooldownTicks={140}
+        cooldownTicks={GRAPH_LAYOUT_CONFIG.cooldownTicks}
       />
 
       {hoveredNode ? (
@@ -537,7 +603,9 @@ export default function MusicianNetworkGraph({
           <div className="text-slate-300">
             {hoveredNode.role} &middot; {hoveredNode.sessionCount}{" "}
             {hoveredNode.sessionCount === 1 ? "session" : "sessions"}
-            {hoveredNode.earliestYear ? ` · from ${hoveredNode.earliestYear}` : ""}
+            {hoveredNode.earliestYear
+              ? ` · from ${hoveredNode.earliestYear}`
+              : ""}
           </div>
         </div>
       ) : null}

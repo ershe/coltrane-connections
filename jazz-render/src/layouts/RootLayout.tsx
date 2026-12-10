@@ -37,8 +37,19 @@ export default function RootLayout() {
       <main className="grow">
         <Outlet />
       </main>
-      <footer className="mt-8 text-center sm:text-left text-xs sm:text-sm text-muted-foreground">
-        <p>&copy; 2027 Jazz Render. All rights reserved.</p>
+      <footer className="mt-8 border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted-foreground">
+        <p>&copy; {new Date().getFullYear()} Jazz Render. All rights reserved.</p>
+        <div className="flex items-center gap-4 sm:gap-6">
+          <Link to="/" className="hover:text-foreground transition-colors">
+            Network
+          </Link>
+          <Link to="/archive" className="hover:text-foreground transition-colors">
+            Archive
+          </Link>
+          <Link to="/about" className="hover:text-foreground transition-colors">
+            About
+          </Link>
+        </div>
       </footer>
     </div>
   );

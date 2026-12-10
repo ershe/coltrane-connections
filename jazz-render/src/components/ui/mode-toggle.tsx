@@ -1,5 +1,5 @@
 import { Moon, Sun } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button"; // Import buttonVariants instead of Button
+import { buttonVariants } from "@/components/ui/button-variants";
 import {
   DropdownMenu,
   DropdownMenuContent,

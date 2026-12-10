@@ -1,20 +1,39 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
-import { Disc3, PanelLeftClose, PanelLeftOpen, Search, Users, X } from "lucide-react";
-import { useMusicianNetworkData } from "@/projects/fresh-reset/hooks/useMusicianNetworkData";
-import MusicianNetworkGraph, {
-  ROLE_COLORS,
-} from "@/projects/fresh-reset/components/MusicianNetworkGraph";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Disc3,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Search,
+  Users,
+  X,
+} from "lucide-react";
+import { ROLE_COLORS } from "@/projects/fresh-reset/constants/networkGraph";
+import {
+  parseRawNetworkData,
+  useMusicianNetworkData,
+} from "@/projects/fresh-reset/hooks/useMusicianNetworkData";
+import MusicianNetworkGraph from "@/projects/fresh-reset/components/MusicianNetworkGraph";
 import type {
   MusicianNode,
   MusicianRole,
   RawNetworkData,
   RecordClump,
 } from "@/projects/fresh-reset/types/network";
+import {
+  EXPLORER_ITEMS_PER_PAGE,
+  type ExplorerTab,
+  filterAndSortMusicians,
+  filterRecordClumps,
+  paginateItems,
+} from "@/projects/fresh-reset/utils/musicianExplorer";
 
-type ExplorerTab = "musicians" | "records";
+const NETWORK_DATA_URL = "/data/network.json";
+const ROLES = Object.keys(ROLE_COLORS) as readonly MusicianRole[];
 
-export default function FreshProject() {
+export default function ColtraneNebula() {
   const [rawData, setRawData] = useState<RawNetworkData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -26,6 +45,8 @@ export default function FreshProject() {
   const [activeTab, setActiveTab] = useState<ExplorerTab>("musicians");
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<MusicianRole | "All">("All");
+  const [musiciansPage, setMusiciansPage] = useState(1);
+  const [recordsPage, setRecordsPage] = useState(1);
 
   useEffect(() => {
     let cancelled = false;
@@ -33,13 +54,15 @@ export default function FreshProject() {
     async function loadNetwork() {
       try {
         setIsLoading(true);
-        const response = await fetch("/data/network.json");
+        setError(null);
+        const response = await fetch(NETWORK_DATA_URL);
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }
-        const json: RawNetworkData = await response.json();
+        const payload: unknown = await response.json();
+        const validated = parseRawNetworkData(payload);
         if (!cancelled) {
-          setRawData(json);
+          setRawData(validated);
         }
       } catch (err) {
         if (!cancelled) {
@@ -61,55 +84,65 @@ export default function FreshProject() {
   }, []);
 
   const graphData = useMusicianNetworkData(rawData);
-  const roles = Object.keys(ROLE_COLORS) as MusicianRole[];
 
-  const nodeById = useMemo(() => {
-    const map = new Map<string, MusicianNode>();
-    for (const n of graphData.nodes) {
-      map.set(n.id, n);
-    }
-    return map;
-  }, [graphData.nodes]);
+  const nodeById = useMemo(
+    () => new Map(graphData.nodes.map((node) => [node.id, node])),
+    [graphData.nodes],
+  );
 
-  const recordByTitle = useMemo(() => {
-    const map = new Map<string, RecordClump>();
-    for (const r of graphData.records) {
-      map.set(r.title, r);
-    }
-    return map;
-  }, [graphData.records]);
+  const recordByTitle = useMemo(
+    () => new Map(graphData.records.map((record) => [record.title, record])),
+    [graphData.records],
+  );
 
-  const filteredMusicians = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return [...graphData.nodes]
-      .filter((n) => {
-        if (roleFilter !== "All" && n.role !== roleFilter) return false;
-        if (!q) return true;
-        return (
-          n.name.toLowerCase().includes(q) ||
-          n.instruments.some((i) => i.toLowerCase().includes(q)) ||
-          n.albums.some((a) => a.toLowerCase().includes(q))
-        );
-      })
-      .sort((a, b) => {
-        if (a.isColtrane !== b.isColtrane) return a.isColtrane ? -1 : 1;
-        if (b.sessionCount !== a.sessionCount) {
-          return b.sessionCount - a.sessionCount;
-        }
-        return a.name.localeCompare(b.name);
-      });
-  }, [graphData.nodes, searchQuery, roleFilter]);
+  const filteredMusicians = useMemo(
+    () => filterAndSortMusicians(graphData.nodes, searchQuery, roleFilter),
+    [graphData.nodes, searchQuery, roleFilter],
+  );
 
-  const filteredRecords = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return graphData.records.filter((r) => {
-      if (!q) return true;
-      return (
-        r.title.toLowerCase().includes(q) ||
-        (r.releaseYear ? String(r.releaseYear).includes(q) : false)
+  const filteredRecords = useMemo(
+    () => filterRecordClumps(graphData.records, searchQuery),
+    [graphData.records, searchQuery],
+  );
+
+  const musiciansWindow = useMemo(
+    () =>
+      paginateItems(filteredMusicians, musiciansPage, EXPLORER_ITEMS_PER_PAGE),
+    [filteredMusicians, musiciansPage],
+  );
+
+  const recordsWindow = useMemo(
+    () => paginateItems(filteredRecords, recordsPage, EXPLORER_ITEMS_PER_PAGE),
+    [filteredRecords, recordsPage],
+  );
+
+  const activeTotalItems =
+    activeTab === "musicians"
+      ? filteredMusicians.length
+      : filteredRecords.length;
+  const activeWindow =
+    activeTab === "musicians" ? musiciansWindow : recordsWindow;
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setMusiciansPage(1);
+    setRecordsPage(1);
+  };
+
+  const handleRoleFilterChange = (role: MusicianRole | "All") => {
+    setRoleFilter(role);
+    setMusiciansPage(1);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    if (activeTab === "musicians") {
+      setMusiciansPage(
+        Math.max(1, Math.min(nextPage, musiciansWindow.totalPages)),
       );
-    });
-  }, [graphData.records, searchQuery]);
+    } else {
+      setRecordsPage(Math.max(1, Math.min(nextPage, recordsWindow.totalPages)));
+    }
+  };
 
   const handleSelectMusician = (node: MusicianNode | null) => {
     setSelectedNode(node);
@@ -126,10 +159,10 @@ export default function FreshProject() {
   };
 
   const handleSelectAlbumByTitle = (title: string) => {
-    const rec = recordByTitle.get(title);
-    if (rec) {
+    const record = recordByTitle.get(title);
+    if (record) {
       setActiveTab("records");
-      handleSelectRecord(rec);
+      handleSelectRecord(record);
     }
   };
 
@@ -188,7 +221,7 @@ export default function FreshProject() {
         <div className="pointer-events-auto hidden md:flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-800/80 bg-slate-900/80 px-3 py-1.5 backdrop-blur-md shadow-lg text-xs">
           <button
             type="button"
-            onClick={() => setRoleFilter("All")}
+            onClick={() => handleRoleFilterChange("All")}
             className={`rounded-full px-2.5 py-0.5 transition-colors ${
               roleFilter === "All"
                 ? "bg-slate-700 text-white font-medium"
@@ -197,12 +230,12 @@ export default function FreshProject() {
           >
             All
           </button>
-          {roles.map((role) => (
+          {ROLES.map((role) => (
             <button
               key={role}
               type="button"
               onClick={() =>
-                setRoleFilter((prev) => (prev === role ? "All" : role))
+                handleRoleFilterChange(roleFilter === role ? "All" : role)
               }
               className={`flex items-center gap-1.5 rounded-full px-2.5 py-0.5 transition-colors ${
                 roleFilter === role
@@ -275,7 +308,7 @@ export default function FreshProject() {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder={
                   activeTab === "musicians"
                     ? "Search musicians, instruments..."
@@ -286,7 +319,7 @@ export default function FreshProject() {
               {searchQuery && (
                 <button
                   type="button"
-                  onClick={() => setSearchQuery("")}
+                  onClick={() => handleSearchChange("")}
                   className="absolute right-2 text-slate-400 hover:text-slate-200"
                   title="Clear search"
                 >
@@ -301,10 +334,10 @@ export default function FreshProject() {
             {activeTab === "musicians" ? (
               filteredMusicians.length === 0 ? (
                 <div className="p-4 text-center text-xs text-slate-500">
-                  No musicians match "{searchQuery}".
+                  No musicians match &ldquo;{searchQuery}&rdquo;.
                 </div>
               ) : (
-                filteredMusicians.map((node) => {
+                musiciansWindow.items.map((node) => {
                   const isSelected = selectedNode?.id === node.id;
                   return (
                     <button
@@ -327,7 +360,8 @@ export default function FreshProject() {
                             {node.name}
                           </div>
                           <div className="text-[11px] text-slate-400 truncate">
-                            {node.instruments.slice(0, 2).join(", ") || node.role}
+                            {node.instruments.slice(0, 2).join(", ") ||
+                              node.role}
                           </div>
                         </div>
                       </div>
@@ -340,10 +374,10 @@ export default function FreshProject() {
               )
             ) : filteredRecords.length === 0 ? (
               <div className="p-4 text-center text-xs text-slate-500">
-                No records match "{searchQuery}".
+                No records match &ldquo;{searchQuery}&rdquo;.
               </div>
             ) : (
-              filteredRecords.map((rec) => {
+              recordsWindow.items.map((rec) => {
                 const isSelected = activeRecord?.id === rec.id;
                 return (
                   <button
@@ -372,6 +406,43 @@ export default function FreshProject() {
               })
             )}
           </div>
+
+          {/* Pagination Footer */}
+          {activeTotalItems > 0 && (
+            <div className="flex items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/95 px-2.5 py-2 text-[11px] text-slate-400">
+              <span className="tabular-nums">
+                {activeWindow.startItem}&ndash;{activeWindow.endItem} of{" "}
+                {activeTotalItems}
+              </span>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  disabled={activeWindow.currentPage <= 1}
+                  onClick={() =>
+                    handlePageChange(activeWindow.currentPage - 1)
+                  }
+                  className="rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35 disabled:pointer-events-none"
+                  title="Previous page"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <span className="px-1.5 tabular-nums text-slate-300">
+                  {activeWindow.currentPage} / {activeWindow.totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={activeWindow.currentPage >= activeWindow.totalPages}
+                  onClick={() =>
+                    handlePageChange(activeWindow.currentPage + 1)
+                  }
+                  className="rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35 disabled:pointer-events-none"
+                  title="Next page"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
         </aside>
       )}
 
@@ -467,7 +538,8 @@ export default function FreshProject() {
               {selectedNode.albums.length > 0 && (
                 <div className="flex flex-col gap-1.5 pt-2 border-t border-slate-800">
                   <span className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
-                    Records ({selectedNode.albums.length}) — click to show clump
+                    Records ({selectedNode.albums.length}) &mdash; click to show
+                    clump
                   </span>
                   <ul className="space-y-1 max-h-64 overflow-y-auto pr-1">
                     {selectedNode.albums.map((album) => {

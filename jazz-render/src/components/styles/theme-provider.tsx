@@ -1,33 +1,46 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
-type Theme = "dark" | "light" | "system";
+const VALID_THEMES = ["dark", "light", "system"] as const;
+export type Theme = (typeof VALID_THEMES)[number];
 
-type ThemeProviderProps = {
-  children: React.ReactNode;
-  defaultTheme?: Theme;
-  storageKey?: string;
-};
+interface ThemeProviderProps {
+  readonly children: React.ReactNode;
+  readonly defaultTheme?: Theme;
+  readonly storageKey?: string;
+}
 
-type ThemeProviderState = {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-};
+interface ThemeProviderState {
+  readonly theme: Theme;
+  readonly setTheme: (theme: Theme) => void;
+}
 
-const initialState: ThemeProviderState = {
-  theme: "system",
-  setTheme: () => null,
-};
+const ThemeProviderContext = createContext<ThemeProviderState | undefined>(
+  undefined,
+);
 
-const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
+function isValidTheme(value: string | null): value is Theme {
+  return value !== null && (VALID_THEMES as readonly string[]).includes(value);
+}
+
+function readStoredTheme(storageKey: string, fallbackTheme: Theme): Theme {
+  const storedValue = localStorage.getItem(storageKey);
+  return isValidTheme(storedValue) ? storedValue : fallbackTheme;
+}
 
 export function ThemeProvider({
   children,
   defaultTheme = "system",
   storageKey = "vite-ui-theme",
-  ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+  const [theme, setThemeState] = useState<Theme>(() =>
+    readStoredTheme(storageKey, defaultTheme),
   );
 
   useEffect(() => {
@@ -39,7 +52,6 @@ export function ThemeProvider({
         .matches
         ? "dark"
         : "light";
-
       root.classList.add(systemTheme);
       return;
     }
@@ -47,25 +59,31 @@ export function ThemeProvider({
     root.classList.add(theme);
   }, [theme]);
 
-  const value = {
-    theme,
-    setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme);
-      setTheme(theme);
+  const setTheme = useCallback(
+    (nextTheme: Theme) => {
+      localStorage.setItem(storageKey, nextTheme);
+      setThemeState(nextTheme);
     },
-  };
+    [storageKey],
+  );
+
+  const value = useMemo<ThemeProviderState>(
+    () => ({ theme, setTheme }),
+    [theme, setTheme],
+  );
 
   return (
-    <ThemeProviderContext.Provider {...props} value={value}>
+    <ThemeProviderContext.Provider value={value}>
       {children}
     </ThemeProviderContext.Provider>
   );
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const useTheme = () => {
+export function useTheme(): ThemeProviderState {
   const context = useContext(ThemeProviderContext);
-  if (context === undefined)
+  if (context === undefined) {
     throw new Error("useTheme must be used within a ThemeProvider");
+  }
   return context;
-};
+}

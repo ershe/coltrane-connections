@@ -6,6 +6,8 @@ node_modules/
 **/dist/
 dist/
 dist-ssr/
+*.tsbuildinfo
+.vercel
 
 # Environment files & secrets
 **/.env
@@ -14,8 +16,16 @@ dist-ssr/
 
 # Local SQLite databases (prevent committing binary database files)
 *.db
+*.db.bak
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
 
 # Logs
 logs/

@@ -1,56 +1,39 @@
 import type { TimelineYear } from "@/types";
 
-export const FALLBACK_TIMELINE_DATA: TimelineYear[] = [
-  {
-    year: 1957,
-    musicians: [
-      {
-        id: 1,
-        name: "John Coltrane",
-        albums: [
-          {
-            id: 101,
-            title: "Blue Train",
-            instrument: "Tenor Saxophone",
-          },
-        ],
-      },
-      {
-        id: 2,
-        name: "Lee Morgan",
-        albums: [{ id: 101, title: "Blue Train", instrument: "Trumpet" }],
-      },
-    ],
-  },
-  {
-    year: 1959,
-    musicians: [
-      {
-        id: 1,
-        name: "John Coltrane",
-        albums: [
-          {
-            id: 102,
-            title: "Giant Steps",
-            instrument: "Tenor Saxophone",
-          },
-          {
-            id: 103,
-            title: "Kind of Blue (Miles Davis)",
-            instrument: "Tenor Saxophone",
-          },
-        ],
-      },
-    ],
-  },
-];
+const TIMELINE_ENDPOINT = "/api/timeline";
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function isTimelineYear(value: unknown): value is TimelineYear {
+  if (!isRecord(value)) return false;
+  if (typeof value.year !== "number" || !Array.isArray(value.musicians)) {
+    return false;
+  }
+  return value.musicians.every(
+    (musician) =>
+      isRecord(musician) &&
+      typeof musician.id === "number" &&
+      typeof musician.name === "string" &&
+      Array.isArray(musician.albums),
+  );
+}
+
+/**
+ * Fetches and validates the chronological Coltrane discography timeline.
+ */
 export async function fetchArchivedTimelineData(): Promise<TimelineYear[]> {
-  const response = await fetch("/api/timeline");
+  const response = await fetch(TIMELINE_ENDPOINT);
 
   if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`Timeline request failed with status ${response.status}`);
   }
 
-  return response.json();
+  const payload: unknown = await response.json();
+  if (!Array.isArray(payload) || !payload.every(isTimelineYear)) {
+    throw new Error("Invalid timeline payload received from server");
+  }
+
+  return payload;
 }

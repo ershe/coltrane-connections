@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 import TimelineView from "@/pages/TimelineView";
 import type { TimelineYear } from "@/types";
-import {
-  FALLBACK_TIMELINE_DATA,
-  fetchArchivedTimelineData,
-} from "@/projects/coltrane-archive/data/timelineService";
+import { fetchArchivedTimelineData } from "@/projects/coltrane-archive/data/timelineService";
 
 export default function TimelineController() {
   const [timelineData, setTimelineData] = useState<TimelineYear[]>([]);
@@ -12,33 +9,42 @@ export default function TimelineController() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    async function fetchTimelineData() {
+    let cancelled = false;
+
+    async function loadTimelineData() {
       try {
         setIsLoading(true);
+        setError(null);
         const data = await fetchArchivedTimelineData();
-        setTimelineData(data);
+        if (!cancelled) {
+          setTimelineData(data);
+        }
       } catch (err) {
-        console.error("Failed to load timeline data:", err);
-        setError(
-          "Could not load the discography timeline. Please try again later.",
-        );
-
-        // --- FALLBACK MOCK DATA FOR UI TESTING ---
-        // If your backend isn't running, it will gracefully fall back to this mock data
-        setTimelineData(FALLBACK_TIMELINE_DATA);
+        if (!cancelled) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Could not load the discography timeline.",
+          );
+        }
       } finally {
-        setIsLoading(false);
+        if (!cancelled) {
+          setIsLoading(false);
+        }
       }
     }
 
-    fetchTimelineData();
+    loadTimelineData();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
         <div className="animate-pulse flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
           <p className="text-muted-foreground font-medium">
             Syncing sessions from database...
           </p>
@@ -47,17 +53,18 @@ export default function TimelineController() {
     );
   }
 
-  if (error && timelineData.length === 0) {
+  if (error) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-background text-destructive">
-        <p>{error}</p>
+      <div className="flex items-center justify-center min-h-screen bg-background p-6">
+        <div className="max-w-md rounded-xl border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
+          Failed to load discography timeline: {error}
+        </div>
       </div>
     );
   }
 
   return (
     <main className="min-h-screen bg-background text-foreground p-2 sm:p-4 md:p-8 lg:p-12">
-      {/* Page Header */}
       <header className="max-w-4xl mx-auto mb-6 sm:mb-10 border-b pb-4 sm:pb-6">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-2">
           Coltrane Discography
@@ -67,7 +74,6 @@ export default function TimelineController() {
         </p>
       </header>
 
-      {/* The Timeline Component we built earlier */}
       <TimelineView timelineData={timelineData} />
     </main>
   );

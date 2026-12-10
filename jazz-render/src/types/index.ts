@@ -1,30 +1,30 @@
 export interface Album {
-  id: number;
-  title: string;
-  release_year: number;
-  label: string;
-  is_leader: number;
+  readonly id: number;
+  readonly title: string;
+  readonly release_year: number;
+  readonly label: string;
+  readonly is_leader: number;
 }
 
 export interface Track {
-  id: number;
-  title: string;
-  track_number: number;
+  readonly id: number;
+  readonly title: string;
+  readonly track_number: number;
 }
 
 export interface TimelineAlbum {
-  id: number;
-  title: string;
-  instrument: string;
+  readonly id: number;
+  readonly title: string;
+  readonly instrument: string;
 }
 
 export interface TimelineMusician {
-  id: number;
-  name: string;
-  albums: TimelineAlbum[];
+  readonly id: number;
+  readonly name: string;
+  readonly albums: readonly TimelineAlbum[];
 }
 
 export interface TimelineYear {
-  year: number;
-  musicians: TimelineMusician[];
+  readonly year: number;
+  readonly musicians: readonly TimelineMusician[];
 }
