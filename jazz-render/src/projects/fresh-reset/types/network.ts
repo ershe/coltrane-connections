@@ -1,10 +1,16 @@
 export type MusicianRole =
   | "Saxophone"
   | "Trumpet"
+  | "Trombone"
+  | "Flute"
+  | "Clarinet"
   | "Piano"
+  | "Guitar"
   | "Bass"
   | "Drums"
-  | "Trombone"
+  | "Vibraphone"
+  | "Strings"
+  | "Vocals"
   | "Other";
 
 export interface RawNetworkMusician {
@@ -41,6 +47,8 @@ export interface MusicianNode {
   albums: string[];
   earliestYear: number | null;
   medianYear: number | null;
+  earliestSessionYear: number | null;
+  sessionYears: number[];
   isColtrane: boolean;
   x?: number;
   y?: number;

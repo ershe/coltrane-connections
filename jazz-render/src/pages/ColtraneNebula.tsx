@@ -7,10 +7,14 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Search,
+  SlidersHorizontal,
   Users,
   X,
 } from "lucide-react";
-import { ROLE_COLORS } from "@/projects/fresh-reset/constants/networkGraph";
+import {
+  NODE_VISUAL_CONFIG,
+  ROLE_COLORS,
+} from "@/projects/fresh-reset/constants/networkGraph";
 import {
   parseRawNetworkData,
   useMusicianNetworkData,
@@ -31,7 +35,15 @@ import {
 } from "@/projects/fresh-reset/utils/musicianExplorer";
 
 const NETWORK_DATA_URL = "/data/network.json";
-const ROLES = Object.keys(ROLE_COLORS) as readonly MusicianRole[];
+const ROLES = (Object.keys(ROLE_COLORS) as readonly MusicianRole[]).filter(
+  (role) => role !== "Other",
+);
+
+function getMusicianDotColor(node: MusicianNode): string {
+  return node.isColtrane
+    ? NODE_VISUAL_CONFIG.coltraneColor
+    : ROLE_COLORS[node.role];
+}
 
 export default function ColtraneNebula() {
   const [rawData, setRawData] = useState<RawNetworkData | null>(null);
@@ -41,7 +53,10 @@ export default function ColtraneNebula() {
   const [selectedNode, setSelectedNode] = useState<MusicianNode | null>(null);
   const [activeRecord, setActiveRecord] = useState<RecordClump | null>(null);
 
-  const [explorerOpen, setExplorerOpen] = useState(true);
+  const [explorerOpen, setExplorerOpen] = useState(() =>
+    typeof window === "undefined" ? true : window.innerWidth >= 768,
+  );
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<ExplorerTab>("musicians");
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<MusicianRole | "All">("All");
@@ -148,6 +163,9 @@ export default function ColtraneNebula() {
     setSelectedNode(node);
     if (node) {
       setActiveRecord(null);
+      if (typeof window !== "undefined" && window.innerWidth < 768) {
+        setExplorerOpen(false);
+      }
     }
   };
 
@@ -155,6 +173,9 @@ export default function ColtraneNebula() {
     setActiveRecord(record);
     if (record) {
       setSelectedNode(null);
+      if (typeof window !== "undefined" && window.innerWidth < 768) {
+        setExplorerOpen(false);
+      }
     }
   };
 
@@ -185,44 +206,96 @@ export default function ColtraneNebula() {
             graphData={graphData}
             selectedNodeId={selectedNode?.id ?? null}
             activeRecord={activeRecord}
+            roleFilter={roleFilter}
             onSelectNode={handleSelectMusician}
           />
         )}
       </div>
 
-      {/* Floating Top Header & Role Legend */}
-      <header className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-3">
-        <div className="pointer-events-auto flex items-center gap-3 rounded-xl border border-slate-800/80 bg-slate-900/80 px-3.5 py-2 backdrop-blur-md shadow-lg">
-          <button
-            type="button"
-            onClick={() => setExplorerOpen((prev) => !prev)}
-            className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
-            title={explorerOpen ? "Hide Explorer" : "Show Explorer"}
-          >
-            {explorerOpen ? (
-              <PanelLeftClose className="h-4 w-4" />
-            ) : (
-              <PanelLeftOpen className="h-4 w-4" />
-            )}
-          </button>
-          <div>
-            <h1 className="text-sm sm:text-base font-bold tracking-tight text-white leading-none">
-              Coltrane Collaborator Network
-            </h1>
-            <p className="text-[11px] text-slate-400 mt-0.5">
-              {graphData.nodes.length} musicians &middot;{" "}
-              {graphData.links.length} connections &middot;{" "}
-              {graphData.records.length} records
-            </p>
+      {/* Floating Top Header & Unified Mobile Bar */}
+      <header className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-3">
+        <div className="pointer-events-auto flex items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-slate-900/85 px-3 py-2 backdrop-blur-md shadow-lg md:shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                setExplorerOpen((prev) => {
+                  const next = !prev;
+                  if (
+                    next &&
+                    typeof window !== "undefined" &&
+                    window.innerWidth < 768
+                  ) {
+                    setSelectedNode(null);
+                    setActiveRecord(null);
+                  }
+                  return next;
+                });
+              }}
+              className="rounded-lg p-2 md:p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors shrink-0"
+              aria-label={explorerOpen ? "Hide Explorer" : "Show Explorer"}
+              title={explorerOpen ? "Hide Explorer" : "Show Explorer"}
+            >
+              {explorerOpen ? (
+                <PanelLeftClose className="h-4 w-4" />
+              ) : (
+                <PanelLeftOpen className="h-4 w-4" />
+              )}
+            </button>
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-base lg:text-lg font-bold tracking-tight text-white leading-none truncate">
+                Coltrane Collaborator Network
+              </h1>
+              <p className="text-[11px] sm:text-xs text-slate-400 mt-1 truncate">
+                {graphData.nodes.length} musicians &middot;{" "}
+                {graphData.links.length} connections &middot;{" "}
+                {graphData.records.length} records
+              </p>
+            </div>
+          </div>
+
+          {/* Mobile Unified Actions: Filter Toggle + Compact Nav */}
+          <div className="flex items-center gap-1.5 md:hidden shrink-0">
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((prev) => !prev)}
+              className={`relative flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                filtersOpen || roleFilter !== "All"
+                  ? "bg-slate-800 text-amber-400"
+                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+              }`}
+              aria-label="Toggle instrument filters"
+              aria-expanded={filtersOpen}
+              title="Instrument filters"
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              {roleFilter !== "All" && (
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: ROLE_COLORS[roleFilter] }}
+                />
+              )}
+            </button>
+            <Link
+              to="/archive"
+              className="rounded-lg px-2 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-amber-400 transition-colors"
+            >
+              Timeline
+            </Link>
           </div>
         </div>
 
-        {/* Role Filter Pills */}
-        <div className="pointer-events-auto hidden md:flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-800/80 bg-slate-900/80 px-3 py-1.5 backdrop-blur-md shadow-lg text-xs">
+        {/* Role Filter Pills (always visible on md+, collapsible on mobile) */}
+        <div
+          aria-label="Instrument filters"
+          className={`pointer-events-auto w-full md:w-auto md:flex-1 md:min-w-0 ${
+            filtersOpen ? "flex" : "hidden md:flex"
+          } flex-nowrap items-center gap-1.5 overflow-x-auto rounded-xl border border-slate-800/80 bg-slate-900/85 px-3 py-1.5 backdrop-blur-md shadow-lg text-sm`}
+        >
           <button
             type="button"
             onClick={() => handleRoleFilterChange("All")}
-            className={`rounded-full px-2.5 py-0.5 transition-colors ${
+            className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 transition-colors ${
               roleFilter === "All"
                 ? "bg-slate-700 text-white font-medium"
                 : "text-slate-400 hover:text-slate-200"
@@ -237,14 +310,14 @@ export default function ColtraneNebula() {
               onClick={() =>
                 handleRoleFilterChange(roleFilter === role ? "All" : role)
               }
-              className={`flex items-center gap-1.5 rounded-full px-2.5 py-0.5 transition-colors ${
+              className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${
                 roleFilter === role
                   ? "bg-slate-700 text-white font-medium"
                   : "text-slate-300 hover:bg-slate-800/80"
               }`}
             >
               <span
-                className="h-2 w-2 rounded-full"
+                className="h-2.5 w-2.5 shrink-0 rounded-full"
                 style={{ backgroundColor: ROLE_COLORS[role] }}
               />
               <span>{role}</span>
@@ -252,8 +325,8 @@ export default function ColtraneNebula() {
           ))}
         </div>
 
-        {/* Compact Navigation */}
-        <nav className="pointer-events-auto flex items-center gap-3 rounded-xl border border-slate-800/80 bg-slate-900/80 px-3.5 py-2 text-xs font-medium backdrop-blur-md shadow-lg">
+        {/* Desktop Compact Navigation */}
+        <nav className="pointer-events-auto hidden md:flex shrink-0 items-center gap-3 rounded-xl border border-slate-800/80 bg-slate-900/85 px-4 py-2.5 text-sm font-medium backdrop-blur-md shadow-lg">
           <Link
             to="/archive"
             className="text-slate-300 hover:text-amber-400 transition-colors"
@@ -272,9 +345,13 @@ export default function ColtraneNebula() {
 
       {/* Floating Left Explorer Drawer: Search + Musicians / Record Clumps */}
       {explorerOpen && !isLoading && !error && (
-        <aside className="absolute top-20 bottom-4 left-3 z-20 w-72 sm:w-80 flex flex-col rounded-xl border border-slate-800/80 bg-slate-900/85 backdrop-blur-md shadow-2xl overflow-hidden">
+        <aside
+          className={`absolute ${
+            filtersOpen ? "top-32" : "top-18"
+          } md:top-20 bottom-4 left-3 right-16 sm:right-auto sm:w-84 z-20 flex flex-col rounded-xl border border-slate-800/80 bg-slate-900/90 backdrop-blur-md shadow-2xl overflow-hidden`}
+        >
           {/* Tabs */}
-          <div className="grid grid-cols-2 border-b border-slate-800 text-xs font-medium">
+          <div className="grid grid-cols-2 border-b border-slate-800 text-sm font-medium">
             <button
               type="button"
               onClick={() => setActiveTab("musicians")}
@@ -284,7 +361,7 @@ export default function ColtraneNebula() {
                   : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <Users className="h-3.5 w-3.5" />
+              <Users className="h-4 w-4" />
               <span>Musicians ({filteredMusicians.length})</span>
             </button>
             <button
@@ -296,7 +373,7 @@ export default function ColtraneNebula() {
                   : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <Disc3 className="h-3.5 w-3.5" />
+              <Disc3 className="h-4 w-4" />
               <span>Record Clumps ({filteredRecords.length})</span>
             </button>
           </div>
@@ -304,7 +381,7 @@ export default function ColtraneNebula() {
           {/* Search Input */}
           <div className="p-2.5 border-b border-slate-800/80">
             <div className="relative flex items-center">
-              <Search className="absolute left-2.5 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
+              <Search className="absolute left-2.5 h-4 w-4 text-slate-400 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -314,16 +391,16 @@ export default function ColtraneNebula() {
                     ? "Search musicians, instruments..."
                     : "Search records or year..."
                 }
-                className="w-full rounded-lg border border-slate-700/80 bg-slate-950/70 pl-8 pr-7 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/70"
+                className="w-full rounded-lg border border-slate-700/80 bg-slate-950/70 pl-9 pr-8 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/70"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => handleSearchChange("")}
-                  className="absolute right-2 text-slate-400 hover:text-slate-200"
+                  className="absolute right-2.5 text-slate-400 hover:text-slate-200"
                   title="Clear search"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="h-4 w-4" />
                 </button>
               )}
             </div>
@@ -333,7 +410,7 @@ export default function ColtraneNebula() {
           <div className="flex-1 overflow-y-auto divide-y divide-slate-800/60">
             {activeTab === "musicians" ? (
               filteredMusicians.length === 0 ? (
-                <div className="p-4 text-center text-xs text-slate-500">
+                <div className="p-4 text-center text-sm text-slate-500">
                   No musicians match &ldquo;{searchQuery}&rdquo;.
                 </div>
               ) : (
@@ -344,28 +421,28 @@ export default function ColtraneNebula() {
                       key={node.id}
                       type="button"
                       onClick={() => handleSelectMusician(node)}
-                      className={`w-full text-left px-3 py-2 flex items-center justify-between gap-2 transition-colors ${
+                      className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors ${
                         isSelected
                           ? "bg-amber-500/15 text-white"
                           : "hover:bg-slate-800/60 text-slate-200"
                       }`}
                     >
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <span
-                          className="h-2.5 w-2.5 rounded-full shrink-0"
-                          style={{ backgroundColor: ROLE_COLORS[node.role] }}
+                          className="h-3 w-3 rounded-full shrink-0"
+                          style={{ backgroundColor: getMusicianDotColor(node) }}
                         />
                         <div className="min-w-0">
-                          <div className="text-xs font-medium truncate">
+                          <div className="text-sm font-medium truncate">
                             {node.name}
                           </div>
-                          <div className="text-[11px] text-slate-400 truncate">
+                          <div className="text-xs text-slate-400 truncate">
                             {node.instruments.slice(0, 2).join(", ") ||
                               node.role}
                           </div>
                         </div>
                       </div>
-                      <span className="text-[11px] text-slate-400 tabular-nums shrink-0">
+                      <span className="text-xs text-slate-400 tabular-nums shrink-0">
                         {node.sessionCount}
                       </span>
                     </button>
@@ -373,7 +450,7 @@ export default function ColtraneNebula() {
                 })
               )
             ) : filteredRecords.length === 0 ? (
-              <div className="p-4 text-center text-xs text-slate-500">
+              <div className="p-4 text-center text-sm text-slate-500">
                 No records match &ldquo;{searchQuery}&rdquo;.
               </div>
             ) : (
@@ -386,17 +463,17 @@ export default function ColtraneNebula() {
                     onClick={() =>
                       handleSelectRecord(isSelected ? null : rec)
                     }
-                    className={`w-full text-left px-3 py-2 flex items-center justify-between gap-2 transition-colors ${
+                    className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors ${
                       isSelected
                         ? "bg-amber-500/15 text-white"
                         : "hover:bg-slate-800/60 text-slate-200"
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-medium truncate">
+                      <div className="text-sm font-medium truncate">
                         {rec.title}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {rec.releaseYear ?? "Unknown year"} &middot;{" "}
                         {rec.musicianIds.length} musicians
                       </div>
@@ -409,7 +486,7 @@ export default function ColtraneNebula() {
 
           {/* Pagination Footer */}
           {activeTotalItems > 0 && (
-            <div className="flex items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/95 px-2.5 py-2 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/95 px-3 py-2 text-xs text-slate-400">
               <span className="tabular-nums">
                 {activeWindow.startItem}&ndash;{activeWindow.endItem} of{" "}
                 {activeTotalItems}
@@ -448,9 +525,13 @@ export default function ColtraneNebula() {
 
       {/* Floating Right Inspector: Selected Musician or Active Record Clump */}
       {(selectedNode || activeRecord) && (
-        <aside className="absolute top-20 right-3 z-20 w-72 sm:w-80 max-h-[calc(100vh-6rem)] flex flex-col rounded-xl border border-slate-800/80 bg-slate-900/85 p-4 backdrop-blur-md shadow-2xl overflow-y-auto">
+        <aside
+          className={`absolute ${
+            filtersOpen ? "top-32" : "top-18"
+          } md:top-20 left-3 right-16 sm:left-auto sm:right-3 sm:w-84 z-20 max-h-[calc(100vh-6.5rem)] md:max-h-[calc(100vh-6rem)] flex flex-col rounded-xl border border-slate-800/80 bg-slate-900/90 p-4 backdrop-blur-md shadow-2xl overflow-y-auto`}
+        >
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-400">
               {activeRecord ? "Record Clump" : "Musician Details"}
             </span>
             <button
@@ -462,23 +543,23 @@ export default function ColtraneNebula() {
               className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
               title="Clear selection"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
 
           {activeRecord ? (
-            <div className="mt-3 flex flex-col gap-3 text-sm">
+            <div className="mt-3 flex flex-col gap-3 text-base">
               <div>
-                <h2 className="text-base font-bold text-white leading-snug">
+                <h2 className="text-lg font-bold text-white leading-snug">
                   {activeRecord.title}
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-sm text-slate-400 mt-0.5">
                   {activeRecord.releaseYear ?? "Unknown year"} &middot;{" "}
                   {activeRecord.musicianIds.length} musicians on this record
                 </p>
               </div>
               <div className="flex flex-col gap-1 pt-2 border-t border-slate-800">
-                <span className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
+                <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">
                   Lineup (click to focus)
                 </span>
                 <ul className="space-y-1 max-h-72 overflow-y-auto pr-1">
@@ -491,20 +572,20 @@ export default function ColtraneNebula() {
                         <button
                           type="button"
                           onClick={() => handleSelectMusician(member)}
-                          className="w-full text-left flex items-center justify-between gap-2 rounded-md px-2 py-1 text-xs hover:bg-slate-800/80 transition-colors"
+                          className="w-full text-left flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-slate-800/80 transition-colors"
                         >
                           <span className="flex items-center gap-2 min-w-0">
                             <span
-                              className="h-2 w-2 rounded-full shrink-0"
+                              className="h-2.5 w-2.5 rounded-full shrink-0"
                               style={{
-                                backgroundColor: ROLE_COLORS[member.role],
+                                backgroundColor: getMusicianDotColor(member),
                               }}
                             />
                             <span className="truncate text-slate-200">
                               {member.name}
                             </span>
                           </span>
-                          <span className="text-[11px] text-slate-400 shrink-0">
+                          <span className="text-xs text-slate-400 shrink-0">
                             {member.role}
                           </span>
                         </button>
@@ -514,19 +595,19 @@ export default function ColtraneNebula() {
               </div>
             </div>
           ) : selectedNode ? (
-            <div className="mt-3 flex flex-col gap-3 text-sm">
+            <div className="mt-3 flex flex-col gap-3 text-base">
               <div>
-                <h2 className="text-base font-bold text-white">
+                <h2 className="text-lg font-bold text-white">
                   {selectedNode.name}
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-sm text-slate-400 mt-0.5">
                   {selectedNode.instruments.join(", ") || "Unknown instrument"}
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-xs text-slate-300">
+              <div className="flex items-center gap-2 text-sm text-slate-300">
                 <span
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: ROLE_COLORS[selectedNode.role] }}
+                  className="h-3 w-3 rounded-full"
+                  style={{ backgroundColor: getMusicianDotColor(selectedNode) }}
                 />
                 <span>{selectedNode.role}</span>
                 <span>&middot;</span>
@@ -537,7 +618,7 @@ export default function ColtraneNebula() {
               </div>
               {selectedNode.albums.length > 0 && (
                 <div className="flex flex-col gap-1.5 pt-2 border-t border-slate-800">
-                  <span className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
+                  <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">
                     Records ({selectedNode.albums.length}) &mdash; click to show
                     clump
                   </span>
@@ -550,7 +631,7 @@ export default function ColtraneNebula() {
                             type="button"
                             disabled={!hasClump}
                             onClick={() => handleSelectAlbumByTitle(album)}
-                            className={`w-full text-left rounded-md px-2 py-1 text-xs truncate transition-colors ${
+                            className={`w-full text-left rounded-md px-2 py-1.5 text-sm truncate transition-colors ${
                               hasClump
                                 ? "text-slate-200 hover:bg-amber-500/15 hover:text-amber-300"
                                 : "text-slate-500 cursor-default"

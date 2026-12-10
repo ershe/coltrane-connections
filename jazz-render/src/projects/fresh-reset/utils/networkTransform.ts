@@ -18,10 +18,36 @@ interface RoleKeywordRule {
 const INSTRUMENT_ROLE_RULES: readonly RoleKeywordRule[] = [
   { role: "Saxophone", keywords: ["sax"] },
   { role: "Trumpet", keywords: ["trumpet", "cornet", "flugelhorn"] },
-  { role: "Piano", keywords: ["piano", "organ", "key"] },
-  { role: "Bass", keywords: ["bass"] },
-  { role: "Drums", keywords: ["drum", "percussion"] },
   { role: "Trombone", keywords: ["trombone"] },
+  { role: "Flute", keywords: ["flute", "piccolo"] },
+  { role: "Clarinet", keywords: ["clarinet"] },
+  {
+    role: "Piano",
+    keywords: ["piano", "organ", "key", "accordion", "harpsichord", "celesta", "synth"],
+  },
+  { role: "Bass", keywords: ["bass"] },
+  { role: "Guitar", keywords: ["guitar", "banjo", "ukulele", "mandolin"] },
+  {
+    role: "Drums",
+    keywords: [
+      "drum",
+      "percussion",
+      "conga",
+      "bongo",
+      "tabla",
+      "timbale",
+      "maraca",
+      "tambourine",
+      "cymbal",
+      "gong",
+    ],
+  },
+  {
+    role: "Vibraphone",
+    keywords: ["vibraphone", "vibes", "marimba", "xylophone"],
+  },
+  { role: "Strings", keywords: ["violin", "viola", "cello", "harp", "strings"] },
+  { role: "Vocals", keywords: ["vocal", "voice", "singer"] },
 ];
 
 interface SessionAccumulator {
@@ -108,7 +134,10 @@ export function mapInstrumentToRole(instrument: string): MusicianRole {
   return "Other";
 }
 
-function extractValidSessionYear(rel: RawNetworkRelationship): number | null {
+function extractValidSessionDate(rel: RawNetworkRelationship): {
+  year: number;
+  fractionalYear: number;
+} | null {
   const dateYear = rel.session_date
     ? Number.parseInt(rel.session_date.slice(0, 4), 10)
     : Number.NaN;
@@ -117,13 +146,25 @@ function extractValidSessionYear(rel: RawNetworkRelationship): number | null {
     : (rel.release_year ?? Number.NaN);
 
   if (
-    Number.isFinite(candidateYear) &&
-    candidateYear >= NETWORK_DATA_CONFIG.minSessionYear &&
-    candidateYear <= NETWORK_DATA_CONFIG.maxSessionYear
+    !Number.isFinite(candidateYear) ||
+    candidateYear < NETWORK_DATA_CONFIG.minSessionYear ||
+    candidateYear > NETWORK_DATA_CONFIG.maxSessionYear
   ) {
-    return candidateYear;
+    return null;
   }
-  return null;
+
+  if (Number.isFinite(dateYear) && rel.session_date) {
+    const rawMonth = Number.parseInt(rel.session_date.slice(5, 7), 10);
+    const rawDay = Number.parseInt(rel.session_date.slice(8, 10), 10);
+    const month = Number.isFinite(rawMonth)
+      ? Math.max(1, Math.min(12, rawMonth))
+      : 1;
+    const day = Number.isFinite(rawDay) ? Math.max(1, Math.min(31, rawDay)) : 1;
+    const fractionalYear = candidateYear + (month - 1) / 12 + (day - 1) / 365.25;
+    return { year: candidateYear, fractionalYear };
+  }
+
+  return { year: candidateYear, fractionalYear: candidateYear };
 }
 
 function buildCollaborationLinks(
@@ -196,6 +237,8 @@ export function transformNetworkJsonToGraph(
   const nodeMap = new Map<string, MusicianNode>();
   const musicianSessionsMap = new Map<string, Set<number>>();
   const musicianYearsMap = new Map<string, number[]>();
+  const musicianSessionYearsMap = new Map<string, number[]>();
+  const musicianRoleCountsMap = new Map<string, Map<MusicianRole, number>>();
 
   for (const musician of raw.musicians) {
     const id = String(musician.id);
@@ -210,6 +253,8 @@ export function transformNetworkJsonToGraph(
       albums: [],
       earliestYear: null,
       medianYear: null,
+      earliestSessionYear: null,
+      sessionYears: [],
       isColtrane,
       ...(isColtrane
         ? { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: 0 }
@@ -221,6 +266,8 @@ export function transformNetworkJsonToGraph(
     });
     musicianSessionsMap.set(id, new Set());
     musicianYearsMap.set(id, []);
+    musicianSessionYearsMap.set(id, []);
+    musicianRoleCountsMap.set(id, new Map());
   }
 
   const sessionsMap = new Map<number, SessionAccumulator>();
@@ -233,18 +280,29 @@ export function transformNetworkJsonToGraph(
 
     const sessions = musicianSessionsMap.get(musicianId);
     const years = musicianYearsMap.get(musicianId);
-    if (sessions && years && !sessions.has(rel.session_id)) {
+    const sessionYears = musicianSessionYearsMap.get(musicianId);
+    if (sessions && years && sessionYears && !sessions.has(rel.session_id)) {
       sessions.add(rel.session_id);
       node.sessionCount = sessions.size;
 
-      const validYear = extractValidSessionYear(rel);
-      if (validYear !== null) {
-        years.push(validYear);
+      const validDate = extractValidSessionDate(rel);
+      if (validDate !== null) {
+        years.push(validDate.year);
+        sessionYears.push(validDate.fractionalYear);
       }
     }
 
-    if (rel.instrument && !node.instruments.includes(rel.instrument)) {
-      node.instruments.push(rel.instrument);
+    if (rel.instrument) {
+      if (!node.instruments.includes(rel.instrument)) {
+        node.instruments.push(rel.instrument);
+      }
+      const relRole = mapInstrumentToRole(rel.instrument);
+      if (relRole !== "Other") {
+        const roleCounts = musicianRoleCountsMap.get(musicianId);
+        if (roleCounts) {
+          roleCounts.set(relRole, (roleCounts.get(relRole) ?? 0) + 1);
+        }
+      }
     }
     if (rel.album_title && !node.albums.includes(rel.album_title)) {
       node.albums.push(rel.album_title);
@@ -283,20 +341,67 @@ export function transformNetworkJsonToGraph(
   const connectedNodes = Array.from(nodeMap.values())
     .filter((node) => node.sessionCount > 0)
     .map((node) => {
+      let resolvedRole = node.role;
+      if (resolvedRole === "Other") {
+        const roleCounts = musicianRoleCountsMap.get(node.id);
+        if (roleCounts && roleCounts.size > 0) {
+          let bestCount = 0;
+          for (const [candidateRole, count] of roleCounts) {
+            if (count > bestCount) {
+              bestCount = count;
+              resolvedRole = candidateRole;
+            }
+          }
+        }
+      }
+
       const years = musicianYearsMap.get(node.id) ?? [];
-      if (years.length === 0) return node;
+      const sessionYears = musicianSessionYearsMap.get(node.id) ?? [];
+      if (years.length === 0) {
+        return resolvedRole === node.role ? node : { ...node, role: resolvedRole };
+      }
 
       const sortedYears = [...years].sort((a, b) => a - b);
+      const uniqueSessionYears = Array.from(
+        new Set([...sessionYears].sort((a, b) => a - b)),
+      );
       return {
         ...node,
+        role: resolvedRole,
         earliestYear: sortedYears[0],
         medianYear: sortedYears[Math.floor(sortedYears.length / 2)],
+        earliestSessionYear: uniqueSessionYears[0] ?? sortedYears[0],
+        sessionYears: uniqueSessionYears,
       };
-    });
+    })
+    .filter((node) => node.role !== "Other");
+
+  const includedNodeIds = new Set(connectedNodes.map((node) => node.id));
+  const links = buildCollaborationLinks(sessionsMap).filter(
+    (link) =>
+      includedNodeIds.has(
+        typeof link.source === "string" ? link.source : link.source.id,
+      ) &&
+      includedNodeIds.has(
+        typeof link.target === "string" ? link.target : link.target.id,
+      ),
+  );
+  const filteredRecordMap = new Map<string, RecordAccumulator>();
+  for (const [title, record] of recordMap) {
+    const filteredIds = new Set(
+      Array.from(record.musicianIds).filter((id) => includedNodeIds.has(id)),
+    );
+    if (filteredIds.size >= NETWORK_DATA_CONFIG.minMusiciansPerRecordClump) {
+      filteredRecordMap.set(title, {
+        ...record,
+        musicianIds: filteredIds,
+      });
+    }
+  }
 
   return {
     nodes: connectedNodes,
-    links: buildCollaborationLinks(sessionsMap),
-    records: buildSortedRecordClumps(recordMap),
+    links,
+    records: buildSortedRecordClumps(filteredRecordMap),
   };
 }

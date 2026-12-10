@@ -6,7 +6,11 @@ const {
   extractPerformingRoles,
   cleanMusicianName,
   isEnsembleName,
+  loadSessionOverrides,
+  findSessionOverride,
 } = require("./db");
+
+const sessionOverrides = loadSessionOverrides();
 
 const DISCOGS_TOKEN = process.env.DISCOGS_TOKEN;
 const DISCOGS_API_BASE_URL = "https://api.discogs.com";
@@ -141,9 +145,17 @@ const statements = {
     VALUES (?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(discogs_release_id) DO UPDATE SET
       album_id = excluded.album_id,
-      session_date = excluded.session_date,
-      date_precision = excluded.date_precision,
-      location = excluded.location,
+      session_date = CASE
+        WHEN excluded.date_precision IN ('exact', 'manual', 'day_curated') THEN excluded.session_date
+        WHEN sessions.date_precision IN ('exact', 'manual', 'day_curated') THEN sessions.session_date
+        ELSE excluded.session_date
+      END,
+      date_precision = CASE
+        WHEN excluded.date_precision IN ('exact', 'manual', 'day_curated') THEN excluded.date_precision
+        WHEN sessions.date_precision IN ('exact', 'manual', 'day_curated') THEN sessions.date_precision
+        ELSE excluded.date_precision
+      END,
+      location = COALESCE(excluded.location, sessions.location),
       release_country = excluded.release_country,
       notes = excluded.notes
     RETURNING id;
@@ -218,14 +230,24 @@ const syncReleaseTransaction = db.transaction(
       isLeader,
     );
 
-    const sessionDate = releaseYear ? `${releaseYear}-01-01` : null;
-    const datePrecision = releaseYear ? "year_release" : "unknown";
+    const override = findSessionOverride(
+      sessionOverrides,
+      releaseDetail.id,
+      masterId,
+    );
+    const sessionDate =
+      override?.session_date || (releaseYear ? `${releaseYear}-01-01` : null);
+    const datePrecision = override?.session_date
+      ? override.date_precision || "exact"
+      : releaseYear
+        ? "year_release"
+        : "unknown";
     const sessionRecord = statements.upsertSession.get(
       albumRecord.id,
       releaseDetail.id,
       sessionDate,
       datePrecision,
-      null,
+      override?.location || null,
       releaseDetail.country || null,
       releaseDetail.notes || null,
     );
@@ -270,6 +292,23 @@ const syncReleaseTransaction = db.transaction(
         performer.role,
         sessionRole,
       );
+    }
+
+    if (Array.isArray(override?.musicians)) {
+      for (const extra of override.musicians) {
+        if (!extra?.name || !extra?.instrument || !extra?.discogs_id) continue;
+        const musicianRecord = statements.upsertMusician.get(
+          extra.discogs_id,
+          cleanMusicianName(extra.name),
+          extra.instrument,
+        );
+        statements.upsertSessionMusician.run(
+          sessionRecord.id,
+          musicianRecord.id,
+          extra.instrument,
+          extra.role || "Sideman",
+        );
+      }
     }
 
     playableTracks.forEach((track, index) => {

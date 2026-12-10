@@ -8,6 +8,9 @@ const {
   cleanMusicianName,
   isEnsembleName,
   isCompilationSession,
+  loadSessionOverrides,
+  findSessionOverride,
+  inferRecordingSessionDate,
 } = require("./db");
 
 const app = express();
@@ -118,6 +121,7 @@ app.get("/api/network", (req, res) => {
     const rawMusicians = db
       .prepare("SELECT id, name, primary_instrument FROM musicians")
       .all();
+    const overrides = loadSessionOverrides();
     const rawRelationships = db
       .prepare(
         `
@@ -127,7 +131,11 @@ app.get("/api/network", (req, res) => {
         sm.instrument,
         sm.role,
         s.session_date,
+        s.date_precision,
+        s.discogs_release_id,
+        s.notes,
         a.title AS album_title,
+        a.discogs_master_id,
         a.release_year,
         a.is_leader
       FROM session_musicians sm
@@ -189,9 +197,29 @@ app.get("/api/network", (req, res) => {
         title: rel.album_title,
         releaseYear: rel.release_year,
       });
+      const override = findSessionOverride(
+        overrides,
+        rel.discogs_release_id,
+        rel.discogs_master_id,
+      );
+      const effectiveSessionDate = inferRecordingSessionDate({
+        sessionDate: rel.session_date,
+        datePrecision: rel.date_precision,
+        releaseYear: rel.release_year,
+        albumTitle: rel.album_title,
+        notes: rel.notes,
+        override,
+      });
+
       candidateRels.push({
-        ...rel,
+        session_id: rel.session_id,
         musician_id: mappedId,
+        instrument: rel.instrument,
+        role: rel.role,
+        session_date: effectiveSessionDate,
+        album_title: rel.album_title,
+        release_year: rel.release_year,
+        is_leader: rel.is_leader,
       });
     }
 
@@ -230,16 +258,22 @@ app.get("/api/network", (req, res) => {
 
 app.get("/api/timeline", (req, res) => {
   try {
-    // Extract the YYYY from the ISO session_date string (e.g. '1959-05-04')
+    const overrides = loadSessionOverrides();
     const rows = db
       .prepare(
         `
       SELECT DISTINCT
-        CAST(SUBSTR(s.session_date, 1, 4) AS INTEGER) AS recording_year,
+        s.id AS session_id,
+        s.session_date,
+        s.date_precision,
+        s.discogs_release_id,
+        s.notes,
         m.id AS musician_id,
         m.name AS musician_name,
         a.id AS album_id,
+        a.discogs_master_id,
         a.title AS album_title,
+        a.release_year,
         sm.instrument,
         sm.role
       FROM sessions s
@@ -247,37 +281,51 @@ app.get("/api/timeline", (req, res) => {
       JOIN albums a ON COALESCE(s.album_id, t.album_id) = a.id
       JOIN session_musicians sm ON s.id = sm.session_id
       JOIN musicians m ON sm.musician_id = m.id
-      WHERE s.session_date IS NOT NULL
-        AND m.discogs_id != ${COLTRANE_ARTIST_ID} -- Exclude Coltrane
-      ORDER BY recording_year ASC, m.name ASC, a.title ASC
+      WHERE m.discogs_id != ${COLTRANE_ARTIST_ID} -- Exclude Coltrane
+      ORDER BY m.name ASC, a.title ASC
     `,
       )
       .all();
 
-    const timeline = [];
-    let currentYear = null;
-    let yearObj = null;
+    const byYear = new Map();
 
     rows.forEach((row) => {
       if (isEnsembleName(row.musician_name)) return;
       if (!isPerformingInstrument(row.instrument, row.role)) return;
-      const cleanName = cleanMusicianName(row.musician_name);
 
-      // 1. Group by the actual Recording Year
-      if (row.recording_year !== currentYear) {
-        currentYear = row.recording_year;
-        yearObj = { year: currentYear, musicians: [] };
-        timeline.push(yearObj);
+      const override = findSessionOverride(
+        overrides,
+        row.discogs_release_id,
+        row.discogs_master_id,
+      );
+      const effectiveDate = inferRecordingSessionDate({
+        sessionDate: row.session_date,
+        datePrecision: row.date_precision,
+        releaseYear: row.release_year,
+        albumTitle: row.album_title,
+        notes: row.notes,
+        override,
+      });
+      if (!effectiveDate) return;
+
+      const recordingYear = Number.parseInt(effectiveDate.slice(0, 4), 10);
+      if (!Number.isFinite(recordingYear) || recordingYear < 1946 || recordingYear > 1967) {
+        return;
       }
 
-      // 2. Group by Musician (deduped by cleaned name)
+      const cleanName = cleanMusicianName(row.musician_name);
+
+      if (!byYear.has(recordingYear)) {
+        byYear.set(recordingYear, { year: recordingYear, musicians: [] });
+      }
+      const yearObj = byYear.get(recordingYear);
+
       let musObj = yearObj.musicians.find((m) => m.name === cleanName);
       if (!musObj) {
         musObj = { id: row.musician_id, name: cleanName, albums: [] };
         yearObj.musicians.push(musObj);
       }
 
-      // 3. Attach Albums/Sessions
       if (!musObj.albums.find((a) => a.id === row.album_id)) {
         musObj.albums.push({
           id: row.album_id,
@@ -287,9 +335,8 @@ app.get("/api/timeline", (req, res) => {
       }
     });
 
-    // Filter out any anomalous years outside his lifetime/active career (e.g., bad data)
-    const filteredTimeline = timeline.filter(
-      (t) => t.year >= 1946 && t.year <= 1967,
+    const filteredTimeline = Array.from(byYear.values()).sort(
+      (a, b) => a.year - b.year,
     );
 
     res.json(filteredTimeline);

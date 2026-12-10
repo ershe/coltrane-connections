@@ -1,7 +1,9 @@
+const fs = require("fs");
 const path = require("path");
 const Database = require("better-sqlite3");
 
 const DB_PATH = path.join(__dirname, "coltrane.db");
+const OVERRIDES_PATH = path.join(__dirname, "session-overrides.json");
 const COLTRANE_ARTIST_ID = 97545;
 
 const db = new Database(DB_PATH);
@@ -209,7 +211,50 @@ const COMPILATION_TITLE_KEYWORDS = [
 ];
 
 const COMPILATION_BLOAT_MUSICIAN_THRESHOLD = 18;
+const COLTRANE_START_YEAR = 1946;
 const COLTRANE_DEATH_YEAR = 1967;
+const CURATED_DATE_PRECISIONS = new Set(["exact", "manual", "day_curated"]);
+
+const MONTH_INDEX_BY_NAME = {
+  jan: 1,
+  january: 1,
+  feb: 2,
+  february: 2,
+  mar: 3,
+  march: 3,
+  apr: 4,
+  april: 4,
+  may: 5,
+  jun: 6,
+  june: 6,
+  jul: 7,
+  july: 7,
+  aug: 8,
+  august: 8,
+  sep: 9,
+  sept: 9,
+  september: 9,
+  oct: 10,
+  october: 10,
+  nov: 11,
+  november: 11,
+  dec: 12,
+  december: 12,
+};
+
+const MONTH_NAME_PATTERN =
+  "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
+const LIFETIME_YEAR_PATTERN = "19(?:4[6-9]|5\\d|6[0-7])";
+const ISO_DATE_REGEX = new RegExp(`\\b(${LIFETIME_YEAR_PATTERN})-(\\d{2})-(\\d{2})\\b`);
+const MONTH_DAY_YEAR_REGEX = new RegExp(
+  `\\b(${MONTH_NAME_PATTERN})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(${LIFETIME_YEAR_PATTERN})\\b`,
+  "i",
+);
+const DAY_MONTH_YEAR_REGEX = new RegExp(
+  `\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_NAME_PATTERN})\\.?,?\\s+(${LIFETIME_YEAR_PATTERN})\\b`,
+  "i",
+);
+const LIFETIME_YEAR_REGEX = new RegExp(`\\b(${LIFETIME_YEAR_PATTERN})\\b`);
 
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -282,10 +327,144 @@ function isCompilationSession(title, releaseYear, musicianCount) {
   );
 }
 
+function isValidCalendarDate(year, month, day) {
+  if (year < COLTRANE_START_YEAR || year > COLTRANE_DEATH_YEAR) return false;
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const candidate = new Date(Date.UTC(year, month - 1, day));
+  return (
+    candidate.getUTCFullYear() === year &&
+    candidate.getUTCMonth() === month - 1 &&
+    candidate.getUTCDate() === day
+  );
+}
+
+function formatIsoDate(year, month, day) {
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function parseFullLifetimeDate(text) {
+  if (!text) return null;
+
+  const isoMatch = ISO_DATE_REGEX.exec(text);
+  if (isoMatch) {
+    const year = Number(isoMatch[1]);
+    const month = Number(isoMatch[2]);
+    const day = Number(isoMatch[3]);
+    if (isValidCalendarDate(year, month, day)) {
+      return formatIsoDate(year, month, day);
+    }
+  }
+
+  const mdyMatch = MONTH_DAY_YEAR_REGEX.exec(text);
+  if (mdyMatch) {
+    const month = MONTH_INDEX_BY_NAME[mdyMatch[1].toLowerCase()];
+    const day = Number(mdyMatch[2]);
+    const year = Number(mdyMatch[3]);
+    if (month && isValidCalendarDate(year, month, day)) {
+      return formatIsoDate(year, month, day);
+    }
+  }
+
+  const dmyMatch = DAY_MONTH_YEAR_REGEX.exec(text);
+  if (dmyMatch) {
+    const day = Number(dmyMatch[1]);
+    const month = MONTH_INDEX_BY_NAME[dmyMatch[2].toLowerCase()];
+    const year = Number(dmyMatch[3]);
+    if (month && isValidCalendarDate(year, month, day)) {
+      return formatIsoDate(year, month, day);
+    }
+  }
+
+  return null;
+}
+
+function loadSessionOverrides(overridesPath = OVERRIDES_PATH) {
+  if (!fs.existsSync(overridesPath)) {
+    return { releases: {}, masters: {} };
+  }
+  const raw = JSON.parse(fs.readFileSync(overridesPath, "utf-8"));
+  return {
+    releases: raw.releases || {},
+    masters: raw.masters || {},
+  };
+}
+
+function findSessionOverride(overrides, discogsReleaseId, discogsMasterId) {
+  if (!overrides) return null;
+  if (discogsReleaseId != null && overrides.releases?.[String(discogsReleaseId)]) {
+    return overrides.releases[String(discogsReleaseId)];
+  }
+  if (discogsMasterId != null && overrides.masters?.[String(discogsMasterId)]) {
+    return overrides.masters[String(discogsMasterId)];
+  }
+  return null;
+}
+
+function inferRecordingSessionDate({
+  sessionDate,
+  datePrecision,
+  releaseYear,
+  albumTitle,
+  notes,
+  override = null,
+}) {
+  if (override?.session_date) {
+    return override.session_date;
+  }
+
+  if (sessionDate) {
+    const parsedYear = Number.parseInt(sessionDate.slice(0, 4), 10);
+    if (
+      Number.isFinite(parsedYear) &&
+      parsedYear >= COLTRANE_START_YEAR &&
+      parsedYear <= COLTRANE_DEATH_YEAR &&
+      CURATED_DATE_PRECISIONS.has(datePrecision)
+    ) {
+      return sessionDate;
+    }
+  }
+
+  for (const text of [notes, albumTitle]) {
+    const fullDate = parseFullLifetimeDate(text);
+    if (fullDate) return fullDate;
+  }
+
+  if (sessionDate) {
+    const parsedYear = Number.parseInt(sessionDate.slice(0, 4), 10);
+    if (
+      Number.isFinite(parsedYear) &&
+      parsedYear >= COLTRANE_START_YEAR &&
+      parsedYear <= COLTRANE_DEATH_YEAR
+    ) {
+      return sessionDate;
+    }
+  }
+
+  for (const text of [notes, albumTitle]) {
+    if (!text) continue;
+    const yearMatch = LIFETIME_YEAR_REGEX.exec(text);
+    if (yearMatch) {
+      return `${yearMatch[1]}-01-01`;
+    }
+  }
+
+  if (
+    releaseYear != null &&
+    releaseYear >= COLTRANE_START_YEAR &&
+    releaseYear <= COLTRANE_DEATH_YEAR
+  ) {
+    return `${releaseYear}-01-01`;
+  }
+
+  return sessionDate ?? null;
+}
+
 module.exports = {
   db,
   DB_PATH,
+  OVERRIDES_PATH,
   COLTRANE_ARTIST_ID,
+  CURATED_DATE_PRECISIONS,
   NON_PERFORMING_KEYWORDS,
   GENERIC_ROLES,
   isPerformingInstrument,
@@ -293,4 +472,8 @@ module.exports = {
   cleanMusicianName,
   isEnsembleName,
   isCompilationSession,
+  loadSessionOverrides,
+  findSessionOverride,
+  parseFullLifetimeDate,
+  inferRecordingSessionDate,
 };

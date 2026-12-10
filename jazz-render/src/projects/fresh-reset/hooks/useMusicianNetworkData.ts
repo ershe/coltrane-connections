@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { MusicianGraphData, RawNetworkData } from "../types/network";
+import { computeNetworkLayout } from "../utils/networkLayout";
 import {
   parseRawNetworkData,
   transformNetworkJsonToGraph,
@@ -8,10 +9,14 @@ import {
 export { parseRawNetworkData };
 
 /**
- * Memoizes graph transformation for the musician collaboration network.
+ * Memoizes graph transformation and deterministic 3D layout for the musician
+ * collaboration network so coordinates compute once per raw dataset load.
  */
 export function useMusicianNetworkData(
   raw: RawNetworkData | null,
 ): MusicianGraphData {
-  return useMemo(() => transformNetworkJsonToGraph(raw), [raw]);
+  return useMemo(
+    () => computeNetworkLayout(transformNetworkJsonToGraph(raw)),
+    [raw],
+  );
 }
